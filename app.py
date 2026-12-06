@@ -120,6 +120,10 @@ if st.button("Analyze log", disabled=not text.strip()):
         for number in report["citations"]:
             with st.expander(f"Evidence · line {number}"):
                 st.code(report["lines"][number-1], language="text")
+        for numbers in report["repeated"]:
+            with st.expander(f"{len(numbers)} occurrences · first seen on line {numbers[0]}"):
+                st.code(report["lines"][numbers[0]-1], language="text")
+                st.write("Lines: " + ", ".join(map(str, numbers)))
         st.write(report["action"])
         st.write(report["verify"])
     except ValueError as error:

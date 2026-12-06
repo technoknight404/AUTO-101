@@ -4,6 +4,8 @@ Homingo Hack Days, Phase 1. Reproduce an order-service outage and capture the SQ
 
 ## Phase 2 incident diagnosis
 
+The report groups matching redacted error messages across timestamps and demo sequence numbers. Expand a group to inspect its message, count, and original source indices. Different service names and metric values remain distinct. Optional hosted review prioritises cited lines and their neighbouring context within its 80-line budget, including evidence late in a file.
+
 Choose the order-service timeline, a library sample or a UTF-8 log file, then select **Analyze log**. Expand a citation to inspect its redacted source line. For a live outage, restore the database path and select **Verify recovery** to issue a fresh order lookup on the public demo.
 
 The default engine uses 33 runbooks, text signatures and numeric capacity checks. It can also identify a successful lookup or a successful retry. Weak or conflicting evidence triggers a request for more context. Common credential patterns are masked; use sanitized logs. Uploaded files are sent to the FixPilot analysis endpoint for the request. Optional hosted review sends a limited redacted excerpt to Vercel AI Gateway when requested and configured with a server-side `AI_GATEWAY_API_KEY`.

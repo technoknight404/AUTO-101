@@ -61,6 +61,15 @@ element("analyze").onclick = async () => {
       detail.append(summary, line);
       evidence.append(detail);
     }
+    for (const group of data.repeated || []) {
+      const detail = document.createElement("details");
+      const summary = document.createElement("summary");
+      summary.textContent = group.length + " occurrences · first seen on line " + group[0];
+      const message = document.createElement("pre");
+      message.textContent = data.lines[group[0] - 1] + "\nLines: " + group.join(", ");
+      detail.append(summary, message);
+      evidence.append(detail);
+    }
     element("retry").hidden = source.value !== "live";
     element("report").hidden = false;
     status.textContent = data.method + " · " + ((performance.now() - started) / 1000).toFixed(2) + " s. " + (data.notice || "");

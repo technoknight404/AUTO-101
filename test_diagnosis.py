@@ -1,10 +1,32 @@
 import unittest
 from pathlib import Path
 
-from diagnosis import LIMIT, diagnose
+from diagnosis import LIMIT, diagnose, review_excerpt
 
 
 class DiagnosisTests(unittest.TestCase):
+    def test_retry_burst_keeps_original_source_numbers(self):
+        retries = [f"{i:03d}  18:00:{i % 60:02d}Z  WARN checkout retry pending" for i in range(1, 101)]
+        log = "\n".join(retries + ["INFO new deployment", "ERROR upstream read timeout", "INFO trace closed"])
+        report = diagnose(log)
+        self.assertEqual(report["cause"], "Upstream timeout")
+        self.assertEqual(report["citations"], [102])
+        self.assertEqual(report["repeated"], [list(range(1, 101))])
+        excerpt = review_excerpt(report)
+        self.assertTrue({1, 101, 102, 103} <= excerpt.keys())
+        self.assertLessEqual(len(excerpt), 80)
+
+    def test_distinct_errors_after_retry_storm(self):
+        report = diagnose("\n".join(["WARN retry pending"] * 90 +
+                          ["ERROR orders.database unable to open database file", "ERROR upstream read timeout"]))
+        self.assertEqual(report["cause"], "Insufficient evidence")
+        self.assertTrue({91, 92} <= set(report["citations"]))
+        self.assertEqual(len(report["repeated"][0]), 90)
+
+    def test_different_metric_values_remain_separate(self):
+        report = diagnose("ERROR pool in_use=1 max=9 waiting=0\nERROR pool in_use=9 max=9 waiting=3")
+        self.assertEqual(report["citations"], [2])
+        self.assertEqual(report["repeated"], [])
     def test_earlier_success_cannot_hide_later_failure(self):
         for text in [
             "INFO orders lookup result=ok id=1\nValueError: invalid amount",
