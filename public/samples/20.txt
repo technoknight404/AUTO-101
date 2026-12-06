@@ -1,0 +1,3 @@
+18:00:00 INFO export request_id=demo-20 started
+18:00:01 ERROR export open output.csv failed: permission denied
+18:00:02 INFO export export cancelled

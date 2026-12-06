@@ -1,0 +1,3 @@
+18:00:00 INFO api request_id=demo-18 started
+18:00:01 ERROR api required setting REGION is unset
+18:00:02 INFO api startup terminated

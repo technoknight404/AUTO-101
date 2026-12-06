@@ -1,0 +1,3 @@
+18:00:00 INFO search request_id=demo-14 started
+18:00:01 ERROR search index backend returned 503 maintenance window
+18:00:02 INFO search query unavailable

@@ -55,3 +55,33 @@ element("download").onclick = () => {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 };
 element("reset").onclick = () => location.reload();
+
+const picker = element("sample");
+const preview = element("sample-log");
+async function loadSampleList() {
+  try {
+    const response = await fetch("/samples/labels.json");
+    if (!response.ok) throw new Error();
+    const labels = await response.json();
+    for (const id of Object.keys(labels).sort()) {
+      picker.add(new Option(id + " · " + labels[id], id));
+    }
+    picker.disabled = false;
+  } catch {
+    preview.textContent = "Sample list unavailable. Reload to retry.";
+  }
+}
+picker.onchange = async () => {
+  const id = picker.value;
+  preview.textContent = id ? "Loading…" : "";
+  if (!id) return;
+  try {
+    const response = await fetch("/samples/" + id + ".txt");
+    if (!response.ok) throw new Error();
+    const text = await response.text();
+    if (picker.value === id) preview.textContent = text;
+  } catch {
+    if (picker.value === id) preview.textContent = "Could not load this sample.";
+  }
+};
+loadSampleList();

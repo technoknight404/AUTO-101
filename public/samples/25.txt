@@ -1,0 +1,3 @@
+18:00:00 INFO reports request_id=demo-25 started
+18:00:01 ERROR reports worker terminated: cgroup out of memory limit=256MiB
+18:00:02 INFO reports batch interrupted

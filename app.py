@@ -1,4 +1,5 @@
 from datetime import datetime, timezone
+import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from time import monotonic
@@ -73,3 +74,11 @@ if st.button("Reset demo"):
     state.broken = False
     state.result = ""
     st.rerun()
+
+st.subheader("Sample incident logs")
+sample_dir = Path(__file__).parent / "public" / "samples"
+labels = json.loads((sample_dir / "labels.json").read_text(encoding="utf-8"))
+sample = st.selectbox("Choose a synthetic incident", sorted(labels), index=None,
+                      format_func=lambda key: f"{key} · {labels[key]}")
+if sample:
+    st.code((sample_dir / f"{sample}.txt").read_text(encoding="utf-8"), language="text")

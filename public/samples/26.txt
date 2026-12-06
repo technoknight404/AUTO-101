@@ -1,0 +1,3 @@
+18:00:00 INFO proxy request_id=demo-26 started
+18:00:01 ERROR proxy socket creation failed: too many open files
+18:00:02 INFO proxy accept loop stalled

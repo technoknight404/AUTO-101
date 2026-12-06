@@ -1,0 +1,3 @@
+18:00:00 INFO frontend request_id=demo-34 started
+18:00:01 ERROR frontend request returned 500 with no downstream trace
+18:00:02 INFO frontend incident opened

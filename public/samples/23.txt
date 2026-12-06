@@ -1,0 +1,3 @@
+18:00:00 INFO import request_id=demo-23 started
+18:00:01 ERROR import UTF-8 decoding failed at byte 12
+18:00:02 INFO import row import skipped

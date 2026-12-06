@@ -1,0 +1,3 @@
+18:00:00 INFO ingest request_id=demo-22 started
+18:00:01 ERROR ingest JSON parse error unexpected closing brace at offset 82
+18:00:02 INFO ingest record rejected

@@ -1,0 +1,3 @@
+18:00:00 INFO renderer request_id=demo-21 started
+18:00:01 ERROR renderer template receipt.html could not be found
+18:00:02 INFO renderer render returned 500

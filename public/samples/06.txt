@@ -1,0 +1,3 @@
+18:00:00 INFO users request_id=demo-06 started
+18:00:01 ERROR users unique constraint failed users.email
+18:00:02 INFO users registration rolled back

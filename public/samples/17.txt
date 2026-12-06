@@ -1,0 +1,3 @@
+18:00:00 INFO worker request_id=demo-17 started
+18:00:01 ERROR worker provider rejected token: expiration time exceeded
+18:00:02 INFO worker job paused

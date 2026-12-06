@@ -1,0 +1,3 @@
+18:00:00 INFO media request_id=demo-16 started
+18:00:01 ERROR media upload 12 MiB exceeds configured 8 MiB limit
+18:00:02 INFO media upload returned 413

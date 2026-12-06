@@ -1,0 +1,3 @@
+18:00:00 INFO orders request_id=demo-01 started
+18:00:01 ERROR orders sqlite open orders.db failed: unable to open database file
+18:00:02 INFO orders order lookup unavailable

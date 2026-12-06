@@ -1,0 +1,3 @@
+18:00:00 INFO worker request_id=demo-36 started
+18:00:01 WARN worker first attempt timed out; retry succeeded id=42
+18:00:02 INFO worker job completed successfully

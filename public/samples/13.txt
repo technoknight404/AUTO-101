@@ -1,0 +1,3 @@
+18:00:00 INFO mailer request_id=demo-13 started
+18:00:01 ERROR mailer provider returned 429 retry-after=30
+18:00:02 INFO mailer delivery queued

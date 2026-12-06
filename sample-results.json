@@ -1,0 +1,1874 @@
+[
+  {
+    "round": 1,
+    "sample": "10",
+    "expected": "Connection refused",
+    "predicted": "Connection refused",
+    "correct": true,
+    "choices": [
+      "Connection refused",
+      "Unsupported encoding",
+      "DNS lookup failure",
+      "Quota exhausted"
+    ]
+  },
+  {
+    "round": 1,
+    "sample": "11",
+    "expected": "Upstream timeout",
+    "predicted": "File permission denied",
+    "correct": false,
+    "choices": [
+      "File permission denied",
+      "Upstream timeout",
+      "Quota exhausted",
+      "Missing template"
+    ]
+  },
+  {
+    "round": 1,
+    "sample": "12",
+    "expected": "Expired TLS certificate",
+    "predicted": "Schema version mismatch",
+    "correct": false,
+    "choices": [
+      "Schema version mismatch",
+      "Clock skew",
+      "Expired TLS certificate",
+      "Redirect loop"
+    ]
+  },
+  {
+    "round": 1,
+    "sample": "13",
+    "expected": "Rate limiting",
+    "predicted": "Upstream timeout",
+    "correct": false,
+    "choices": [
+      "Upstream timeout",
+      "Unsupported encoding",
+      "Memory limit reached",
+      "Rate limiting"
+    ]
+  },
+  {
+    "round": 1,
+    "sample": "14",
+    "expected": "Upstream maintenance",
+    "predicted": "Quota exhausted",
+    "correct": false,
+    "choices": [
+      "Upstream maintenance",
+      "Quota exhausted",
+      "Expired credential",
+      "Connection refused"
+    ]
+  },
+  {
+    "round": 1,
+    "sample": "15",
+    "expected": "Redirect loop",
+    "predicted": "Read-only database",
+    "correct": false,
+    "choices": [
+      "Read-only database",
+      "Redirect loop",
+      "Upstream timeout",
+      "Database storage full"
+    ]
+  },
+  {
+    "round": 1,
+    "sample": "16",
+    "expected": "Payload too large",
+    "predicted": "File descriptor exhaustion",
+    "correct": false,
+    "choices": [
+      "File descriptor exhaustion",
+      "Database lock contention",
+      "Payload too large",
+      "Read-only database"
+    ]
+  },
+  {
+    "round": 1,
+    "sample": "17",
+    "expected": "Expired credential",
+    "predicted": "Invalid configuration type",
+    "correct": false,
+    "choices": [
+      "Invalid configuration type",
+      "Redirect loop",
+      "Healthy request",
+      "Expired credential"
+    ]
+  },
+  {
+    "round": 1,
+    "sample": "18",
+    "expected": "Missing configuration",
+    "predicted": "Missing configuration",
+    "correct": true,
+    "choices": [
+      "Missing configuration",
+      "Thread pool saturation",
+      "Memory limit reached",
+      "Schema version mismatch"
+    ]
+  },
+  {
+    "round": 1,
+    "sample": "19",
+    "expected": "Invalid configuration type",
+    "predicted": "Healthy request",
+    "correct": false,
+    "choices": [
+      "Healthy request",
+      "Invalid configuration type",
+      "File descriptor exhaustion",
+      "Missing database file"
+    ]
+  },
+  {
+    "round": 1,
+    "sample": "20",
+    "expected": "File permission denied",
+    "predicted": "Clock skew",
+    "correct": false,
+    "choices": [
+      "Clock skew",
+      "Message too old",
+      "File permission denied",
+      "Duplicate key"
+    ]
+  },
+  {
+    "round": 1,
+    "sample": "21",
+    "expected": "Missing template",
+    "predicted": "Read-only database",
+    "correct": false,
+    "choices": [
+      "Read-only database",
+      "Dependency version conflict",
+      "Schema version mismatch",
+      "Missing template"
+    ]
+  },
+  {
+    "round": 1,
+    "sample": "22",
+    "expected": "Invalid JSON",
+    "predicted": "Invalid JSON",
+    "correct": true,
+    "choices": [
+      "Invalid JSON",
+      "Upstream timeout",
+      "Thread pool saturation",
+      "Read-only database"
+    ]
+  },
+  {
+    "round": 1,
+    "sample": "23",
+    "expected": "Unsupported encoding",
+    "predicted": "File descriptor exhaustion",
+    "correct": false,
+    "choices": [
+      "File descriptor exhaustion",
+      "Unsupported encoding",
+      "Payload too large",
+      "Cache eviction pressure"
+    ]
+  },
+  {
+    "round": 1,
+    "sample": "24",
+    "expected": "Clock skew",
+    "predicted": "Port already in use",
+    "correct": false,
+    "choices": [
+      "Port already in use",
+      "Invalid JSON",
+      "Clock skew",
+      "Expired credential"
+    ]
+  },
+  {
+    "round": 1,
+    "sample": "25",
+    "expected": "Memory limit reached",
+    "predicted": "DNS lookup failure",
+    "correct": false,
+    "choices": [
+      "DNS lookup failure",
+      "Dependency version conflict",
+      "Connection refused",
+      "Memory limit reached"
+    ]
+  },
+  {
+    "round": 1,
+    "sample": "26",
+    "expected": "File descriptor exhaustion",
+    "predicted": "Memory limit reached",
+    "correct": false,
+    "choices": [
+      "File descriptor exhaustion",
+      "Memory limit reached",
+      "Missing template",
+      "File permission denied"
+    ]
+  },
+  {
+    "round": 1,
+    "sample": "27",
+    "expected": "Queue backlog",
+    "predicted": "Missing template",
+    "correct": false,
+    "choices": [
+      "Missing template",
+      "Queue backlog",
+      "Dependency version conflict",
+      "Payload too large"
+    ]
+  },
+  {
+    "round": 1,
+    "sample": "28",
+    "expected": "Thread pool saturation",
+    "predicted": "Port already in use",
+    "correct": false,
+    "choices": [
+      "Port already in use",
+      "Missing template",
+      "Thread pool saturation",
+      "DNS lookup failure"
+    ]
+  },
+  {
+    "round": 1,
+    "sample": "29",
+    "expected": "Port already in use",
+    "predicted": "Transaction deadlock",
+    "correct": false,
+    "choices": [
+      "Transaction deadlock",
+      "Memory limit reached",
+      "Invalid JSON",
+      "Port already in use"
+    ]
+  },
+  {
+    "round": 1,
+    "sample": "30",
+    "expected": "Dependency version conflict",
+    "predicted": "Dependency version conflict",
+    "correct": true,
+    "choices": [
+      "Dependency version conflict",
+      "Redirect loop",
+      "Unsupported encoding",
+      "Transient failure recovered"
+    ]
+  },
+  {
+    "round": 1,
+    "sample": "31",
+    "expected": "Message too old",
+    "predicted": "Transaction deadlock",
+    "correct": false,
+    "choices": [
+      "Transaction deadlock",
+      "Message too old",
+      "Unsupported encoding",
+      "Port already in use"
+    ]
+  },
+  {
+    "round": 1,
+    "sample": "32",
+    "expected": "Cache eviction pressure",
+    "predicted": "Rate limiting",
+    "correct": false,
+    "choices": [
+      "Rate limiting",
+      "Queue backlog",
+      "Cache eviction pressure",
+      "Redirect loop"
+    ]
+  },
+  {
+    "round": 1,
+    "sample": "33",
+    "expected": "Quota exhausted",
+    "predicted": "Queue backlog",
+    "correct": false,
+    "choices": [
+      "Queue backlog",
+      "Connection refused",
+      "Missing template",
+      "Quota exhausted"
+    ]
+  },
+  {
+    "round": 1,
+    "sample": "34",
+    "expected": "No evidence of cause",
+    "predicted": "No evidence of cause",
+    "correct": true,
+    "choices": [
+      "No evidence of cause",
+      "Memory limit reached",
+      "Clock skew",
+      "Port already in use"
+    ]
+  },
+  {
+    "round": 1,
+    "sample": "35",
+    "expected": "Healthy request",
+    "predicted": "Rate limiting",
+    "correct": false,
+    "choices": [
+      "Rate limiting",
+      "Healthy request",
+      "Schema version mismatch",
+      "Memory limit reached"
+    ]
+  },
+  {
+    "round": 1,
+    "sample": "36",
+    "expected": "Transient failure recovered",
+    "predicted": "Expired TLS certificate",
+    "correct": false,
+    "choices": [
+      "Expired TLS certificate",
+      "Payload too large",
+      "Transient failure recovered",
+      "Upstream timeout"
+    ]
+  },
+  {
+    "round": 1,
+    "sample": "01",
+    "expected": "Missing database file",
+    "predicted": "Memory limit reached",
+    "correct": false,
+    "choices": [
+      "Memory limit reached",
+      "Healthy request",
+      "Transaction deadlock",
+      "Missing database file"
+    ]
+  },
+  {
+    "round": 1,
+    "sample": "02",
+    "expected": "Database lock contention",
+    "predicted": "Database storage full",
+    "correct": false,
+    "choices": [
+      "Database lock contention",
+      "Database storage full",
+      "Queue backlog",
+      "Expired TLS certificate"
+    ]
+  },
+  {
+    "round": 1,
+    "sample": "03",
+    "expected": "Database pool exhaustion",
+    "predicted": "Database storage full",
+    "correct": false,
+    "choices": [
+      "Database storage full",
+      "Database pool exhaustion",
+      "Missing database file",
+      "Queue backlog"
+    ]
+  },
+  {
+    "round": 1,
+    "sample": "04",
+    "expected": "Schema version mismatch",
+    "predicted": "Dependency version conflict",
+    "correct": false,
+    "choices": [
+      "Dependency version conflict",
+      "Quota exhausted",
+      "Schema version mismatch",
+      "Transaction deadlock"
+    ]
+  },
+  {
+    "round": 1,
+    "sample": "05",
+    "expected": "Read-only database",
+    "predicted": "Transient failure recovered",
+    "correct": false,
+    "choices": [
+      "Transient failure recovered",
+      "Invalid configuration type",
+      "Rate limiting",
+      "Read-only database"
+    ]
+  },
+  {
+    "round": 1,
+    "sample": "06",
+    "expected": "Duplicate key",
+    "predicted": "Duplicate key",
+    "correct": true,
+    "choices": [
+      "Duplicate key",
+      "Read-only database",
+      "Cache eviction pressure",
+      "Schema version mismatch"
+    ]
+  },
+  {
+    "round": 1,
+    "sample": "07",
+    "expected": "Transaction deadlock",
+    "predicted": "Schema version mismatch",
+    "correct": false,
+    "choices": [
+      "Schema version mismatch",
+      "Transaction deadlock",
+      "Database storage full",
+      "Invalid JSON"
+    ]
+  },
+  {
+    "round": 1,
+    "sample": "08",
+    "expected": "Database storage full",
+    "predicted": "Quota exhausted",
+    "correct": false,
+    "choices": [
+      "Quota exhausted",
+      "Queue backlog",
+      "Database storage full",
+      "Read-only database"
+    ]
+  },
+  {
+    "round": 1,
+    "sample": "09",
+    "expected": "DNS lookup failure",
+    "predicted": "Missing database file",
+    "correct": false,
+    "choices": [
+      "Missing database file",
+      "Transaction deadlock",
+      "Rate limiting",
+      "DNS lookup failure"
+    ]
+  },
+  {
+    "round": 2,
+    "sample": "10",
+    "expected": "Connection refused",
+    "predicted": "Connection refused",
+    "correct": true,
+    "choices": [
+      "Unsupported encoding",
+      "Connection refused",
+      "DNS lookup failure",
+      "Quota exhausted"
+    ]
+  },
+  {
+    "round": 2,
+    "sample": "11",
+    "expected": "Upstream timeout",
+    "predicted": "File permission denied",
+    "correct": false,
+    "choices": [
+      "File permission denied",
+      "Quota exhausted",
+      "Upstream timeout",
+      "Missing template"
+    ]
+  },
+  {
+    "round": 2,
+    "sample": "12",
+    "expected": "Expired TLS certificate",
+    "predicted": "Schema version mismatch",
+    "correct": false,
+    "choices": [
+      "Schema version mismatch",
+      "Clock skew",
+      "Redirect loop",
+      "Expired TLS certificate"
+    ]
+  },
+  {
+    "round": 2,
+    "sample": "13",
+    "expected": "Rate limiting",
+    "predicted": "Rate limiting",
+    "correct": true,
+    "choices": [
+      "Rate limiting",
+      "Upstream timeout",
+      "Unsupported encoding",
+      "Memory limit reached"
+    ]
+  },
+  {
+    "round": 2,
+    "sample": "14",
+    "expected": "Upstream maintenance",
+    "predicted": "Quota exhausted",
+    "correct": false,
+    "choices": [
+      "Quota exhausted",
+      "Upstream maintenance",
+      "Expired credential",
+      "Connection refused"
+    ]
+  },
+  {
+    "round": 2,
+    "sample": "15",
+    "expected": "Redirect loop",
+    "predicted": "Read-only database",
+    "correct": false,
+    "choices": [
+      "Read-only database",
+      "Upstream timeout",
+      "Redirect loop",
+      "Database storage full"
+    ]
+  },
+  {
+    "round": 2,
+    "sample": "16",
+    "expected": "Payload too large",
+    "predicted": "Database lock contention",
+    "correct": false,
+    "choices": [
+      "File descriptor exhaustion",
+      "Database lock contention",
+      "Read-only database",
+      "Payload too large"
+    ]
+  },
+  {
+    "round": 2,
+    "sample": "17",
+    "expected": "Expired credential",
+    "predicted": "Expired credential",
+    "correct": true,
+    "choices": [
+      "Expired credential",
+      "Invalid configuration type",
+      "Redirect loop",
+      "Healthy request"
+    ]
+  },
+  {
+    "round": 2,
+    "sample": "18",
+    "expected": "Missing configuration",
+    "predicted": "Thread pool saturation",
+    "correct": false,
+    "choices": [
+      "Thread pool saturation",
+      "Missing configuration",
+      "Memory limit reached",
+      "Schema version mismatch"
+    ]
+  },
+  {
+    "round": 2,
+    "sample": "19",
+    "expected": "Invalid configuration type",
+    "predicted": "Healthy request",
+    "correct": false,
+    "choices": [
+      "Healthy request",
+      "File descriptor exhaustion",
+      "Invalid configuration type",
+      "Missing database file"
+    ]
+  },
+  {
+    "round": 2,
+    "sample": "20",
+    "expected": "File permission denied",
+    "predicted": "Clock skew",
+    "correct": false,
+    "choices": [
+      "Clock skew",
+      "Message too old",
+      "Duplicate key",
+      "File permission denied"
+    ]
+  },
+  {
+    "round": 2,
+    "sample": "21",
+    "expected": "Missing template",
+    "predicted": "Missing template",
+    "correct": true,
+    "choices": [
+      "Missing template",
+      "Read-only database",
+      "Dependency version conflict",
+      "Schema version mismatch"
+    ]
+  },
+  {
+    "round": 2,
+    "sample": "22",
+    "expected": "Invalid JSON",
+    "predicted": "Upstream timeout",
+    "correct": false,
+    "choices": [
+      "Upstream timeout",
+      "Invalid JSON",
+      "Thread pool saturation",
+      "Read-only database"
+    ]
+  },
+  {
+    "round": 2,
+    "sample": "23",
+    "expected": "Unsupported encoding",
+    "predicted": "File descriptor exhaustion",
+    "correct": false,
+    "choices": [
+      "File descriptor exhaustion",
+      "Payload too large",
+      "Unsupported encoding",
+      "Cache eviction pressure"
+    ]
+  },
+  {
+    "round": 2,
+    "sample": "24",
+    "expected": "Clock skew",
+    "predicted": "Port already in use",
+    "correct": false,
+    "choices": [
+      "Port already in use",
+      "Invalid JSON",
+      "Expired credential",
+      "Clock skew"
+    ]
+  },
+  {
+    "round": 2,
+    "sample": "25",
+    "expected": "Memory limit reached",
+    "predicted": "Memory limit reached",
+    "correct": true,
+    "choices": [
+      "Memory limit reached",
+      "DNS lookup failure",
+      "Dependency version conflict",
+      "Connection refused"
+    ]
+  },
+  {
+    "round": 2,
+    "sample": "26",
+    "expected": "File descriptor exhaustion",
+    "predicted": "File descriptor exhaustion",
+    "correct": true,
+    "choices": [
+      "Memory limit reached",
+      "File descriptor exhaustion",
+      "Missing template",
+      "File permission denied"
+    ]
+  },
+  {
+    "round": 2,
+    "sample": "27",
+    "expected": "Queue backlog",
+    "predicted": "Missing template",
+    "correct": false,
+    "choices": [
+      "Missing template",
+      "Dependency version conflict",
+      "Queue backlog",
+      "Payload too large"
+    ]
+  },
+  {
+    "round": 2,
+    "sample": "28",
+    "expected": "Thread pool saturation",
+    "predicted": "Port already in use",
+    "correct": false,
+    "choices": [
+      "Port already in use",
+      "Missing template",
+      "DNS lookup failure",
+      "Thread pool saturation"
+    ]
+  },
+  {
+    "round": 2,
+    "sample": "29",
+    "expected": "Port already in use",
+    "predicted": "Port already in use",
+    "correct": true,
+    "choices": [
+      "Port already in use",
+      "Transaction deadlock",
+      "Memory limit reached",
+      "Invalid JSON"
+    ]
+  },
+  {
+    "round": 2,
+    "sample": "30",
+    "expected": "Dependency version conflict",
+    "predicted": "Transient failure recovered",
+    "correct": false,
+    "choices": [
+      "Redirect loop",
+      "Dependency version conflict",
+      "Unsupported encoding",
+      "Transient failure recovered"
+    ]
+  },
+  {
+    "round": 2,
+    "sample": "31",
+    "expected": "Message too old",
+    "predicted": "Transaction deadlock",
+    "correct": false,
+    "choices": [
+      "Transaction deadlock",
+      "Unsupported encoding",
+      "Message too old",
+      "Port already in use"
+    ]
+  },
+  {
+    "round": 2,
+    "sample": "32",
+    "expected": "Cache eviction pressure",
+    "predicted": "Rate limiting",
+    "correct": false,
+    "choices": [
+      "Rate limiting",
+      "Queue backlog",
+      "Redirect loop",
+      "Cache eviction pressure"
+    ]
+  },
+  {
+    "round": 2,
+    "sample": "33",
+    "expected": "Quota exhausted",
+    "predicted": "Quota exhausted",
+    "correct": true,
+    "choices": [
+      "Quota exhausted",
+      "Queue backlog",
+      "Connection refused",
+      "Missing template"
+    ]
+  },
+  {
+    "round": 2,
+    "sample": "34",
+    "expected": "No evidence of cause",
+    "predicted": "No evidence of cause",
+    "correct": true,
+    "choices": [
+      "Memory limit reached",
+      "No evidence of cause",
+      "Clock skew",
+      "Port already in use"
+    ]
+  },
+  {
+    "round": 2,
+    "sample": "35",
+    "expected": "Healthy request",
+    "predicted": "Rate limiting",
+    "correct": false,
+    "choices": [
+      "Rate limiting",
+      "Schema version mismatch",
+      "Healthy request",
+      "Memory limit reached"
+    ]
+  },
+  {
+    "round": 2,
+    "sample": "36",
+    "expected": "Transient failure recovered",
+    "predicted": "Expired TLS certificate",
+    "correct": false,
+    "choices": [
+      "Expired TLS certificate",
+      "Payload too large",
+      "Upstream timeout",
+      "Transient failure recovered"
+    ]
+  },
+  {
+    "round": 2,
+    "sample": "01",
+    "expected": "Missing database file",
+    "predicted": "Memory limit reached",
+    "correct": false,
+    "choices": [
+      "Missing database file",
+      "Memory limit reached",
+      "Healthy request",
+      "Transaction deadlock"
+    ]
+  },
+  {
+    "round": 2,
+    "sample": "02",
+    "expected": "Database lock contention",
+    "predicted": "Database lock contention",
+    "correct": true,
+    "choices": [
+      "Database storage full",
+      "Database lock contention",
+      "Queue backlog",
+      "Expired TLS certificate"
+    ]
+  },
+  {
+    "round": 2,
+    "sample": "03",
+    "expected": "Database pool exhaustion",
+    "predicted": "Database storage full",
+    "correct": false,
+    "choices": [
+      "Database storage full",
+      "Missing database file",
+      "Database pool exhaustion",
+      "Queue backlog"
+    ]
+  },
+  {
+    "round": 2,
+    "sample": "04",
+    "expected": "Schema version mismatch",
+    "predicted": "Dependency version conflict",
+    "correct": false,
+    "choices": [
+      "Dependency version conflict",
+      "Quota exhausted",
+      "Transaction deadlock",
+      "Schema version mismatch"
+    ]
+  },
+  {
+    "round": 2,
+    "sample": "05",
+    "expected": "Read-only database",
+    "predicted": "Transient failure recovered",
+    "correct": false,
+    "choices": [
+      "Read-only database",
+      "Transient failure recovered",
+      "Invalid configuration type",
+      "Rate limiting"
+    ]
+  },
+  {
+    "round": 2,
+    "sample": "06",
+    "expected": "Duplicate key",
+    "predicted": "Read-only database",
+    "correct": false,
+    "choices": [
+      "Read-only database",
+      "Duplicate key",
+      "Cache eviction pressure",
+      "Schema version mismatch"
+    ]
+  },
+  {
+    "round": 2,
+    "sample": "07",
+    "expected": "Transaction deadlock",
+    "predicted": "Database storage full",
+    "correct": false,
+    "choices": [
+      "Schema version mismatch",
+      "Database storage full",
+      "Transaction deadlock",
+      "Invalid JSON"
+    ]
+  },
+  {
+    "round": 2,
+    "sample": "08",
+    "expected": "Database storage full",
+    "predicted": "Queue backlog",
+    "correct": false,
+    "choices": [
+      "Quota exhausted",
+      "Queue backlog",
+      "Read-only database",
+      "Database storage full"
+    ]
+  },
+  {
+    "round": 2,
+    "sample": "09",
+    "expected": "DNS lookup failure",
+    "predicted": "DNS lookup failure",
+    "correct": true,
+    "choices": [
+      "DNS lookup failure",
+      "Missing database file",
+      "Transaction deadlock",
+      "Rate limiting"
+    ]
+  },
+  {
+    "round": 3,
+    "sample": "10",
+    "expected": "Connection refused",
+    "predicted": "DNS lookup failure",
+    "correct": false,
+    "choices": [
+      "Unsupported encoding",
+      "DNS lookup failure",
+      "Connection refused",
+      "Quota exhausted"
+    ]
+  },
+  {
+    "round": 3,
+    "sample": "11",
+    "expected": "Upstream timeout",
+    "predicted": "Quota exhausted",
+    "correct": false,
+    "choices": [
+      "File permission denied",
+      "Quota exhausted",
+      "Missing template",
+      "Upstream timeout"
+    ]
+  },
+  {
+    "round": 3,
+    "sample": "12",
+    "expected": "Expired TLS certificate",
+    "predicted": "Expired TLS certificate",
+    "correct": true,
+    "choices": [
+      "Expired TLS certificate",
+      "Schema version mismatch",
+      "Clock skew",
+      "Redirect loop"
+    ]
+  },
+  {
+    "round": 3,
+    "sample": "13",
+    "expected": "Rate limiting",
+    "predicted": "Upstream timeout",
+    "correct": false,
+    "choices": [
+      "Upstream timeout",
+      "Rate limiting",
+      "Unsupported encoding",
+      "Memory limit reached"
+    ]
+  },
+  {
+    "round": 3,
+    "sample": "14",
+    "expected": "Upstream maintenance",
+    "predicted": "Quota exhausted",
+    "correct": false,
+    "choices": [
+      "Quota exhausted",
+      "Expired credential",
+      "Upstream maintenance",
+      "Connection refused"
+    ]
+  },
+  {
+    "round": 3,
+    "sample": "15",
+    "expected": "Redirect loop",
+    "predicted": "Read-only database",
+    "correct": false,
+    "choices": [
+      "Read-only database",
+      "Upstream timeout",
+      "Database storage full",
+      "Redirect loop"
+    ]
+  },
+  {
+    "round": 3,
+    "sample": "16",
+    "expected": "Payload too large",
+    "predicted": "Payload too large",
+    "correct": true,
+    "choices": [
+      "Payload too large",
+      "File descriptor exhaustion",
+      "Database lock contention",
+      "Read-only database"
+    ]
+  },
+  {
+    "round": 3,
+    "sample": "17",
+    "expected": "Expired credential",
+    "predicted": "Invalid configuration type",
+    "correct": false,
+    "choices": [
+      "Invalid configuration type",
+      "Expired credential",
+      "Redirect loop",
+      "Healthy request"
+    ]
+  },
+  {
+    "round": 3,
+    "sample": "18",
+    "expected": "Missing configuration",
+    "predicted": "Thread pool saturation",
+    "correct": false,
+    "choices": [
+      "Thread pool saturation",
+      "Memory limit reached",
+      "Missing configuration",
+      "Schema version mismatch"
+    ]
+  },
+  {
+    "round": 3,
+    "sample": "19",
+    "expected": "Invalid configuration type",
+    "predicted": "Healthy request",
+    "correct": false,
+    "choices": [
+      "Healthy request",
+      "File descriptor exhaustion",
+      "Missing database file",
+      "Invalid configuration type"
+    ]
+  },
+  {
+    "round": 3,
+    "sample": "20",
+    "expected": "File permission denied",
+    "predicted": "File permission denied",
+    "correct": true,
+    "choices": [
+      "File permission denied",
+      "Clock skew",
+      "Message too old",
+      "Duplicate key"
+    ]
+  },
+  {
+    "round": 3,
+    "sample": "21",
+    "expected": "Missing template",
+    "predicted": "Read-only database",
+    "correct": false,
+    "choices": [
+      "Read-only database",
+      "Missing template",
+      "Dependency version conflict",
+      "Schema version mismatch"
+    ]
+  },
+  {
+    "round": 3,
+    "sample": "22",
+    "expected": "Invalid JSON",
+    "predicted": "Upstream timeout",
+    "correct": false,
+    "choices": [
+      "Upstream timeout",
+      "Thread pool saturation",
+      "Invalid JSON",
+      "Read-only database"
+    ]
+  },
+  {
+    "round": 3,
+    "sample": "23",
+    "expected": "Unsupported encoding",
+    "predicted": "Payload too large",
+    "correct": false,
+    "choices": [
+      "File descriptor exhaustion",
+      "Payload too large",
+      "Cache eviction pressure",
+      "Unsupported encoding"
+    ]
+  },
+  {
+    "round": 3,
+    "sample": "24",
+    "expected": "Clock skew",
+    "predicted": "Clock skew",
+    "correct": true,
+    "choices": [
+      "Clock skew",
+      "Port already in use",
+      "Invalid JSON",
+      "Expired credential"
+    ]
+  },
+  {
+    "round": 3,
+    "sample": "25",
+    "expected": "Memory limit reached",
+    "predicted": "DNS lookup failure",
+    "correct": false,
+    "choices": [
+      "DNS lookup failure",
+      "Memory limit reached",
+      "Dependency version conflict",
+      "Connection refused"
+    ]
+  },
+  {
+    "round": 3,
+    "sample": "26",
+    "expected": "File descriptor exhaustion",
+    "predicted": "Memory limit reached",
+    "correct": false,
+    "choices": [
+      "Memory limit reached",
+      "Missing template",
+      "File descriptor exhaustion",
+      "File permission denied"
+    ]
+  },
+  {
+    "round": 3,
+    "sample": "27",
+    "expected": "Queue backlog",
+    "predicted": "Missing template",
+    "correct": false,
+    "choices": [
+      "Missing template",
+      "Dependency version conflict",
+      "Payload too large",
+      "Queue backlog"
+    ]
+  },
+  {
+    "round": 3,
+    "sample": "28",
+    "expected": "Thread pool saturation",
+    "predicted": "Thread pool saturation",
+    "correct": true,
+    "choices": [
+      "Thread pool saturation",
+      "Port already in use",
+      "Missing template",
+      "DNS lookup failure"
+    ]
+  },
+  {
+    "round": 3,
+    "sample": "29",
+    "expected": "Port already in use",
+    "predicted": "Transaction deadlock",
+    "correct": false,
+    "choices": [
+      "Transaction deadlock",
+      "Port already in use",
+      "Memory limit reached",
+      "Invalid JSON"
+    ]
+  },
+  {
+    "round": 3,
+    "sample": "30",
+    "expected": "Dependency version conflict",
+    "predicted": "Redirect loop",
+    "correct": false,
+    "choices": [
+      "Redirect loop",
+      "Unsupported encoding",
+      "Dependency version conflict",
+      "Transient failure recovered"
+    ]
+  },
+  {
+    "round": 3,
+    "sample": "31",
+    "expected": "Message too old",
+    "predicted": "Transaction deadlock",
+    "correct": false,
+    "choices": [
+      "Transaction deadlock",
+      "Unsupported encoding",
+      "Port already in use",
+      "Message too old"
+    ]
+  },
+  {
+    "round": 3,
+    "sample": "32",
+    "expected": "Cache eviction pressure",
+    "predicted": "Cache eviction pressure",
+    "correct": true,
+    "choices": [
+      "Cache eviction pressure",
+      "Rate limiting",
+      "Queue backlog",
+      "Redirect loop"
+    ]
+  },
+  {
+    "round": 3,
+    "sample": "33",
+    "expected": "Quota exhausted",
+    "predicted": "Queue backlog",
+    "correct": false,
+    "choices": [
+      "Queue backlog",
+      "Quota exhausted",
+      "Connection refused",
+      "Missing template"
+    ]
+  },
+  {
+    "round": 3,
+    "sample": "34",
+    "expected": "No evidence of cause",
+    "predicted": "Clock skew",
+    "correct": false,
+    "choices": [
+      "Memory limit reached",
+      "Clock skew",
+      "No evidence of cause",
+      "Port already in use"
+    ]
+  },
+  {
+    "round": 3,
+    "sample": "35",
+    "expected": "Healthy request",
+    "predicted": "Rate limiting",
+    "correct": false,
+    "choices": [
+      "Rate limiting",
+      "Schema version mismatch",
+      "Memory limit reached",
+      "Healthy request"
+    ]
+  },
+  {
+    "round": 3,
+    "sample": "36",
+    "expected": "Transient failure recovered",
+    "predicted": "Transient failure recovered",
+    "correct": true,
+    "choices": [
+      "Transient failure recovered",
+      "Expired TLS certificate",
+      "Payload too large",
+      "Upstream timeout"
+    ]
+  },
+  {
+    "round": 3,
+    "sample": "01",
+    "expected": "Missing database file",
+    "predicted": "Memory limit reached",
+    "correct": false,
+    "choices": [
+      "Memory limit reached",
+      "Missing database file",
+      "Healthy request",
+      "Transaction deadlock"
+    ]
+  },
+  {
+    "round": 3,
+    "sample": "02",
+    "expected": "Database lock contention",
+    "predicted": "Database storage full",
+    "correct": false,
+    "choices": [
+      "Database storage full",
+      "Queue backlog",
+      "Database lock contention",
+      "Expired TLS certificate"
+    ]
+  },
+  {
+    "round": 3,
+    "sample": "03",
+    "expected": "Database pool exhaustion",
+    "predicted": "Missing database file",
+    "correct": false,
+    "choices": [
+      "Database storage full",
+      "Missing database file",
+      "Queue backlog",
+      "Database pool exhaustion"
+    ]
+  },
+  {
+    "round": 3,
+    "sample": "04",
+    "expected": "Schema version mismatch",
+    "predicted": "Schema version mismatch",
+    "correct": true,
+    "choices": [
+      "Schema version mismatch",
+      "Dependency version conflict",
+      "Quota exhausted",
+      "Transaction deadlock"
+    ]
+  },
+  {
+    "round": 3,
+    "sample": "05",
+    "expected": "Read-only database",
+    "predicted": "Transient failure recovered",
+    "correct": false,
+    "choices": [
+      "Transient failure recovered",
+      "Read-only database",
+      "Invalid configuration type",
+      "Rate limiting"
+    ]
+  },
+  {
+    "round": 3,
+    "sample": "06",
+    "expected": "Duplicate key",
+    "predicted": "Read-only database",
+    "correct": false,
+    "choices": [
+      "Read-only database",
+      "Cache eviction pressure",
+      "Duplicate key",
+      "Schema version mismatch"
+    ]
+  },
+  {
+    "round": 3,
+    "sample": "07",
+    "expected": "Transaction deadlock",
+    "predicted": "Database storage full",
+    "correct": false,
+    "choices": [
+      "Schema version mismatch",
+      "Database storage full",
+      "Invalid JSON",
+      "Transaction deadlock"
+    ]
+  },
+  {
+    "round": 3,
+    "sample": "08",
+    "expected": "Database storage full",
+    "predicted": "Quota exhausted",
+    "correct": false,
+    "choices": [
+      "Database storage full",
+      "Quota exhausted",
+      "Queue backlog",
+      "Read-only database"
+    ]
+  },
+  {
+    "round": 3,
+    "sample": "09",
+    "expected": "DNS lookup failure",
+    "predicted": "Missing database file",
+    "correct": false,
+    "choices": [
+      "Missing database file",
+      "DNS lookup failure",
+      "Transaction deadlock",
+      "Rate limiting"
+    ]
+  },
+  {
+    "round": 4,
+    "sample": "10",
+    "expected": "Connection refused",
+    "predicted": "DNS lookup failure",
+    "correct": false,
+    "choices": [
+      "Unsupported encoding",
+      "DNS lookup failure",
+      "Quota exhausted",
+      "Connection refused"
+    ]
+  },
+  {
+    "round": 4,
+    "sample": "11",
+    "expected": "Upstream timeout",
+    "predicted": "File permission denied",
+    "correct": false,
+    "choices": [
+      "Upstream timeout",
+      "File permission denied",
+      "Quota exhausted",
+      "Missing template"
+    ]
+  },
+  {
+    "round": 4,
+    "sample": "12",
+    "expected": "Expired TLS certificate",
+    "predicted": "Schema version mismatch",
+    "correct": false,
+    "choices": [
+      "Schema version mismatch",
+      "Expired TLS certificate",
+      "Clock skew",
+      "Redirect loop"
+    ]
+  },
+  {
+    "round": 4,
+    "sample": "13",
+    "expected": "Rate limiting",
+    "predicted": "Upstream timeout",
+    "correct": false,
+    "choices": [
+      "Upstream timeout",
+      "Unsupported encoding",
+      "Rate limiting",
+      "Memory limit reached"
+    ]
+  },
+  {
+    "round": 4,
+    "sample": "14",
+    "expected": "Upstream maintenance",
+    "predicted": "Quota exhausted",
+    "correct": false,
+    "choices": [
+      "Quota exhausted",
+      "Expired credential",
+      "Connection refused",
+      "Upstream maintenance"
+    ]
+  },
+  {
+    "round": 4,
+    "sample": "15",
+    "expected": "Redirect loop",
+    "predicted": "Redirect loop",
+    "correct": true,
+    "choices": [
+      "Redirect loop",
+      "Read-only database",
+      "Upstream timeout",
+      "Database storage full"
+    ]
+  },
+  {
+    "round": 4,
+    "sample": "16",
+    "expected": "Payload too large",
+    "predicted": "Payload too large",
+    "correct": true,
+    "choices": [
+      "File descriptor exhaustion",
+      "Payload too large",
+      "Database lock contention",
+      "Read-only database"
+    ]
+  },
+  {
+    "round": 4,
+    "sample": "17",
+    "expected": "Expired credential",
+    "predicted": "Invalid configuration type",
+    "correct": false,
+    "choices": [
+      "Invalid configuration type",
+      "Redirect loop",
+      "Expired credential",
+      "Healthy request"
+    ]
+  },
+  {
+    "round": 4,
+    "sample": "18",
+    "expected": "Missing configuration",
+    "predicted": "Thread pool saturation",
+    "correct": false,
+    "choices": [
+      "Thread pool saturation",
+      "Memory limit reached",
+      "Schema version mismatch",
+      "Missing configuration"
+    ]
+  },
+  {
+    "round": 4,
+    "sample": "19",
+    "expected": "Invalid configuration type",
+    "predicted": "Invalid configuration type",
+    "correct": true,
+    "choices": [
+      "Invalid configuration type",
+      "Healthy request",
+      "File descriptor exhaustion",
+      "Missing database file"
+    ]
+  },
+  {
+    "round": 4,
+    "sample": "20",
+    "expected": "File permission denied",
+    "predicted": "Clock skew",
+    "correct": false,
+    "choices": [
+      "Clock skew",
+      "File permission denied",
+      "Message too old",
+      "Duplicate key"
+    ]
+  },
+  {
+    "round": 4,
+    "sample": "21",
+    "expected": "Missing template",
+    "predicted": "Read-only database",
+    "correct": false,
+    "choices": [
+      "Read-only database",
+      "Dependency version conflict",
+      "Missing template",
+      "Schema version mismatch"
+    ]
+  },
+  {
+    "round": 4,
+    "sample": "22",
+    "expected": "Invalid JSON",
+    "predicted": "Thread pool saturation",
+    "correct": false,
+    "choices": [
+      "Upstream timeout",
+      "Thread pool saturation",
+      "Read-only database",
+      "Invalid JSON"
+    ]
+  },
+  {
+    "round": 4,
+    "sample": "23",
+    "expected": "Unsupported encoding",
+    "predicted": "Unsupported encoding",
+    "correct": true,
+    "choices": [
+      "Unsupported encoding",
+      "File descriptor exhaustion",
+      "Payload too large",
+      "Cache eviction pressure"
+    ]
+  },
+  {
+    "round": 4,
+    "sample": "24",
+    "expected": "Clock skew",
+    "predicted": "Port already in use",
+    "correct": false,
+    "choices": [
+      "Port already in use",
+      "Clock skew",
+      "Invalid JSON",
+      "Expired credential"
+    ]
+  },
+  {
+    "round": 4,
+    "sample": "25",
+    "expected": "Memory limit reached",
+    "predicted": "DNS lookup failure",
+    "correct": false,
+    "choices": [
+      "DNS lookup failure",
+      "Dependency version conflict",
+      "Memory limit reached",
+      "Connection refused"
+    ]
+  },
+  {
+    "round": 4,
+    "sample": "26",
+    "expected": "File descriptor exhaustion",
+    "predicted": "Missing template",
+    "correct": false,
+    "choices": [
+      "Memory limit reached",
+      "Missing template",
+      "File permission denied",
+      "File descriptor exhaustion"
+    ]
+  },
+  {
+    "round": 4,
+    "sample": "27",
+    "expected": "Queue backlog",
+    "predicted": "Queue backlog",
+    "correct": true,
+    "choices": [
+      "Queue backlog",
+      "Missing template",
+      "Dependency version conflict",
+      "Payload too large"
+    ]
+  },
+  {
+    "round": 4,
+    "sample": "28",
+    "expected": "Thread pool saturation",
+    "predicted": "Port already in use",
+    "correct": false,
+    "choices": [
+      "Port already in use",
+      "Thread pool saturation",
+      "Missing template",
+      "DNS lookup failure"
+    ]
+  },
+  {
+    "round": 4,
+    "sample": "29",
+    "expected": "Port already in use",
+    "predicted": "Transaction deadlock",
+    "correct": false,
+    "choices": [
+      "Transaction deadlock",
+      "Memory limit reached",
+      "Port already in use",
+      "Invalid JSON"
+    ]
+  },
+  {
+    "round": 4,
+    "sample": "30",
+    "expected": "Dependency version conflict",
+    "predicted": "Redirect loop",
+    "correct": false,
+    "choices": [
+      "Redirect loop",
+      "Unsupported encoding",
+      "Transient failure recovered",
+      "Dependency version conflict"
+    ]
+  },
+  {
+    "round": 4,
+    "sample": "31",
+    "expected": "Message too old",
+    "predicted": "Message too old",
+    "correct": true,
+    "choices": [
+      "Message too old",
+      "Transaction deadlock",
+      "Unsupported encoding",
+      "Port already in use"
+    ]
+  },
+  {
+    "round": 4,
+    "sample": "32",
+    "expected": "Cache eviction pressure",
+    "predicted": "Rate limiting",
+    "correct": false,
+    "choices": [
+      "Rate limiting",
+      "Cache eviction pressure",
+      "Queue backlog",
+      "Redirect loop"
+    ]
+  },
+  {
+    "round": 4,
+    "sample": "33",
+    "expected": "Quota exhausted",
+    "predicted": "Queue backlog",
+    "correct": false,
+    "choices": [
+      "Queue backlog",
+      "Connection refused",
+      "Quota exhausted",
+      "Missing template"
+    ]
+  },
+  {
+    "round": 4,
+    "sample": "34",
+    "expected": "No evidence of cause",
+    "predicted": "Memory limit reached",
+    "correct": false,
+    "choices": [
+      "Memory limit reached",
+      "Clock skew",
+      "Port already in use",
+      "No evidence of cause"
+    ]
+  },
+  {
+    "round": 4,
+    "sample": "35",
+    "expected": "Healthy request",
+    "predicted": "Healthy request",
+    "correct": true,
+    "choices": [
+      "Healthy request",
+      "Rate limiting",
+      "Schema version mismatch",
+      "Memory limit reached"
+    ]
+  },
+  {
+    "round": 4,
+    "sample": "36",
+    "expected": "Transient failure recovered",
+    "predicted": "Expired TLS certificate",
+    "correct": false,
+    "choices": [
+      "Expired TLS certificate",
+      "Transient failure recovered",
+      "Payload too large",
+      "Upstream timeout"
+    ]
+  },
+  {
+    "round": 4,
+    "sample": "01",
+    "expected": "Missing database file",
+    "predicted": "Memory limit reached",
+    "correct": false,
+    "choices": [
+      "Memory limit reached",
+      "Healthy request",
+      "Missing database file",
+      "Transaction deadlock"
+    ]
+  },
+  {
+    "round": 4,
+    "sample": "02",
+    "expected": "Database lock contention",
+    "predicted": "Database storage full",
+    "correct": false,
+    "choices": [
+      "Database storage full",
+      "Queue backlog",
+      "Expired TLS certificate",
+      "Database lock contention"
+    ]
+  },
+  {
+    "round": 4,
+    "sample": "03",
+    "expected": "Database pool exhaustion",
+    "predicted": "Database storage full",
+    "correct": false,
+    "choices": [
+      "Database pool exhaustion",
+      "Database storage full",
+      "Missing database file",
+      "Queue backlog"
+    ]
+  },
+  {
+    "round": 4,
+    "sample": "04",
+    "expected": "Schema version mismatch",
+    "predicted": "Dependency version conflict",
+    "correct": false,
+    "choices": [
+      "Dependency version conflict",
+      "Schema version mismatch",
+      "Quota exhausted",
+      "Transaction deadlock"
+    ]
+  },
+  {
+    "round": 4,
+    "sample": "05",
+    "expected": "Read-only database",
+    "predicted": "Invalid configuration type",
+    "correct": false,
+    "choices": [
+      "Transient failure recovered",
+      "Invalid configuration type",
+      "Read-only database",
+      "Rate limiting"
+    ]
+  },
+  {
+    "round": 4,
+    "sample": "06",
+    "expected": "Duplicate key",
+    "predicted": "Read-only database",
+    "correct": false,
+    "choices": [
+      "Read-only database",
+      "Cache eviction pressure",
+      "Schema version mismatch",
+      "Duplicate key"
+    ]
+  },
+  {
+    "round": 4,
+    "sample": "07",
+    "expected": "Transaction deadlock",
+    "predicted": "Transaction deadlock",
+    "correct": true,
+    "choices": [
+      "Transaction deadlock",
+      "Schema version mismatch",
+      "Database storage full",
+      "Invalid JSON"
+    ]
+  },
+  {
+    "round": 4,
+    "sample": "08",
+    "expected": "Database storage full",
+    "predicted": "Read-only database",
+    "correct": false,
+    "choices": [
+      "Quota exhausted",
+      "Database storage full",
+      "Queue backlog",
+      "Read-only database"
+    ]
+  },
+  {
+    "round": 4,
+    "sample": "09",
+    "expected": "DNS lookup failure",
+    "predicted": "Missing database file",
+    "correct": false,
+    "choices": [
+      "Missing database file",
+      "Transaction deadlock",
+      "DNS lookup failure",
+      "Rate limiting"
+    ]
+  }
+]

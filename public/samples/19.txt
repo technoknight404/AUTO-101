@@ -1,0 +1,3 @@
+18:00:00 INFO jobs request_id=demo-19 started
+18:00:01 ERROR jobs setting WORKER_COUNT expected integer got 'many'
+18:00:02 INFO jobs configuration rejected

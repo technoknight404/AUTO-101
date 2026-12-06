@@ -1,0 +1,3 @@
+18:00:00 INFO cache request_id=demo-32 started
+18:00:01 ERROR cache evictions=2400/min memory_at_limit=true hit_rate=0.08
+18:00:02 INFO cache backend reads increased

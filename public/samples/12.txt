@@ -1,0 +1,3 @@
+18:00:00 INFO sync request_id=demo-12 started
+18:00:01 ERROR sync peer certificate expired at 00:00Z
+18:00:02 INFO sync sync request aborted

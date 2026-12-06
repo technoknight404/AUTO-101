@@ -1,0 +1,3 @@
+18:00:00 INFO payments request_id=demo-07 started
+18:00:01 ERROR payments deadlock detected between transactions 17 and 24
+18:00:02 INFO payments transaction 24 aborted

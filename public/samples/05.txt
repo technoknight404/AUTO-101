@@ -1,0 +1,3 @@
+18:00:00 INFO billing request_id=demo-05 started
+18:00:01 ERROR billing attempt to write a readonly database
+18:00:02 INFO billing invoice insert failed

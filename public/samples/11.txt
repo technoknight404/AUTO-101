@@ -1,0 +1,3 @@
+18:00:00 INFO gateway request_id=demo-11 started
+18:00:01 ERROR gateway inventory read deadline exceeded after 3000ms
+18:00:02 INFO gateway checkout returned 504

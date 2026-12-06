@@ -1,0 +1,3 @@
+18:00:00 INFO scheduler request_id=demo-24 started
+18:00:01 ERROR scheduler clock differs from coordinator by 420s; tolerance=30s
+18:00:02 INFO scheduler lease renewal rejected

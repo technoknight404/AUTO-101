@@ -1,0 +1,3 @@
+18:00:00 INFO shipping request_id=demo-09 started
+18:00:01 ERROR shipping resolver returned NXDOMAIN for carrier.internal
+18:00:02 INFO shipping label generation deferred

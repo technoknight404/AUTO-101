@@ -1,0 +1,3 @@
+18:00:00 INFO catalog request_id=demo-04 started
+18:00:01 ERROR catalog query failed: no such column product_currency
+18:00:02 INFO catalog product list returned 500

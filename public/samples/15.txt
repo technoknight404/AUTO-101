@@ -1,0 +1,3 @@
+18:00:00 INFO web request_id=demo-15 started
+18:00:01 ERROR web redirect limit exceeded between /home and /login
+18:00:02 INFO web request aborted

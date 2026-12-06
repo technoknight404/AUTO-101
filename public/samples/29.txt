@@ -1,0 +1,3 @@
+18:00:00 INFO listener request_id=demo-29 started
+18:00:01 ERROR listener bind failed: address already in use on port 9000
+18:00:02 INFO listener listener startup failed

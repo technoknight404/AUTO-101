@@ -27,6 +27,8 @@ The recovery timer starts on the first failed fetch and stops on the next succes
 
 ## Phase 1 verification
 
+Both interfaces provide the same 36 synthetic logs from `public/samples/`. Each sample is independent of the live order-service timeline. To reproduce the local model benchmark after installing the optional model dependencies below, run `python stress_logs.py --rounds 4 --output rerun.json`. The four-choice benchmark rotates answer positions. The recorded run in `sample-results.json` scored 33/144; its predictions are unsuitable for automatic incident diagnosis.
+
 On December 6, 2026, the production browser check fetched ORD-1042, triggered the SQLite open error, restored the path, fetched the same order again, downloaded the numbered recovery log, and reset the demo. The local UI regression test passes with `python -m unittest test_demo`.
 
 The local inference probe runs a pinned SmolLM2-135M-Instruct model on CPU. It asks a factual question and checks that the model generates the expected city name. The first run downloads about 140 MB into the user model cache. Run these commands in an environment with the optional model dependencies:

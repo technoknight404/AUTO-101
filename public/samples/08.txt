@@ -1,0 +1,3 @@
+18:00:00 INFO ledger request_id=demo-08 started
+18:00:01 ERROR ledger sqlite write failed: database or disk is full
+18:00:02 INFO ledger commit failed

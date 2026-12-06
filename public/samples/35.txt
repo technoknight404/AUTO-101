@@ -1,0 +1,3 @@
+18:00:00 INFO orders request_id=demo-35 started
+18:00:01 INFO orders lookup result=ok id=ORD-1042
+18:00:02 INFO orders order delivered
