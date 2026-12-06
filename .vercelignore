@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+.env*
+.streamlit/
+requirements.txt
+app.py
+test_demo.py
+check_model.py

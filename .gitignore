@@ -1,4 +1,8 @@
 .venv/
+.vercel/
 __pycache__/
 .env
 .streamlit/secrets.toml
+
+.vercel
+.env*

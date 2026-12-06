@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FixPilot AI · Order service</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101b20;color:#eef6f3;font:16px/1.6 Inter,system-ui,sans-serif}main{max-width:800px;margin:auto;padding:5vh 20px}header{border-bottom:1px solid #536761;padding-bottom:14px;color:#8ee5bb;font-weight:700}section{background:#19292e;border:1px solid #394e50;border-radius:14px;padding:22px;margin:18px 0}h1{font-size:clamp(32px,6vw,48px);margin:0}h2{margin:0}button{font:inherit;color:inherit;background:#26393e;border:1px solid #718481;border-radius:8px;padding:8px 14px;margin:4px 4px 4px 0;cursor:pointer}#fetch{background:#9be7c1;color:#102c20;font-weight:650}pre{white-space:pre-wrap;overflow-wrap:anywhere;color:#bce4d1}output{display:block;margin-top:12px}button:disabled{opacity:.55}
+</style></head><body><main><header>FixPilot AI</header>
+<section><h1>Order service</h1><p>Demo order <strong>ORD-1042</strong> · Database <code id="path">orders.db</code></p>
+<button id="fetch">Fetch order</button><button id="toggle">Use missing database path</button>
+<output id="result" aria-live="polite"></output><small id="timer"></small></section>
+<section><h2>Service logs</h2><pre id="logs">Fetch the order to capture the first request.</pre>
+<button id="download" disabled>Download logs</button><button id="reset">Reset demo</button></section></main>
+<script src="/demo.js"></script></body></html>
