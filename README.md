@@ -21,6 +21,8 @@ python -m venv .venv
 
 Each browser session uses a temporary seeded database. Requests open the database read-only so a missing path reliably fails.
 
+The recovery timer starts on the first failed fetch and stops on the next successful fetch. Repeated failures keep the original start time. The elapsed time includes the operator's actions. The downloadable log includes the selected database filenames and the verified recovery event.
+
 ## Optional model connectivity check
 
 The demo runs offline. For a live generation check, configure your local environment with an OpenAI API key in `OPENAI_API_KEY` and an accessible model name in `OPENAI_MODEL`, then run `python check_model.py`. This makes one API request with a short test prompt. Keep credentials outside the repository.

@@ -1,6 +1,7 @@
 from datetime import datetime, timezone
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from time import monotonic
 
 import streamlit as st
 
@@ -16,6 +17,9 @@ if "workspace" not in state:
     state.broken = False
     state.result = ""
 
+state.setdefault("failed_at", None)
+state.setdefault("recovery_seconds", None)
+
 
 def log(message):
     now = datetime.now(timezone.utc).strftime("%H:%M:%S")
@@ -28,19 +32,32 @@ st.caption(f"Demo order · {ORDER_ID}")
 if st.button("Restore database path" if state.broken else "Use missing database path"):
     state.broken = not state.broken
     state.result = ""
-    log("INFO config.database updated")
+    target = "missing.db" if state.broken else "orders.db"
+    log(f"INFO config.database updated file={target}")
     st.rerun()
 
 filename = "missing.db" if state.broken else "orders.db"
 st.text(f"Configured database: {filename}")
 if st.button("Fetch order", type="primary"):
     status = fetch_order(Path(state.workspace.name) / filename, log)
+    if status is None and state.failed_at is None:
+        state.failed_at = monotonic()
+        state.recovery_seconds = None
+    elif status is not None and state.failed_at is not None:
+        state.recovery_seconds = monotonic() - state.failed_at
+        state.failed_at = None
+        log(f"INFO orders.recovery verified id={ORDER_ID} elapsed_seconds={state.recovery_seconds:.2f}")
     state.result = f"{ORDER_ID} · {status}" if status else "Order service unavailable"
 if state.result:
     if state.result == "Order service unavailable":
         st.error(state.result)
     else:
         st.success(state.result)
+
+if state.failed_at is not None:
+    st.caption("Awaiting a successful order fetch to confirm recovery.")
+elif state.recovery_seconds is not None:
+    st.metric("Failed fetch to confirmed recovery", f"{state.recovery_seconds:.2f} s")
 
 st.subheader("Service logs")
 if state.events:
@@ -51,6 +68,8 @@ else:
 
 if st.button("Reset demo"):
     state.events = []
+    state.failed_at = None
+    state.recovery_seconds = None
     state.broken = False
     state.result = ""
     st.rerun()
