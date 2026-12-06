@@ -2,6 +2,14 @@
 
 Homingo Hack Days, Phase 1. Reproduce an order-service outage and capture the SQLite error that explains it.
 
+## Phase 2 incident diagnosis
+
+Choose the order-service timeline, a library sample or a UTF-8 log file, then select **Analyze log**. Expand a citation to inspect its redacted source line. For a live outage, restore the database path and select **Verify recovery** to issue a fresh order lookup on the public demo.
+
+The default engine matches individual error lines to five runbooks using weighted word overlap and exact phrases. It requests more evidence when matches are weak or competing. Common credential patterns are masked; use sanitized logs. Uploaded files are sent to the FixPilot analysis endpoint for the request. Optional hosted review sends a limited redacted excerpt to Vercel AI Gateway only when requested and configured with a server-side `AI_GATEWAY_API_KEY`. The app labels the fallback if review is unavailable. A valid line number and matching quote are necessary to display a model-selected runbook; a matching quote alone cannot prove causality.
+
+Run `python -m unittest test_demo test_diagnosis` in the Streamlit environment to check the demo journey, planned incidents, input limits, redaction, and ambiguous logs.
+
 [Open the live demo](https://fixpilot-auto-101.vercel.app). The hosted version runs the same SQLite lookup in a Vercel Function. Each request gets a fresh fixture, and the browser keeps the incident timeline until reset.
 
 ## Run locally

@@ -13,5 +13,18 @@
 <section><h2>Sample incident logs</h2>
 <label for="sample">Choose a synthetic incident</label>
 <select id="sample" disabled><option value="">Select a log</option></select>
-<pre id="sample-log" aria-live="polite"></pre></section></main>
-<script src="/demo.js"></script></body></html>
+<pre id="sample-log" aria-live="polite"></pre></section>
+<section><h2>Diagnose an incident</h2>
+<label for="source">Log source</label>
+<select id="source"><option value="live">Order service</option><option value="sample">Selected sample</option><option value="file">Upload a log</option></select>
+<input id="file" type="file" accept=".log,.txt,text/plain" hidden>
+<p><small>Analyzes up to 96 KiB on the FixPilot server. Reports use an offline runbook matcher.</small></p>
+<label><input id="review" type="checkbox"> Request hosted AI review of redacted lines (when configured)</label><br>
+<button id="analyze">Analyze log</button>
+<output id="analysis-status" aria-live="polite"></output>
+<article id="report" hidden><h3 id="cause"></h3>
+<strong>Observed symptom</strong><pre id="symptom"></pre>
+<div id="evidence"></div><h4>Next action</h4><p id="action"></p>
+<h4>Recovery check</h4><p id="verification"></p>
+<button id="retry" hidden>Verify recovery</button></article></section></main>
+<script src="/demo.js"></script><script src="/diagnose.js"></script></body></html>

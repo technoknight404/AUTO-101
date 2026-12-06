@@ -7,6 +7,7 @@ from time import monotonic
 import streamlit as st
 
 from orders import ORDER_ID, fetch_order, seed_database
+from diagnosis import LIMIT, diagnose, model_review
 
 
 st.set_page_config(page_title="FixPilot AI", page_icon="🛠️")
@@ -82,3 +83,38 @@ sample = st.selectbox("Choose a synthetic incident", sorted(labels), index=None,
                       format_func=lambda key: f"{key} · {labels[key]}")
 if sample:
     st.code((sample_dir / f"{sample}.txt").read_text(encoding="utf-8"), language="text")
+
+st.subheader("Diagnose an incident")
+source = st.radio("Log source", ["Order service", "Selected sample", "Upload a log"], horizontal=True)
+text = "\n".join(state.events)
+if source == "Selected sample":
+    text = (sample_dir / f"{sample}.txt").read_text(encoding="utf-8") if sample else ""
+elif source == "Upload a log":
+    upload = st.file_uploader("UTF-8 text log, up to 96 KiB", type=["log", "txt"])
+    text = ""
+    if upload:
+        if upload.size > LIMIT:
+            st.error("Choose a log of 96 KiB or smaller.")
+        else:
+            try:
+                text = upload.getvalue().decode("utf-8-sig")
+            except UnicodeError:
+                st.error("Choose a UTF-8 text log.")
+review = st.checkbox("Request hosted AI review of redacted lines (when configured)")
+if st.button("Analyze log", disabled=not text.strip()):
+    try:
+        report = diagnose(text)
+        if review:
+            model_review(report)
+        st.caption(report["method"])
+        if "notice" in report:
+            st.info(report["notice"])
+        st.subheader(report["cause"])
+        st.text(report["symptom"])
+        for number in report["citations"]:
+            with st.expander(f"Evidence · line {number}"):
+                st.code(report["lines"][number-1], language="text")
+        st.write(report["action"])
+        st.write(report["verify"])
+    except ValueError as error:
+        st.error(str(error))
