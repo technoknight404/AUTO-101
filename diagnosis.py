@@ -72,6 +72,8 @@ for name, (_, action, check) in {**SIGNATURES, **METRICS}.items():
 CLAUSE = re.compile(r";|\s+\b(?:but|however|whereas)\b\s*|,\s*(?=(?:confirmed|actual|instead)\b)", re.I)
 UNCERTAIN = re.compile(
     r"\b(?:rul(?:e[ds]?|ing) out|excluded|disproven|unconfirmed|suspected|"
+    r"(?:did not|didn['’]t|never) (?:occur|happen|recur)|never (?:occurred|happened|recurred)|"
+    r"(?:has|have|had) (?:not|never) (?:occurred|happened|recurred)|"
     r"no (?:evidence|signs?) of|not (?:caused by|observed|detected|confirmed)|"
     r"(?:no|without) (?:an? )?(?:upstream |read |database |dns )?(?:timeout|lock|failure))\b", re.I)
 MISSED_DEADLINE = re.compile(
@@ -127,6 +129,26 @@ def match_clause(clause):
         yield label, 1.0 if phrase in clause.lower() else score
 
 
+DENIED_QUOTE = re.compile(
+    r'''"[^"\n]*"\s+(?:(?:did not|didn['’]t) (?:occur|happen|recur)|never (?:occurred|happened|recurred))\b''',
+    re.I)
+
+
+def evidence_clauses(line):
+    """A semicolon inside a quoted, denied event cannot end its negation scope."""
+    start = 0
+    for match in DENIED_QUOTE.finditer(line):
+        yield from CLAUSE.split(line[start:match.start()])
+        yield match.group()
+        start = match.end()
+    yield from CLAUSE.split(line[start:])
+
+
+def affirmed(pattern, line):
+    return any(re.search(pattern, clause, re.I) and not UNCERTAIN.search(clause)
+               for clause in evidence_clauses(line))
+
+
 TIMESTAMP_PREFIX = re.compile(
     r"^\s*(?:\d+\s+)?(?:\d{4}-\d{2}-\d{2}[T ])?\d{2}:\d{2}:\d{2}"
     r"(?:[.,]\d+)?(?:Z|[+-]\d{2}:\d{2})?\s+")
@@ -144,7 +166,7 @@ def diagnose(text):
     groups = {}
     # Only the demo's explicit verification closes its previous order-service errors.
     recovery = max((n for n, line in enumerate(lines, 1)
-                    if re.search(r"\bINFO orders\.recovery verified id=ORD-1042\b", line)), default=0)
+                    if affirmed(r"\bINFO orders\.recovery verified id=ORD-1042\b", line)), default=0)
     for number, line in enumerate(lines, 1):
         if number < recovery and re.search(r"\b(?:ERROR|WARN) orders\.(?:lookup|database)\b", line):
             continue
@@ -158,9 +180,9 @@ def diagnose(text):
             groups[message].append(number)
             continue
         groups[message] = [number]
-        if re.search(r"\bretry succeeded\b", line, re.I):
+        if affirmed(r"\bretry succeeded\b", line):
             continue
-        for clause in CLAUSE.split(line):
+        for clause in evidence_clauses(line):
             uncertain = UNCERTAIN.search(clause)
             if uncertain:
                 disputed.update(label for label in RUNBOOKS if label.lower() in clause.lower())
@@ -190,11 +212,11 @@ def diagnose(text):
         action = "The order-service timeline records a successful verification for ORD-1042."
         verify = "Repeat the order lookup to check its current status."
     elif not symptoms:
-        successes = [n for n, line in enumerate(lines, 1) if re.search(r"\blookup result=ok\b", line, re.I)]
+        successes = [n for n, line in enumerate(lines, 1) if affirmed(r"\blookup result=ok\b", line)]
         if successes:
             cause, citations = "Healthy request", successes[-1:]
             action, verify = "The recorded lookup succeeded.", "Fetch the same order to check its current status."
-    if len(groups) == 1 and re.search(r"\bretry succeeded\b", lines[symptoms[0]-1], re.I):
+    if len(groups) == 1 and affirmed(r"\bretry succeeded\b", lines[symptoms[0]-1]):
         cause, citations = "Transient failure recovered", [symptoms[-1]]
         action, verify = "The log records a successful retry. Check whether failures recur.", "Verify the next request completes on its first attempt."
     return {"method": "Offline runbook matcher", "cause": cause, "action": action, "verify": verify, "lines": lines,
@@ -247,10 +269,10 @@ def model_review(report):
         if not (label in RUNBOOKS and type(number) is int and number in visible
                 and isinstance(quote, str) and len(quote.strip()) >= 5 and quote in visible[number]):
             raise ValueError("Unverified evidence")
-        if any(UNCERTAIN.search(clause) and quote in clause for clause in CLAUSE.split(lines[number-1])):
+        if any(UNCERTAIN.search(clause) and quote in clause for clause in evidence_clauses(lines[number-1])):
             raise ValueError("Quoted hypothesis is disputed")
         if any(UNCERTAIN.search(clause) and any(name == label and score >= 0.79
-               for name, score in match_clause(clause)) for line in lines for clause in CLAUSE.split(line)):
+               for name, score in match_clause(clause)) for line in lines for clause in evidence_clauses(line)):
             raise ValueError("Report contains contrary evidence")
         _, action, verify = RUNBOOKS[label]
         report.update(method="Hosted model · quoted evidence", cause=label, citations=[number],

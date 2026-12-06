@@ -5,6 +5,23 @@ from diagnosis import LIMIT, diagnose, review_excerpt
 
 
 class DiagnosisTests(unittest.TestCase):
+    def test_explicitly_absent_library_signatures(self):
+        for status in ["retry succeeded", "lookup result=ok", "INFO orders.recovery verified id=ORD-1042"]:
+            self.assertEqual(diagnose(f'WARN "{status}" did not occur.')["cause"], "Insufficient evidence")
+        for case in range(1, 34):
+            path = Path(__file__).parent / "public" / "samples" / f"{case:02}.txt"
+            signature = path.read_text().splitlines()[1].split(" ", 3)[-1]
+            with self.subTest(case=case):
+                report = diagnose(f'ERROR checkout returned 500\nINFO diagnostic check: "{signature}" did not occur.')
+                self.assertEqual(report["cause"], "Insufficient evidence")
+
+    def test_denial_scope_preserves_separate_confirmation(self):
+        for suffix in ["did not occur", "didn’t happen", "never occurred"]:
+            text = f'ERROR "upstream read timeout; database is locked" {suffix}; confirmed EADDRINUSE'
+            with self.subTest(suffix=suffix):
+                self.assertEqual(diagnose(text)["cause"], "Port already in use")
+        self.assertEqual(diagnose("WARN dependency did not respond before its deadline")["cause"],
+                         "Upstream timeout")
     def test_retry_burst_keeps_original_source_numbers(self):
         retries = [f"{i:03d}  18:00:{i % 60:02d}Z  WARN checkout retry pending" for i in range(1, 101)]
         log = "\n".join(retries + ["INFO new deployment", "ERROR upstream read timeout", "INFO trace closed"])
