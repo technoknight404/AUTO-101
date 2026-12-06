@@ -48,7 +48,7 @@ def variants(lines, clue):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output", type=Path, default=ROOT / "phase2-expanded-results.json")
+    parser.add_argument("--output", type=Path, default=ROOT / "qa" / "phase2-expanded-results.json")
     args = parser.parse_args()
     results = []
     for key, name, expected, lines, clue in cases():

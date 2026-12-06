@@ -1,0 +1,1602 @@
+[
+  {
+    "user": 1,
+    "scenario": 1,
+    "expected": "Database open failure",
+    "actual": "Database open failure",
+    "passed": true,
+    "ms": 190.63
+  },
+  {
+    "user": 1,
+    "scenario": 2,
+    "expected": "Database lock contention",
+    "actual": "Database lock contention",
+    "passed": true,
+    "ms": 11.8
+  },
+  {
+    "user": 1,
+    "scenario": 3,
+    "expected": "Database pool exhaustion",
+    "actual": "Database pool exhaustion",
+    "passed": true,
+    "ms": 6.01
+  },
+  {
+    "user": 1,
+    "scenario": 4,
+    "expected": "Schema version mismatch",
+    "actual": "Schema version mismatch",
+    "passed": true,
+    "ms": 7.17
+  },
+  {
+    "user": 2,
+    "scenario": 5,
+    "expected": "Read-only database",
+    "actual": "Read-only database",
+    "passed": true,
+    "ms": 191.9
+  },
+  {
+    "user": 2,
+    "scenario": 6,
+    "expected": "Duplicate key",
+    "actual": "Duplicate key",
+    "passed": true,
+    "ms": 13.67
+  },
+  {
+    "user": 2,
+    "scenario": 7,
+    "expected": "Transaction deadlock",
+    "actual": "Transaction deadlock",
+    "passed": true,
+    "ms": 5.67
+  },
+  {
+    "user": 2,
+    "scenario": 8,
+    "expected": "Storage capacity exhausted",
+    "actual": "Storage capacity exhausted",
+    "passed": true,
+    "ms": 6.14
+  },
+  {
+    "user": 3,
+    "scenario": 9,
+    "expected": "DNS lookup failure",
+    "actual": "DNS lookup failure",
+    "passed": true,
+    "ms": 191.59
+  },
+  {
+    "user": 3,
+    "scenario": 10,
+    "expected": "Connection refused",
+    "actual": "Connection refused",
+    "passed": true,
+    "ms": 9.65
+  },
+  {
+    "user": 3,
+    "scenario": 11,
+    "expected": "Upstream timeout",
+    "actual": "Upstream timeout",
+    "passed": true,
+    "ms": 24.43
+  },
+  {
+    "user": 3,
+    "scenario": 12,
+    "expected": "Expired TLS certificate",
+    "actual": "Expired TLS certificate",
+    "passed": true,
+    "ms": 4.94
+  },
+  {
+    "user": 4,
+    "scenario": 13,
+    "expected": "Rate limiting",
+    "actual": "Rate limiting",
+    "passed": true,
+    "ms": 196.43
+  },
+  {
+    "user": 4,
+    "scenario": 14,
+    "expected": "Upstream maintenance",
+    "actual": "Upstream maintenance",
+    "passed": true,
+    "ms": 7.83
+  },
+  {
+    "user": 4,
+    "scenario": 15,
+    "expected": "Redirect loop",
+    "actual": "Redirect loop",
+    "passed": true,
+    "ms": 7.09
+  },
+  {
+    "user": 4,
+    "scenario": 16,
+    "expected": "Payload too large",
+    "actual": "Payload too large",
+    "passed": true,
+    "ms": 6.19
+  },
+  {
+    "user": 5,
+    "scenario": 17,
+    "expected": "Expired credential",
+    "actual": "Expired credential",
+    "passed": true,
+    "ms": 194.6
+  },
+  {
+    "user": 5,
+    "scenario": 18,
+    "expected": "Missing configuration",
+    "actual": "Missing configuration",
+    "passed": true,
+    "ms": 9.42
+  },
+  {
+    "user": 5,
+    "scenario": 19,
+    "expected": "Invalid configuration type",
+    "actual": "Invalid configuration type",
+    "passed": true,
+    "ms": 3.7
+  },
+  {
+    "user": 5,
+    "scenario": 20,
+    "expected": "File permission denied",
+    "actual": "File permission denied",
+    "passed": true,
+    "ms": 6.21
+  },
+  {
+    "user": 6,
+    "scenario": 21,
+    "expected": "Missing template",
+    "actual": "Missing template",
+    "passed": true,
+    "ms": 196.85
+  },
+  {
+    "user": 6,
+    "scenario": 22,
+    "expected": "Invalid JSON",
+    "actual": "Invalid JSON",
+    "passed": true,
+    "ms": 7.7
+  },
+  {
+    "user": 6,
+    "scenario": 23,
+    "expected": "Unsupported encoding",
+    "actual": "Unsupported encoding",
+    "passed": true,
+    "ms": 6.74
+  },
+  {
+    "user": 6,
+    "scenario": 24,
+    "expected": "Clock skew",
+    "actual": "Clock skew",
+    "passed": true,
+    "ms": 5.32
+  },
+  {
+    "user": 7,
+    "scenario": 25,
+    "expected": "Memory limit reached",
+    "actual": "Memory limit reached",
+    "passed": true,
+    "ms": 190.7
+  },
+  {
+    "user": 7,
+    "scenario": 26,
+    "expected": "File descriptor exhaustion",
+    "actual": "File descriptor exhaustion",
+    "passed": true,
+    "ms": 512.09
+  },
+  {
+    "user": 7,
+    "scenario": 27,
+    "expected": "Queue backlog",
+    "actual": "Queue backlog",
+    "passed": true,
+    "ms": 2.91
+  },
+  {
+    "user": 7,
+    "scenario": 28,
+    "expected": "Thread pool saturation",
+    "actual": "Thread pool saturation",
+    "passed": true,
+    "ms": 1.99
+  },
+  {
+    "user": 8,
+    "scenario": 29,
+    "expected": "Port already in use",
+    "actual": "Port already in use",
+    "passed": true,
+    "ms": 41.11
+  },
+  {
+    "user": 8,
+    "scenario": 30,
+    "expected": "Dependency version conflict",
+    "actual": "Dependency version conflict",
+    "passed": true,
+    "ms": 512.1
+  },
+  {
+    "user": 8,
+    "scenario": 31,
+    "expected": "Message too old",
+    "actual": "Message too old",
+    "passed": true,
+    "ms": 3.54
+  },
+  {
+    "user": 8,
+    "scenario": 32,
+    "expected": "Cache eviction pressure",
+    "actual": "Cache eviction pressure",
+    "passed": true,
+    "ms": 11.03
+  },
+  {
+    "user": 9,
+    "scenario": 33,
+    "expected": "Quota exhausted",
+    "actual": "Quota exhausted",
+    "passed": true,
+    "ms": 4.68
+  },
+  {
+    "user": 9,
+    "scenario": 34,
+    "expected": "Insufficient evidence",
+    "actual": "Insufficient evidence",
+    "passed": true,
+    "ms": 6.31
+  },
+  {
+    "user": 9,
+    "scenario": 35,
+    "expected": "Healthy request",
+    "actual": "Healthy request",
+    "passed": true,
+    "ms": 6.6
+  },
+  {
+    "user": 9,
+    "scenario": 36,
+    "expected": "Transient failure recovered",
+    "actual": "Transient failure recovered",
+    "passed": true,
+    "ms": 5.54
+  },
+  {
+    "user": 10,
+    "scenario": 37,
+    "expected": "Insufficient evidence",
+    "actual": "Insufficient evidence",
+    "passed": true,
+    "ms": 5.4
+  },
+  {
+    "user": 10,
+    "scenario": 38,
+    "expected": "Storage capacity exhausted",
+    "actual": "Storage capacity exhausted",
+    "passed": true,
+    "ms": 6.18
+  },
+  {
+    "user": 10,
+    "scenario": 39,
+    "expected": "Upstream timeout",
+    "actual": "Upstream timeout",
+    "passed": true,
+    "ms": 5.4
+  },
+  {
+    "user": 10,
+    "scenario": 40,
+    "expected": "Insufficient evidence",
+    "actual": "Insufficient evidence",
+    "passed": true,
+    "ms": 7.53
+  },
+  {
+    "user": 11,
+    "scenario": 41,
+    "expected": "Storage capacity exhausted",
+    "actual": "Storage capacity exhausted",
+    "passed": true,
+    "ms": 4.5
+  },
+  {
+    "user": 11,
+    "scenario": 42,
+    "expected": "Connection refused",
+    "actual": "Connection refused",
+    "passed": true,
+    "ms": 6.02
+  },
+  {
+    "user": 11,
+    "scenario": 43,
+    "expected": "Expired TLS certificate",
+    "actual": "Expired TLS certificate",
+    "passed": true,
+    "ms": 6.03
+  },
+  {
+    "user": 11,
+    "scenario": 44,
+    "expected": "Rate limiting",
+    "actual": "Rate limiting",
+    "passed": true,
+    "ms": 6.32
+  },
+  {
+    "user": 12,
+    "scenario": 45,
+    "expected": "Upstream maintenance",
+    "actual": "Upstream maintenance",
+    "passed": true,
+    "ms": 4.8
+  },
+  {
+    "user": 12,
+    "scenario": 46,
+    "expected": "Redirect loop",
+    "actual": "Redirect loop",
+    "passed": true,
+    "ms": 6.74
+  },
+  {
+    "user": 12,
+    "scenario": 47,
+    "expected": "Payload too large",
+    "actual": "Payload too large",
+    "passed": true,
+    "ms": 5.31
+  },
+  {
+    "user": 12,
+    "scenario": 48,
+    "expected": "Expired credential",
+    "actual": "Expired credential",
+    "passed": true,
+    "ms": 6.32
+  },
+  {
+    "user": 13,
+    "scenario": 49,
+    "expected": "Missing configuration",
+    "actual": "Missing configuration",
+    "passed": true,
+    "ms": 4.19
+  },
+  {
+    "user": 13,
+    "scenario": 50,
+    "expected": "Invalid configuration type",
+    "actual": "Invalid configuration type",
+    "passed": true,
+    "ms": 5.79
+  },
+  {
+    "user": 13,
+    "scenario": 51,
+    "expected": "File permission denied",
+    "actual": "File permission denied",
+    "passed": true,
+    "ms": 6.9
+  },
+  {
+    "user": 13,
+    "scenario": 52,
+    "expected": "Missing template",
+    "actual": "Missing template",
+    "passed": true,
+    "ms": 7.05
+  },
+  {
+    "user": 14,
+    "scenario": 53,
+    "expected": "Invalid JSON",
+    "actual": "Invalid JSON",
+    "passed": true,
+    "ms": 6.3
+  },
+  {
+    "user": 14,
+    "scenario": 54,
+    "expected": "Unsupported encoding",
+    "actual": "Unsupported encoding",
+    "passed": true,
+    "ms": 5.09
+  },
+  {
+    "user": 14,
+    "scenario": 55,
+    "expected": "Clock skew",
+    "actual": "Clock skew",
+    "passed": true,
+    "ms": 5.54
+  },
+  {
+    "user": 14,
+    "scenario": 56,
+    "expected": "Memory limit reached",
+    "actual": "Memory limit reached",
+    "passed": true,
+    "ms": 5.76
+  },
+  {
+    "user": 15,
+    "scenario": 57,
+    "expected": "File descriptor exhaustion",
+    "actual": "File descriptor exhaustion",
+    "passed": true,
+    "ms": 6.43
+  },
+  {
+    "user": 15,
+    "scenario": 58,
+    "expected": "Queue backlog",
+    "actual": "Queue backlog",
+    "passed": true,
+    "ms": 4.99
+  },
+  {
+    "user": 15,
+    "scenario": 59,
+    "expected": "Thread pool saturation",
+    "actual": "Thread pool saturation",
+    "passed": true,
+    "ms": 6.05
+  },
+  {
+    "user": 15,
+    "scenario": 60,
+    "expected": "Port already in use",
+    "actual": "Port already in use",
+    "passed": true,
+    "ms": 19.28
+  },
+  {
+    "user": 16,
+    "scenario": 61,
+    "expected": "Dependency version conflict",
+    "actual": "Dependency version conflict",
+    "passed": true,
+    "ms": 5.34
+  },
+  {
+    "user": 16,
+    "scenario": 62,
+    "expected": "Message too old",
+    "actual": "Message too old",
+    "passed": true,
+    "ms": 6.26
+  },
+  {
+    "user": 16,
+    "scenario": 63,
+    "expected": "Cache eviction pressure",
+    "actual": "Cache eviction pressure",
+    "passed": true,
+    "ms": 4.43
+  },
+  {
+    "user": 16,
+    "scenario": 64,
+    "expected": "Quota exhausted",
+    "actual": "Quota exhausted",
+    "passed": true,
+    "ms": 4.93
+  },
+  {
+    "user": 17,
+    "scenario": 65,
+    "expected": "Database pool exhaustion",
+    "actual": "Database pool exhaustion",
+    "passed": true,
+    "ms": 5.93
+  },
+  {
+    "user": 17,
+    "scenario": 66,
+    "expected": "Schema version mismatch",
+    "actual": "Schema version mismatch",
+    "passed": true,
+    "ms": 5.37
+  },
+  {
+    "user": 17,
+    "scenario": 67,
+    "expected": "Read-only database",
+    "actual": "Read-only database",
+    "passed": true,
+    "ms": 6.23
+  },
+  {
+    "user": 17,
+    "scenario": 68,
+    "expected": "Duplicate key",
+    "actual": "Duplicate key",
+    "passed": true,
+    "ms": 4.95
+  },
+  {
+    "user": 18,
+    "scenario": 69,
+    "expected": "Transaction deadlock",
+    "actual": "Transaction deadlock",
+    "passed": true,
+    "ms": 5.78
+  },
+  {
+    "user": 18,
+    "scenario": 70,
+    "expected": "Database open failure",
+    "actual": "Database open failure",
+    "passed": true,
+    "ms": 4.81
+  },
+  {
+    "user": 18,
+    "scenario": 71,
+    "expected": "Database lock contention",
+    "actual": "Database lock contention",
+    "passed": true,
+    "ms": 5.78
+  },
+  {
+    "user": 18,
+    "scenario": 72,
+    "expected": "DNS lookup failure",
+    "actual": "DNS lookup failure",
+    "passed": true,
+    "ms": 5.09
+  },
+  {
+    "user": 19,
+    "scenario": 73,
+    "expected": "Upstream timeout",
+    "actual": "Upstream timeout",
+    "passed": true,
+    "ms": 6.39
+  },
+  {
+    "user": 19,
+    "scenario": 74,
+    "expected": "Healthy request",
+    "actual": "Healthy request",
+    "passed": true,
+    "ms": 5.29
+  },
+  {
+    "user": 19,
+    "scenario": 75,
+    "expected": "Transient failure recovered",
+    "actual": "Transient failure recovered",
+    "passed": true,
+    "ms": 5.41
+  },
+  {
+    "user": 19,
+    "scenario": 76,
+    "expected": "Insufficient evidence",
+    "actual": "Insufficient evidence",
+    "passed": true,
+    "ms": 6.09
+  },
+  {
+    "user": 20,
+    "scenario": 77,
+    "expected": "Insufficient evidence",
+    "actual": "Insufficient evidence",
+    "passed": true,
+    "ms": 5.39
+  },
+  {
+    "user": 20,
+    "scenario": 78,
+    "expected": "Insufficient evidence",
+    "actual": "Insufficient evidence",
+    "passed": true,
+    "ms": 5.04
+  },
+  {
+    "user": 20,
+    "scenario": 79,
+    "expected": "Insufficient evidence",
+    "actual": "Insufficient evidence",
+    "passed": true,
+    "ms": 5.88
+  },
+  {
+    "user": 20,
+    "scenario": 80,
+    "expected": "Insufficient evidence",
+    "actual": "Insufficient evidence",
+    "passed": true,
+    "ms": 6.06
+  },
+  {
+    "user": 21,
+    "scenario": 1,
+    "expected": "Database open failure",
+    "actual": "Database open failure",
+    "passed": true,
+    "ms": 5.9
+  },
+  {
+    "user": 21,
+    "scenario": 2,
+    "expected": "Database lock contention",
+    "actual": "Database lock contention",
+    "passed": true,
+    "ms": 6.68
+  },
+  {
+    "user": 21,
+    "scenario": 3,
+    "expected": "Database pool exhaustion",
+    "actual": "Database pool exhaustion",
+    "passed": true,
+    "ms": 4.98
+  },
+  {
+    "user": 21,
+    "scenario": 4,
+    "expected": "Schema version mismatch",
+    "actual": "Schema version mismatch",
+    "passed": true,
+    "ms": 7.05
+  },
+  {
+    "user": 22,
+    "scenario": 5,
+    "expected": "Read-only database",
+    "actual": "Read-only database",
+    "passed": true,
+    "ms": 5.77
+  },
+  {
+    "user": 22,
+    "scenario": 6,
+    "expected": "Duplicate key",
+    "actual": "Duplicate key",
+    "passed": true,
+    "ms": 6.79
+  },
+  {
+    "user": 22,
+    "scenario": 7,
+    "expected": "Transaction deadlock",
+    "actual": "Transaction deadlock",
+    "passed": true,
+    "ms": 6.93
+  },
+  {
+    "user": 22,
+    "scenario": 8,
+    "expected": "Storage capacity exhausted",
+    "actual": "Storage capacity exhausted",
+    "passed": true,
+    "ms": 8.09
+  },
+  {
+    "user": 23,
+    "scenario": 9,
+    "expected": "DNS lookup failure",
+    "actual": "DNS lookup failure",
+    "passed": true,
+    "ms": 4.98
+  },
+  {
+    "user": 23,
+    "scenario": 10,
+    "expected": "Connection refused",
+    "actual": "Connection refused",
+    "passed": true,
+    "ms": 5.85
+  },
+  {
+    "user": 23,
+    "scenario": 11,
+    "expected": "Upstream timeout",
+    "actual": "Upstream timeout",
+    "passed": true,
+    "ms": 6.0
+  },
+  {
+    "user": 23,
+    "scenario": 12,
+    "expected": "Expired TLS certificate",
+    "actual": "Expired TLS certificate",
+    "passed": true,
+    "ms": 7.15
+  },
+  {
+    "user": 24,
+    "scenario": 13,
+    "expected": "Rate limiting",
+    "actual": "Rate limiting",
+    "passed": true,
+    "ms": 4.86
+  },
+  {
+    "user": 24,
+    "scenario": 14,
+    "expected": "Upstream maintenance",
+    "actual": "Upstream maintenance",
+    "passed": true,
+    "ms": 6.12
+  },
+  {
+    "user": 24,
+    "scenario": 15,
+    "expected": "Redirect loop",
+    "actual": "Redirect loop",
+    "passed": true,
+    "ms": 7.38
+  },
+  {
+    "user": 24,
+    "scenario": 16,
+    "expected": "Payload too large",
+    "actual": "Payload too large",
+    "passed": true,
+    "ms": 9.28
+  },
+  {
+    "user": 25,
+    "scenario": 17,
+    "expected": "Expired credential",
+    "actual": "Expired credential",
+    "passed": true,
+    "ms": 5.09
+  },
+  {
+    "user": 25,
+    "scenario": 18,
+    "expected": "Missing configuration",
+    "actual": "Missing configuration",
+    "passed": true,
+    "ms": 7.02
+  },
+  {
+    "user": 25,
+    "scenario": 19,
+    "expected": "Invalid configuration type",
+    "actual": "Invalid configuration type",
+    "passed": true,
+    "ms": 8.31
+  },
+  {
+    "user": 25,
+    "scenario": 20,
+    "expected": "File permission denied",
+    "actual": "File permission denied",
+    "passed": true,
+    "ms": 6.14
+  },
+  {
+    "user": 26,
+    "scenario": 21,
+    "expected": "Missing template",
+    "actual": "Missing template",
+    "passed": true,
+    "ms": 6.87
+  },
+  {
+    "user": 26,
+    "scenario": 22,
+    "expected": "Invalid JSON",
+    "actual": "Invalid JSON",
+    "passed": true,
+    "ms": 8.12
+  },
+  {
+    "user": 26,
+    "scenario": 23,
+    "expected": "Unsupported encoding",
+    "actual": "Unsupported encoding",
+    "passed": true,
+    "ms": 6.22
+  },
+  {
+    "user": 26,
+    "scenario": 24,
+    "expected": "Clock skew",
+    "actual": "Clock skew",
+    "passed": true,
+    "ms": 6.69
+  },
+  {
+    "user": 27,
+    "scenario": 25,
+    "expected": "Memory limit reached",
+    "actual": "Memory limit reached",
+    "passed": true,
+    "ms": 7.72
+  },
+  {
+    "user": 27,
+    "scenario": 26,
+    "expected": "File descriptor exhaustion",
+    "actual": "File descriptor exhaustion",
+    "passed": true,
+    "ms": 6.14
+  },
+  {
+    "user": 27,
+    "scenario": 27,
+    "expected": "Queue backlog",
+    "actual": "Queue backlog",
+    "passed": true,
+    "ms": 6.25
+  },
+  {
+    "user": 27,
+    "scenario": 28,
+    "expected": "Thread pool saturation",
+    "actual": "Thread pool saturation",
+    "passed": true,
+    "ms": 5.97
+  },
+  {
+    "user": 28,
+    "scenario": 29,
+    "expected": "Port already in use",
+    "actual": "Port already in use",
+    "passed": true,
+    "ms": 6.81
+  },
+  {
+    "user": 28,
+    "scenario": 30,
+    "expected": "Dependency version conflict",
+    "actual": "Dependency version conflict",
+    "passed": true,
+    "ms": 6.62
+  },
+  {
+    "user": 28,
+    "scenario": 31,
+    "expected": "Message too old",
+    "actual": "Message too old",
+    "passed": true,
+    "ms": 6.85
+  },
+  {
+    "user": 28,
+    "scenario": 32,
+    "expected": "Cache eviction pressure",
+    "actual": "Cache eviction pressure",
+    "passed": true,
+    "ms": 5.99
+  },
+  {
+    "user": 29,
+    "scenario": 33,
+    "expected": "Quota exhausted",
+    "actual": "Quota exhausted",
+    "passed": true,
+    "ms": 5.33
+  },
+  {
+    "user": 29,
+    "scenario": 34,
+    "expected": "Insufficient evidence",
+    "actual": "Insufficient evidence",
+    "passed": true,
+    "ms": 6.87
+  },
+  {
+    "user": 29,
+    "scenario": 35,
+    "expected": "Healthy request",
+    "actual": "Healthy request",
+    "passed": true,
+    "ms": 6.75
+  },
+  {
+    "user": 29,
+    "scenario": 36,
+    "expected": "Transient failure recovered",
+    "actual": "Transient failure recovered",
+    "passed": true,
+    "ms": 7.14
+  },
+  {
+    "user": 30,
+    "scenario": 37,
+    "expected": "Insufficient evidence",
+    "actual": "Insufficient evidence",
+    "passed": true,
+    "ms": 5.01
+  },
+  {
+    "user": 30,
+    "scenario": 38,
+    "expected": "Storage capacity exhausted",
+    "actual": "Storage capacity exhausted",
+    "passed": true,
+    "ms": 6.99
+  },
+  {
+    "user": 30,
+    "scenario": 39,
+    "expected": "Upstream timeout",
+    "actual": "Upstream timeout",
+    "passed": true,
+    "ms": 6.31
+  },
+  {
+    "user": 30,
+    "scenario": 40,
+    "expected": "Insufficient evidence",
+    "actual": "Insufficient evidence",
+    "passed": true,
+    "ms": 7.31
+  },
+  {
+    "user": 31,
+    "scenario": 41,
+    "expected": "Storage capacity exhausted",
+    "actual": "Storage capacity exhausted",
+    "passed": true,
+    "ms": 6.53
+  },
+  {
+    "user": 31,
+    "scenario": 42,
+    "expected": "Connection refused",
+    "actual": "Connection refused",
+    "passed": true,
+    "ms": 6.23
+  },
+  {
+    "user": 31,
+    "scenario": 43,
+    "expected": "Expired TLS certificate",
+    "actual": "Expired TLS certificate",
+    "passed": true,
+    "ms": 9.92
+  },
+  {
+    "user": 31,
+    "scenario": 44,
+    "expected": "Rate limiting",
+    "actual": "Rate limiting",
+    "passed": true,
+    "ms": 5.52
+  },
+  {
+    "user": 32,
+    "scenario": 45,
+    "expected": "Upstream maintenance",
+    "actual": "Upstream maintenance",
+    "passed": true,
+    "ms": 6.23
+  },
+  {
+    "user": 32,
+    "scenario": 46,
+    "expected": "Redirect loop",
+    "actual": "Redirect loop",
+    "passed": true,
+    "ms": 5.79
+  },
+  {
+    "user": 32,
+    "scenario": 47,
+    "expected": "Payload too large",
+    "actual": "Payload too large",
+    "passed": true,
+    "ms": 8.77
+  },
+  {
+    "user": 32,
+    "scenario": 48,
+    "expected": "Expired credential",
+    "actual": "Expired credential",
+    "passed": true,
+    "ms": 6.01
+  },
+  {
+    "user": 33,
+    "scenario": 49,
+    "expected": "Missing configuration",
+    "actual": "Missing configuration",
+    "passed": true,
+    "ms": 5.08
+  },
+  {
+    "user": 33,
+    "scenario": 50,
+    "expected": "Invalid configuration type",
+    "actual": "Invalid configuration type",
+    "passed": true,
+    "ms": 9.15
+  },
+  {
+    "user": 33,
+    "scenario": 51,
+    "expected": "File permission denied",
+    "actual": "File permission denied",
+    "passed": true,
+    "ms": 4.69
+  },
+  {
+    "user": 33,
+    "scenario": 52,
+    "expected": "Missing template",
+    "actual": "Missing template",
+    "passed": true,
+    "ms": 6.15
+  },
+  {
+    "user": 34,
+    "scenario": 53,
+    "expected": "Invalid JSON",
+    "actual": "Invalid JSON",
+    "passed": true,
+    "ms": 5.19
+  },
+  {
+    "user": 34,
+    "scenario": 54,
+    "expected": "Unsupported encoding",
+    "actual": "Unsupported encoding",
+    "passed": true,
+    "ms": 9.95
+  },
+  {
+    "user": 34,
+    "scenario": 55,
+    "expected": "Clock skew",
+    "actual": "Clock skew",
+    "passed": true,
+    "ms": 6.18
+  },
+  {
+    "user": 34,
+    "scenario": 56,
+    "expected": "Memory limit reached",
+    "actual": "Memory limit reached",
+    "passed": true,
+    "ms": 5.85
+  },
+  {
+    "user": 35,
+    "scenario": 57,
+    "expected": "File descriptor exhaustion",
+    "actual": "File descriptor exhaustion",
+    "passed": true,
+    "ms": 9.41
+  },
+  {
+    "user": 35,
+    "scenario": 58,
+    "expected": "Queue backlog",
+    "actual": "Queue backlog",
+    "passed": true,
+    "ms": 6.05
+  },
+  {
+    "user": 35,
+    "scenario": 59,
+    "expected": "Thread pool saturation",
+    "actual": "Thread pool saturation",
+    "passed": true,
+    "ms": 6.95
+  },
+  {
+    "user": 35,
+    "scenario": 60,
+    "expected": "Port already in use",
+    "actual": "Port already in use",
+    "passed": true,
+    "ms": 5.41
+  },
+  {
+    "user": 36,
+    "scenario": 61,
+    "expected": "Dependency version conflict",
+    "actual": "Dependency version conflict",
+    "passed": true,
+    "ms": 8.4
+  },
+  {
+    "user": 36,
+    "scenario": 62,
+    "expected": "Message too old",
+    "actual": "Message too old",
+    "passed": true,
+    "ms": 5.85
+  },
+  {
+    "user": 36,
+    "scenario": 63,
+    "expected": "Cache eviction pressure",
+    "actual": "Cache eviction pressure",
+    "passed": true,
+    "ms": 5.88
+  },
+  {
+    "user": 36,
+    "scenario": 64,
+    "expected": "Quota exhausted",
+    "actual": "Quota exhausted",
+    "passed": true,
+    "ms": 6.8
+  },
+  {
+    "user": 37,
+    "scenario": 65,
+    "expected": "Database pool exhaustion",
+    "actual": "Database pool exhaustion",
+    "passed": true,
+    "ms": 6.13
+  },
+  {
+    "user": 37,
+    "scenario": 66,
+    "expected": "Schema version mismatch",
+    "actual": "Schema version mismatch",
+    "passed": true,
+    "ms": 6.99
+  },
+  {
+    "user": 37,
+    "scenario": 67,
+    "expected": "Read-only database",
+    "actual": "Read-only database",
+    "passed": true,
+    "ms": 5.39
+  },
+  {
+    "user": 37,
+    "scenario": 68,
+    "expected": "Duplicate key",
+    "actual": "Duplicate key",
+    "passed": true,
+    "ms": 7.73
+  },
+  {
+    "user": 38,
+    "scenario": 69,
+    "expected": "Transaction deadlock",
+    "actual": "Transaction deadlock",
+    "passed": true,
+    "ms": 6.26
+  },
+  {
+    "user": 38,
+    "scenario": 70,
+    "expected": "Database open failure",
+    "actual": "Database open failure",
+    "passed": true,
+    "ms": 7.21
+  },
+  {
+    "user": 38,
+    "scenario": 71,
+    "expected": "Database lock contention",
+    "actual": "Database lock contention",
+    "passed": true,
+    "ms": 6.29
+  },
+  {
+    "user": 38,
+    "scenario": 72,
+    "expected": "DNS lookup failure",
+    "actual": "DNS lookup failure",
+    "passed": true,
+    "ms": 6.8
+  },
+  {
+    "user": 39,
+    "scenario": 73,
+    "expected": "Upstream timeout",
+    "actual": "Upstream timeout",
+    "passed": true,
+    "ms": 6.33
+  },
+  {
+    "user": 39,
+    "scenario": 74,
+    "expected": "Healthy request",
+    "actual": "Healthy request",
+    "passed": true,
+    "ms": 5.03
+  },
+  {
+    "user": 39,
+    "scenario": 75,
+    "expected": "Transient failure recovered",
+    "actual": "Transient failure recovered",
+    "passed": true,
+    "ms": 6.55
+  },
+  {
+    "user": 39,
+    "scenario": 76,
+    "expected": "Insufficient evidence",
+    "actual": "Insufficient evidence",
+    "passed": true,
+    "ms": 6.08
+  },
+  {
+    "user": 40,
+    "scenario": 77,
+    "expected": "Insufficient evidence",
+    "actual": "Insufficient evidence",
+    "passed": true,
+    "ms": 6.1
+  },
+  {
+    "user": 40,
+    "scenario": 78,
+    "expected": "Insufficient evidence",
+    "actual": "Insufficient evidence",
+    "passed": true,
+    "ms": 6.53
+  },
+  {
+    "user": 40,
+    "scenario": 79,
+    "expected": "Insufficient evidence",
+    "actual": "Insufficient evidence",
+    "passed": true,
+    "ms": 6.05
+  },
+  {
+    "user": 40,
+    "scenario": 80,
+    "expected": "Insufficient evidence",
+    "actual": "Insufficient evidence",
+    "passed": true,
+    "ms": 7.3
+  },
+  {
+    "user": 41,
+    "scenario": 1,
+    "expected": "Database open failure",
+    "actual": "Database open failure",
+    "passed": true,
+    "ms": 5.15
+  },
+  {
+    "user": 41,
+    "scenario": 2,
+    "expected": "Database lock contention",
+    "actual": "Database lock contention",
+    "passed": true,
+    "ms": 7.11
+  },
+  {
+    "user": 41,
+    "scenario": 3,
+    "expected": "Database pool exhaustion",
+    "actual": "Database pool exhaustion",
+    "passed": true,
+    "ms": 7.19
+  },
+  {
+    "user": 41,
+    "scenario": 4,
+    "expected": "Schema version mismatch",
+    "actual": "Schema version mismatch",
+    "passed": true,
+    "ms": 5.82
+  },
+  {
+    "user": 42,
+    "scenario": 5,
+    "expected": "Read-only database",
+    "actual": "Read-only database",
+    "passed": true,
+    "ms": 5.87
+  },
+  {
+    "user": 42,
+    "scenario": 6,
+    "expected": "Duplicate key",
+    "actual": "Duplicate key",
+    "passed": true,
+    "ms": 6.69
+  },
+  {
+    "user": 42,
+    "scenario": 7,
+    "expected": "Transaction deadlock",
+    "actual": "Transaction deadlock",
+    "passed": true,
+    "ms": 6.94
+  },
+  {
+    "user": 42,
+    "scenario": 8,
+    "expected": "Storage capacity exhausted",
+    "actual": "Storage capacity exhausted",
+    "passed": true,
+    "ms": 6.03
+  },
+  {
+    "user": 43,
+    "scenario": 9,
+    "expected": "DNS lookup failure",
+    "actual": "DNS lookup failure",
+    "passed": true,
+    "ms": 6.26
+  },
+  {
+    "user": 43,
+    "scenario": 10,
+    "expected": "Connection refused",
+    "actual": "Connection refused",
+    "passed": true,
+    "ms": 5.68
+  },
+  {
+    "user": 43,
+    "scenario": 11,
+    "expected": "Upstream timeout",
+    "actual": "Upstream timeout",
+    "passed": true,
+    "ms": 6.63
+  },
+  {
+    "user": 43,
+    "scenario": 12,
+    "expected": "Expired TLS certificate",
+    "actual": "Expired TLS certificate",
+    "passed": true,
+    "ms": 7.32
+  },
+  {
+    "user": 44,
+    "scenario": 13,
+    "expected": "Rate limiting",
+    "actual": "Rate limiting",
+    "passed": true,
+    "ms": 7.05
+  },
+  {
+    "user": 44,
+    "scenario": 14,
+    "expected": "Upstream maintenance",
+    "actual": "Upstream maintenance",
+    "passed": true,
+    "ms": 6.79
+  },
+  {
+    "user": 44,
+    "scenario": 15,
+    "expected": "Redirect loop",
+    "actual": "Redirect loop",
+    "passed": true,
+    "ms": 7.56
+  },
+  {
+    "user": 44,
+    "scenario": 16,
+    "expected": "Payload too large",
+    "actual": "Payload too large",
+    "passed": true,
+    "ms": 6.17
+  },
+  {
+    "user": 45,
+    "scenario": 17,
+    "expected": "Expired credential",
+    "actual": "Expired credential",
+    "passed": true,
+    "ms": 6.55
+  },
+  {
+    "user": 45,
+    "scenario": 18,
+    "expected": "Missing configuration",
+    "actual": "Missing configuration",
+    "passed": true,
+    "ms": 6.36
+  },
+  {
+    "user": 45,
+    "scenario": 19,
+    "expected": "Invalid configuration type",
+    "actual": "Invalid configuration type",
+    "passed": true,
+    "ms": 6.34
+  },
+  {
+    "user": 45,
+    "scenario": 20,
+    "expected": "File permission denied",
+    "actual": "File permission denied",
+    "passed": true,
+    "ms": 7.83
+  },
+  {
+    "user": 46,
+    "scenario": 21,
+    "expected": "Missing template",
+    "actual": "Missing template",
+    "passed": true,
+    "ms": 6.12
+  },
+  {
+    "user": 46,
+    "scenario": 22,
+    "expected": "Invalid JSON",
+    "actual": "Invalid JSON",
+    "passed": true,
+    "ms": 6.34
+  },
+  {
+    "user": 46,
+    "scenario": 23,
+    "expected": "Unsupported encoding",
+    "actual": "Unsupported encoding",
+    "passed": true,
+    "ms": 6.9
+  },
+  {
+    "user": 46,
+    "scenario": 24,
+    "expected": "Clock skew",
+    "actual": "Clock skew",
+    "passed": true,
+    "ms": 7.24
+  },
+  {
+    "user": 47,
+    "scenario": 25,
+    "expected": "Memory limit reached",
+    "actual": "Memory limit reached",
+    "passed": true,
+    "ms": 7.34
+  },
+  {
+    "user": 47,
+    "scenario": 26,
+    "expected": "File descriptor exhaustion",
+    "actual": "File descriptor exhaustion",
+    "passed": true,
+    "ms": 6.96
+  },
+  {
+    "user": 47,
+    "scenario": 27,
+    "expected": "Queue backlog",
+    "actual": "Queue backlog",
+    "passed": true,
+    "ms": 5.73
+  },
+  {
+    "user": 47,
+    "scenario": 28,
+    "expected": "Thread pool saturation",
+    "actual": "Thread pool saturation",
+    "passed": true,
+    "ms": 5.83
+  },
+  {
+    "user": 48,
+    "scenario": 29,
+    "expected": "Port already in use",
+    "actual": "Port already in use",
+    "passed": true,
+    "ms": 5.37
+  },
+  {
+    "user": 48,
+    "scenario": 30,
+    "expected": "Dependency version conflict",
+    "actual": "Dependency version conflict",
+    "passed": true,
+    "ms": 5.79
+  },
+  {
+    "user": 48,
+    "scenario": 31,
+    "expected": "Message too old",
+    "actual": "Message too old",
+    "passed": true,
+    "ms": 6.12
+  },
+  {
+    "user": 48,
+    "scenario": 32,
+    "expected": "Cache eviction pressure",
+    "actual": "Cache eviction pressure",
+    "passed": true,
+    "ms": 4.21
+  },
+  {
+    "user": 49,
+    "scenario": 33,
+    "expected": "Quota exhausted",
+    "actual": "Quota exhausted",
+    "passed": true,
+    "ms": 7.14
+  },
+  {
+    "user": 49,
+    "scenario": 34,
+    "expected": "Insufficient evidence",
+    "actual": "Insufficient evidence",
+    "passed": true,
+    "ms": 5.45
+  },
+  {
+    "user": 49,
+    "scenario": 35,
+    "expected": "Healthy request",
+    "actual": "Healthy request",
+    "passed": true,
+    "ms": 2.37
+  },
+  {
+    "user": 49,
+    "scenario": 36,
+    "expected": "Transient failure recovered",
+    "actual": "Transient failure recovered",
+    "passed": true,
+    "ms": 3.43
+  },
+  {
+    "user": 50,
+    "scenario": 37,
+    "expected": "Insufficient evidence",
+    "actual": "Insufficient evidence",
+    "passed": true,
+    "ms": 5.75
+  },
+  {
+    "user": 50,
+    "scenario": 38,
+    "expected": "Storage capacity exhausted",
+    "actual": "Storage capacity exhausted",
+    "passed": true,
+    "ms": 4.39
+  },
+  {
+    "user": 50,
+    "scenario": 39,
+    "expected": "Upstream timeout",
+    "actual": "Upstream timeout",
+    "passed": true,
+    "ms": 2.45
+  },
+  {
+    "user": 50,
+    "scenario": 40,
+    "expected": "Insufficient evidence",
+    "actual": "Insufficient evidence",
+    "passed": true,
+    "ms": 2.59
+  }
+]
