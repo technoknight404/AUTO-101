@@ -1,8 +1,10 @@
 # FixPilot AI
 
-FixPilot helps an on-call engineer investigate a failed request and verify recovery. Try the live order service, open a sample, or upload a sanitised UTF-8 log.
+Homingo Hackathon submission for **B3 — The AI On-Call Engineer**.
 
-**[Live demo](https://fixpilot-auto-101.vercel.app) · [Narrated video](https://fixpilot-auto-101.vercel.app/submission/demo.mp4) · [Six-slide pitch](https://fixpilot-auto-101.vercel.app/submission/FixPilot.pptx)**
+FixPilot helps an on-call engineer investigate a failed request and verify recovery. Try the live order service, open one of 36 synthetic incidents, or upload a sanitised UTF-8 log.
+
+**[Open the demo](https://fixpilot-auto-101.vercel.app)** · [Watch the 65-second walkthrough](https://fixpilot-auto-101.vercel.app/submission/demo.mp4) · [Download the six-slide pitch](https://fixpilot-auto-101.vercel.app/submission/FixPilot.pptx) · [Read the submission summary](https://fixpilot-auto-101.vercel.app/submission/summary.txt)
 
 ## Reproduce the outage
 
@@ -16,9 +18,9 @@ The public site uses a Python function to perform the SQLite lookup. A separate 
 
 ## Evidence and setup
 
-- [Final acceptance run and 20-parameter review](qa/REVIEW.md)
-- [200 individual test outcomes](qa/final-200.json)
+- [API acceptance results](qa/final-200.json) — 50 simulated clients submitted 200 logs across 80 scenarios to a local instance of the production handler. All 200 met the expected diagnosis, citation and redaction checks.
+- [Regression results](qa/phase2-expanded-results.json) — 40 synthetic cases replayed six ways, including changed line numbers, repeated errors and credential masking.
+- [20-parameter demo review and limitations](qa/REVIEW.md)
 - [Setup, benchmarks and implementation notes](docs/development.md)
-- [Submission summary](public/submission/summary.txt)
 
 Run `python final_acceptance.py` from the repo root to exercise the local HTTP endpoint with 50 simulated users. Historical benchmark data is in `qa/`.

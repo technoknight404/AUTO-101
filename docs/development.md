@@ -1,6 +1,6 @@
-# FixPilot AI · AUTO-101
+# FixPilot developer guide
 
-Homingo Hack Days, Phase 1. Reproduce an order-service outage and capture the SQLite error that explains it.
+Run commands from the repository root. The hosted demo, video and pitch deck are linked from the [project overview](../README.md).
 
 ## Phase 2 incident diagnosis
 
@@ -14,9 +14,9 @@ Run `python -m unittest test_demo test_diagnosis` in the Streamlit environment t
 
 ### Phase 2 acceptance results
 
-Run `python stress_phase2.py` for 40 synthetic cases in six formats and orderings. The original run had 18 mismatches. The corrected matcher recognizes storage errors without a severity prefix, detects missed-response deadlines, and separates a ruled-out hypothesis from independent evidence. The before/after observations are in `phase2-stress-results.json` and `phase2-current-results.json`.
+Run `python stress_phase2.py` for 40 synthetic cases in six formats and orderings. The original run had 18 mismatches. Compare the [original observations](../qa/phase2-stress-results.json) with the [first corrected run](../qa/phase2-current-results.json).
 
-The expanded suite expects 222 specific diagnoses or observed outcomes and 18 abstentions. See `phase2-expanded-results.json` for each result. The earlier five-runbook acceptance results remain in the historical reports. These development fixtures measure regression behavior, not accuracy on unseen production incidents.
+The expanded suite expects 222 specific diagnoses or observed outcomes and 18 abstentions. The [expanded results](../qa/phase2-expanded-results.json) record every case. These synthetic fixtures measure regression behaviour.
 
 [Open the live demo](https://fixpilot-auto-101.vercel.app). The hosted version runs the same SQLite lookup in a Vercel Function. Each request gets a fresh fixture, and the browser keeps the incident timeline until reset.
 
@@ -43,7 +43,7 @@ The recovery timer starts on the first failed fetch and stops on the next succes
 
 ## Phase 1 verification
 
-Both interfaces provide the same 36 synthetic logs from `public/samples/`. Each sample is independent of the live order-service timeline. To reproduce the local model benchmark after installing the optional model dependencies below, run `python stress_logs.py --rounds 4 --output rerun.json`. The four-choice benchmark rotates answer positions. The recorded run in `sample-results.json` scored 33/144; its predictions are unsuitable for automatic incident diagnosis.
+Both interfaces use the same [36 synthetic logs](../public/samples/). To reproduce the experimental local model benchmark after installing the optional dependencies below, run `python stress_logs.py --rounds 4 --output rerun.json`. The [recorded model run](../qa/sample-results.json) scored 33/144 when answer positions rotated. The public demo uses the runbook matcher.
 
 On December 6, 2026, the production browser check fetched ORD-1042, triggered the SQLite open error, restored the path, fetched the same order again, downloaded the numbered recovery log, and reset the demo. The local UI regression test passes with `python -m unittest test_demo`.
 
