@@ -28,3 +28,18 @@ class DiagnosisTests(unittest.TestCase):
         for value in [" ", "\x00abc", "a" * (LIMIT + 1)]:
             with self.assertRaises(ValueError):
                 diagnose(value)
+
+    def test_mixed_evidence(self):
+        for boundary in ["; ", " but ", ". However "]:
+            report = diagnose("ERROR upstream read timeout ruled out" + boundary + "database is locked")
+            self.assertEqual(report["cause"], "Database lock contention")
+            self.assertEqual(report["citations"], [1])
+
+    def test_later_counterevidence(self):
+        report = diagnose("ERROR upstream read timeout\nWARN upstream read timeout excluded")
+        self.assertEqual(report["cause"], "Insufficient evidence")
+
+    def test_timeout_paraphrase_and_errno(self):
+        for text, label in [("Payment service failed to reply within 5 seconds", "Upstream timeout"),
+                            ("OSError: ENOSPC while persisting snapshot", "Storage capacity exhausted")]:
+            self.assertEqual(diagnose(text)["cause"], label)

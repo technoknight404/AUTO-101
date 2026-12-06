@@ -10,6 +10,12 @@ The default engine matches individual error lines to five runbooks using weighte
 
 Run `python -m unittest test_demo test_diagnosis` in the Streamlit environment to check the demo journey, planned incidents, input limits, redaction, and ambiguous logs.
 
+### Phase 2 acceptance results
+
+Run `python stress_phase2.py` for 40 synthetic cases in six formats and orderings. The original run had 18 mismatches. The corrected matcher recognizes storage errors without a severity prefix, detects missed-response deadlines, and separates a ruled-out hypothesis from independent evidence. The before/after observations are in `phase2-stress-results.json` and `phase2-current-results.json`.
+
+The regression suite expects 42 specific diagnoses with the right source line and 198 abstentions. All 240 matched those expectations; all 40 synthetic credential checks passed. These are development fixtures for five runbooks. They measure regression behavior, not accuracy on unseen production incidents.
+
 [Open the live demo](https://fixpilot-auto-101.vercel.app). The hosted version runs the same SQLite lookup in a Vercel Function. Each request gets a fresh fixture, and the browser keeps the incident timeline until reset.
 
 ## Run locally

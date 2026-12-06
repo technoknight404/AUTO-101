@@ -34,6 +34,16 @@ RUNBOOKS = {
         "Verify available capacity and retry the failed write."),
 }
 STOP = set("a an the is on for to of or at in and".split())
+CLAUSE = re.compile(r";|\s+\b(?:but|however|whereas)\b\s*|,\s*(?=(?:confirmed|actual|instead)\b)", re.I)
+UNCERTAIN = re.compile(
+    r"\b(?:rul(?:e[ds]?|ing) out|excluded|disproven|unconfirmed|suspected|"
+    r"no (?:evidence|signs?) of|not (?:caused by|observed|detected|confirmed)|"
+    r"(?:no|without) (?:an? )?(?:upstream |read |database |dns )?(?:timeout|lock|failure))\b", re.I)
+MISSED_DEADLINE = re.compile(
+    r"\b(?:did not|didn't|failed to) (?:respond|reply|return)(?:\s+\w+){0,3}\s+"
+    r"(?:before|within)\b.{0,65}\b(?:deadline|milliseconds?|ms|seconds?)\b", re.I)
+SIGNAL = re.compile(r"\b(?:error|warn(?:ing)?|fatal|failed|failure|exception|timeout|unavailable|"
+                    r"oserror|operationalerror|timeouterror|enospc|errno\s+28|500|503|504)\b", re.I)
 
 
 def words(text):
@@ -52,6 +62,21 @@ def redact(line):
     return re.sub(r"(://[^:/\s]+:)[^@/\s]+@", r"\1[redacted]@", line)
 
 
+def match_clause(clause):
+    if MISSED_DEADLINE.search(clause):
+        clause += " upstream read timeout"
+    if re.search(r"\b(?:ENOSPC|errno\s+28)\b", clause, re.I):
+        clause += " no space left on device"
+    terms = words(clause) & IDF.keys()
+    length = sum(IDF[t] ** 2 for t in terms)
+    for label, phrase, reference in REFERENCES:
+        common = reference & terms
+        if len(common) < 2:
+            continue
+        score = sum(IDF[t] ** 2 for t in common) / math.sqrt(length * sum(IDF[t] ** 2 for t in reference))
+        yield label, 1.0 if phrase in clause.lower() else score
+
+
 def diagnose(text):
     if not isinstance(text, str) or not text.strip() or "\x00" in text:
         raise ValueError("Choose a nonempty plain-text log.")
@@ -59,22 +84,22 @@ def diagnose(text):
         raise ValueError("Choose a log of 96 KiB or smaller.")
     lines = [redact(line) for line in text.splitlines()]
     scores = {}
+    disputed = set()
     symptoms = []
     for number, line in enumerate(lines, 1):
-        if not re.search(r"\b(error|warn(?:ing)?|fatal|failed|failure|exception|timeout|unavailable|500|503|504)\b", line, re.I):
+        if not (SIGNAL.search(line) or MISSED_DEADLINE.search(line)):
             continue
         symptoms.append(number)
-        terms = words(line) & IDF.keys()
-        length = sum(IDF[t] ** 2 for t in terms)
-        for label, phrase, reference in REFERENCES:
-            common = reference & terms
-            if len(common) < 2:
-                continue
-            score = sum(IDF[t] ** 2 for t in common) / math.sqrt(length * sum(IDF[t] ** 2 for t in reference))
-            if phrase in line.lower():
-                score = 1.0
-            if score > scores.get(label, (0, 0))[0]:
-                scores[label] = score, number
+        for clause in CLAUSE.split(line):
+            uncertain = UNCERTAIN.search(clause)
+            for label, score in match_clause(clause):
+                if uncertain:
+                    if score >= 0.79:
+                        disputed.add(label)
+                elif score > scores.get(label, (0, 0))[0]:
+                    scores[label] = score, number
+    for label in disputed:
+        scores.pop(label, None)
     ranking = sorted(scores, key=lambda label: scores[label][0], reverse=True)
     cause = ranking[0] if ranking else None
     confident = cause and scores[cause][0] >= 0.79
@@ -116,6 +141,11 @@ def model_review(report):
         if not (label in RUNBOOKS and type(number) is int and 1 <= number <= min(len(lines), 80)
                 and isinstance(quote, str) and len(quote.strip()) >= 5 and quote in lines[number-1][:400]):
             raise ValueError("Unverified evidence")
+        if any(UNCERTAIN.search(clause) and quote in clause for clause in CLAUSE.split(lines[number-1])):
+            raise ValueError("Quoted hypothesis is disputed")
+        if any(UNCERTAIN.search(clause) and any(name == label and score >= 0.79
+               for name, score in match_clause(clause)) for line in lines for clause in CLAUSE.split(line)):
+            raise ValueError("Report contains contrary evidence")
         _, action, verify = RUNBOOKS[label]
         report.update(method="Hosted model · quoted evidence", cause=label, citations=[number],
                       action=action, verify=verify)

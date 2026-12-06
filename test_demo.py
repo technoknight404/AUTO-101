@@ -23,7 +23,7 @@ class DemoJourney(unittest.TestCase):
         self.assertEqual(first_failure, app.session_state["failed_at"])
         click("Restore database path")
         self.assertFalse(list(app.metric))
-        click("Fetch order")
+        click("Verify recovery")
         self.assertIn("orders.recovery verified id=ORD-1042", app.code[0].value)
         self.assertEqual(app.metric[0].label, "Failed fetch to confirmed recovery")
         self.assertIn("ORD-1042", app.success[0].value)

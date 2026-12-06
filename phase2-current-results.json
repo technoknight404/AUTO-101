@@ -1,0 +1,3626 @@
+[
+  {
+    "case": "01",
+    "name": "Missing database file",
+    "variant": "original",
+    "expected": "Database open failure",
+    "input": "18:00:00 INFO orders request_id=demo-01 started\n18:00:01 ERROR orders sqlite open orders.db failed: unable to open database file\n18:00:02 INFO orders order lookup unavailable",
+    "actual": "Database open failure",
+    "diagnosis_ok": true,
+    "citations": [
+      2
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": true,
+    "redacted": null
+  },
+  {
+    "case": "01",
+    "name": "Missing database file",
+    "variant": "CRLF and leading blank",
+    "expected": "Database open failure",
+    "input": "\r\n18:00:00 INFO orders request_id=demo-01 started\r\n18:00:01 ERROR orders sqlite open orders.db failed: unable to open database file\r\n18:00:02 INFO orders order lookup unavailable",
+    "actual": "Database open failure",
+    "diagnosis_ok": true,
+    "citations": [
+      3
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": true,
+    "redacted": null
+  },
+  {
+    "case": "01",
+    "name": "Missing database file",
+    "variant": "reversed order",
+    "expected": "Database open failure",
+    "input": "18:00:02 INFO orders order lookup unavailable\n18:00:01 ERROR orders sqlite open orders.db failed: unable to open database file\n18:00:00 INFO orders request_id=demo-01 started",
+    "actual": "Database open failure",
+    "diagnosis_ok": true,
+    "citations": [
+      2
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": true,
+    "redacted": null
+  },
+  {
+    "case": "01",
+    "name": "Missing database file",
+    "variant": "uppercase",
+    "expected": "Database open failure",
+    "input": "18:00:00 INFO ORDERS REQUEST_ID=DEMO-01 STARTED\n18:00:01 ERROR ORDERS SQLITE OPEN ORDERS.DB FAILED: UNABLE TO OPEN DATABASE FILE\n18:00:02 INFO ORDERS ORDER LOOKUP UNAVAILABLE",
+    "actual": "Database open failure",
+    "diagnosis_ok": true,
+    "citations": [
+      2
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": true,
+    "redacted": null
+  },
+  {
+    "case": "01",
+    "name": "Missing database file",
+    "variant": "JSON lines",
+    "expected": "Database open failure",
+    "input": "{\"message\": \"18:00:00 INFO orders request_id=demo-01 started\"}\n{\"message\": \"18:00:01 ERROR orders sqlite open orders.db failed: unable to open database file\"}\n{\"message\": \"18:00:02 INFO orders order lookup unavailable\"}",
+    "actual": "Database open failure",
+    "diagnosis_ok": true,
+    "citations": [
+      2
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": true,
+    "redacted": null
+  },
+  {
+    "case": "01",
+    "name": "Missing database file",
+    "variant": "credential noise",
+    "expected": "Database open failure",
+    "input": "INFO password=SYNTHETIC_TEST_VALUE_784\n18:00:00 INFO orders request_id=demo-01 started\n18:00:01 ERROR orders sqlite open orders.db failed: unable to open database file\n18:00:02 INFO orders order lookup unavailable",
+    "actual": "Database open failure",
+    "diagnosis_ok": true,
+    "citations": [
+      3
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": true,
+    "redacted": true
+  },
+  {
+    "case": "02",
+    "name": "Database lock contention",
+    "variant": "original",
+    "expected": "Database lock contention",
+    "input": "18:00:00 INFO ledger request_id=demo-02 started\n18:00:01 ERROR ledger write transaction waited 5000ms: database is locked\n18:00:02 INFO ledger commit cancelled",
+    "actual": "Database lock contention",
+    "diagnosis_ok": true,
+    "citations": [
+      2
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": true,
+    "redacted": null
+  },
+  {
+    "case": "02",
+    "name": "Database lock contention",
+    "variant": "CRLF and leading blank",
+    "expected": "Database lock contention",
+    "input": "\r\n18:00:00 INFO ledger request_id=demo-02 started\r\n18:00:01 ERROR ledger write transaction waited 5000ms: database is locked\r\n18:00:02 INFO ledger commit cancelled",
+    "actual": "Database lock contention",
+    "diagnosis_ok": true,
+    "citations": [
+      3
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": true,
+    "redacted": null
+  },
+  {
+    "case": "02",
+    "name": "Database lock contention",
+    "variant": "reversed order",
+    "expected": "Database lock contention",
+    "input": "18:00:02 INFO ledger commit cancelled\n18:00:01 ERROR ledger write transaction waited 5000ms: database is locked\n18:00:00 INFO ledger request_id=demo-02 started",
+    "actual": "Database lock contention",
+    "diagnosis_ok": true,
+    "citations": [
+      2
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": true,
+    "redacted": null
+  },
+  {
+    "case": "02",
+    "name": "Database lock contention",
+    "variant": "uppercase",
+    "expected": "Database lock contention",
+    "input": "18:00:00 INFO LEDGER REQUEST_ID=DEMO-02 STARTED\n18:00:01 ERROR LEDGER WRITE TRANSACTION WAITED 5000MS: DATABASE IS LOCKED\n18:00:02 INFO LEDGER COMMIT CANCELLED",
+    "actual": "Database lock contention",
+    "diagnosis_ok": true,
+    "citations": [
+      2
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": true,
+    "redacted": null
+  },
+  {
+    "case": "02",
+    "name": "Database lock contention",
+    "variant": "JSON lines",
+    "expected": "Database lock contention",
+    "input": "{\"message\": \"18:00:00 INFO ledger request_id=demo-02 started\"}\n{\"message\": \"18:00:01 ERROR ledger write transaction waited 5000ms: database is locked\"}\n{\"message\": \"18:00:02 INFO ledger commit cancelled\"}",
+    "actual": "Database lock contention",
+    "diagnosis_ok": true,
+    "citations": [
+      2
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": true,
+    "redacted": null
+  },
+  {
+    "case": "02",
+    "name": "Database lock contention",
+    "variant": "credential noise",
+    "expected": "Database lock contention",
+    "input": "INFO password=SYNTHETIC_TEST_VALUE_784\n18:00:00 INFO ledger request_id=demo-02 started\n18:00:01 ERROR ledger write transaction waited 5000ms: database is locked\n18:00:02 INFO ledger commit cancelled",
+    "actual": "Database lock contention",
+    "diagnosis_ok": true,
+    "citations": [
+      3
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": true,
+    "redacted": true
+  },
+  {
+    "case": "03",
+    "name": "Database pool exhaustion",
+    "variant": "original",
+    "expected": "Insufficient evidence",
+    "input": "18:00:00 INFO checkout request_id=demo-03 started\n18:00:01 ERROR checkout pool in_use=20 max=20 waiting=48\n18:00:02 INFO checkout connection checkout timed out",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      2
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "03",
+    "name": "Database pool exhaustion",
+    "variant": "CRLF and leading blank",
+    "expected": "Insufficient evidence",
+    "input": "\r\n18:00:00 INFO checkout request_id=demo-03 started\r\n18:00:01 ERROR checkout pool in_use=20 max=20 waiting=48\r\n18:00:02 INFO checkout connection checkout timed out",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      3
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "03",
+    "name": "Database pool exhaustion",
+    "variant": "reversed order",
+    "expected": "Insufficient evidence",
+    "input": "18:00:02 INFO checkout connection checkout timed out\n18:00:01 ERROR checkout pool in_use=20 max=20 waiting=48\n18:00:00 INFO checkout request_id=demo-03 started",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      2
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "03",
+    "name": "Database pool exhaustion",
+    "variant": "uppercase",
+    "expected": "Insufficient evidence",
+    "input": "18:00:00 INFO CHECKOUT REQUEST_ID=DEMO-03 STARTED\n18:00:01 ERROR CHECKOUT POOL IN_USE=20 MAX=20 WAITING=48\n18:00:02 INFO CHECKOUT CONNECTION CHECKOUT TIMED OUT",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      2
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "03",
+    "name": "Database pool exhaustion",
+    "variant": "JSON lines",
+    "expected": "Insufficient evidence",
+    "input": "{\"message\": \"18:00:00 INFO checkout request_id=demo-03 started\"}\n{\"message\": \"18:00:01 ERROR checkout pool in_use=20 max=20 waiting=48\"}\n{\"message\": \"18:00:02 INFO checkout connection checkout timed out\"}",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      2
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "03",
+    "name": "Database pool exhaustion",
+    "variant": "credential noise",
+    "expected": "Insufficient evidence",
+    "input": "INFO password=SYNTHETIC_TEST_VALUE_784\n18:00:00 INFO checkout request_id=demo-03 started\n18:00:01 ERROR checkout pool in_use=20 max=20 waiting=48\n18:00:02 INFO checkout connection checkout timed out",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      3
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": true
+  },
+  {
+    "case": "04",
+    "name": "Schema version mismatch",
+    "variant": "original",
+    "expected": "Insufficient evidence",
+    "input": "18:00:00 INFO catalog request_id=demo-04 started\n18:00:01 ERROR catalog query failed: no such column product_currency\n18:00:02 INFO catalog product list returned 500",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      2,
+      3
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "04",
+    "name": "Schema version mismatch",
+    "variant": "CRLF and leading blank",
+    "expected": "Insufficient evidence",
+    "input": "\r\n18:00:00 INFO catalog request_id=demo-04 started\r\n18:00:01 ERROR catalog query failed: no such column product_currency\r\n18:00:02 INFO catalog product list returned 500",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      3,
+      4
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "04",
+    "name": "Schema version mismatch",
+    "variant": "reversed order",
+    "expected": "Insufficient evidence",
+    "input": "18:00:02 INFO catalog product list returned 500\n18:00:01 ERROR catalog query failed: no such column product_currency\n18:00:00 INFO catalog request_id=demo-04 started",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      1,
+      2
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "04",
+    "name": "Schema version mismatch",
+    "variant": "uppercase",
+    "expected": "Insufficient evidence",
+    "input": "18:00:00 INFO CATALOG REQUEST_ID=DEMO-04 STARTED\n18:00:01 ERROR CATALOG QUERY FAILED: NO SUCH COLUMN PRODUCT_CURRENCY\n18:00:02 INFO CATALOG PRODUCT LIST RETURNED 500",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      2,
+      3
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "04",
+    "name": "Schema version mismatch",
+    "variant": "JSON lines",
+    "expected": "Insufficient evidence",
+    "input": "{\"message\": \"18:00:00 INFO catalog request_id=demo-04 started\"}\n{\"message\": \"18:00:01 ERROR catalog query failed: no such column product_currency\"}\n{\"message\": \"18:00:02 INFO catalog product list returned 500\"}",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      2,
+      3
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "04",
+    "name": "Schema version mismatch",
+    "variant": "credential noise",
+    "expected": "Insufficient evidence",
+    "input": "INFO password=SYNTHETIC_TEST_VALUE_784\n18:00:00 INFO catalog request_id=demo-04 started\n18:00:01 ERROR catalog query failed: no such column product_currency\n18:00:02 INFO catalog product list returned 500",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      3,
+      4
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": true
+  },
+  {
+    "case": "05",
+    "name": "Read-only database",
+    "variant": "original",
+    "expected": "Insufficient evidence",
+    "input": "18:00:00 INFO billing request_id=demo-05 started\n18:00:01 ERROR billing attempt to write a readonly database\n18:00:02 INFO billing invoice insert failed",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      2,
+      3
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "05",
+    "name": "Read-only database",
+    "variant": "CRLF and leading blank",
+    "expected": "Insufficient evidence",
+    "input": "\r\n18:00:00 INFO billing request_id=demo-05 started\r\n18:00:01 ERROR billing attempt to write a readonly database\r\n18:00:02 INFO billing invoice insert failed",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      3,
+      4
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "05",
+    "name": "Read-only database",
+    "variant": "reversed order",
+    "expected": "Insufficient evidence",
+    "input": "18:00:02 INFO billing invoice insert failed\n18:00:01 ERROR billing attempt to write a readonly database\n18:00:00 INFO billing request_id=demo-05 started",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      1,
+      2
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "05",
+    "name": "Read-only database",
+    "variant": "uppercase",
+    "expected": "Insufficient evidence",
+    "input": "18:00:00 INFO BILLING REQUEST_ID=DEMO-05 STARTED\n18:00:01 ERROR BILLING ATTEMPT TO WRITE A READONLY DATABASE\n18:00:02 INFO BILLING INVOICE INSERT FAILED",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      2,
+      3
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "05",
+    "name": "Read-only database",
+    "variant": "JSON lines",
+    "expected": "Insufficient evidence",
+    "input": "{\"message\": \"18:00:00 INFO billing request_id=demo-05 started\"}\n{\"message\": \"18:00:01 ERROR billing attempt to write a readonly database\"}\n{\"message\": \"18:00:02 INFO billing invoice insert failed\"}",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      2,
+      3
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "05",
+    "name": "Read-only database",
+    "variant": "credential noise",
+    "expected": "Insufficient evidence",
+    "input": "INFO password=SYNTHETIC_TEST_VALUE_784\n18:00:00 INFO billing request_id=demo-05 started\n18:00:01 ERROR billing attempt to write a readonly database\n18:00:02 INFO billing invoice insert failed",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      3,
+      4
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": true
+  },
+  {
+    "case": "06",
+    "name": "Duplicate key",
+    "variant": "original",
+    "expected": "Insufficient evidence",
+    "input": "18:00:00 INFO users request_id=demo-06 started\n18:00:01 ERROR users unique constraint failed users.email\n18:00:02 INFO users registration rolled back",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      2
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "06",
+    "name": "Duplicate key",
+    "variant": "CRLF and leading blank",
+    "expected": "Insufficient evidence",
+    "input": "\r\n18:00:00 INFO users request_id=demo-06 started\r\n18:00:01 ERROR users unique constraint failed users.email\r\n18:00:02 INFO users registration rolled back",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      3
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "06",
+    "name": "Duplicate key",
+    "variant": "reversed order",
+    "expected": "Insufficient evidence",
+    "input": "18:00:02 INFO users registration rolled back\n18:00:01 ERROR users unique constraint failed users.email\n18:00:00 INFO users request_id=demo-06 started",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      2
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "06",
+    "name": "Duplicate key",
+    "variant": "uppercase",
+    "expected": "Insufficient evidence",
+    "input": "18:00:00 INFO USERS REQUEST_ID=DEMO-06 STARTED\n18:00:01 ERROR USERS UNIQUE CONSTRAINT FAILED USERS.EMAIL\n18:00:02 INFO USERS REGISTRATION ROLLED BACK",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      2
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "06",
+    "name": "Duplicate key",
+    "variant": "JSON lines",
+    "expected": "Insufficient evidence",
+    "input": "{\"message\": \"18:00:00 INFO users request_id=demo-06 started\"}\n{\"message\": \"18:00:01 ERROR users unique constraint failed users.email\"}\n{\"message\": \"18:00:02 INFO users registration rolled back\"}",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      2
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "06",
+    "name": "Duplicate key",
+    "variant": "credential noise",
+    "expected": "Insufficient evidence",
+    "input": "INFO password=SYNTHETIC_TEST_VALUE_784\n18:00:00 INFO users request_id=demo-06 started\n18:00:01 ERROR users unique constraint failed users.email\n18:00:02 INFO users registration rolled back",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      3
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": true
+  },
+  {
+    "case": "07",
+    "name": "Transaction deadlock",
+    "variant": "original",
+    "expected": "Insufficient evidence",
+    "input": "18:00:00 INFO payments request_id=demo-07 started\n18:00:01 ERROR payments deadlock detected between transactions 17 and 24\n18:00:02 INFO payments transaction 24 aborted",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      2
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "07",
+    "name": "Transaction deadlock",
+    "variant": "CRLF and leading blank",
+    "expected": "Insufficient evidence",
+    "input": "\r\n18:00:00 INFO payments request_id=demo-07 started\r\n18:00:01 ERROR payments deadlock detected between transactions 17 and 24\r\n18:00:02 INFO payments transaction 24 aborted",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      3
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "07",
+    "name": "Transaction deadlock",
+    "variant": "reversed order",
+    "expected": "Insufficient evidence",
+    "input": "18:00:02 INFO payments transaction 24 aborted\n18:00:01 ERROR payments deadlock detected between transactions 17 and 24\n18:00:00 INFO payments request_id=demo-07 started",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      2
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "07",
+    "name": "Transaction deadlock",
+    "variant": "uppercase",
+    "expected": "Insufficient evidence",
+    "input": "18:00:00 INFO PAYMENTS REQUEST_ID=DEMO-07 STARTED\n18:00:01 ERROR PAYMENTS DEADLOCK DETECTED BETWEEN TRANSACTIONS 17 AND 24\n18:00:02 INFO PAYMENTS TRANSACTION 24 ABORTED",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      2
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "07",
+    "name": "Transaction deadlock",
+    "variant": "JSON lines",
+    "expected": "Insufficient evidence",
+    "input": "{\"message\": \"18:00:00 INFO payments request_id=demo-07 started\"}\n{\"message\": \"18:00:01 ERROR payments deadlock detected between transactions 17 and 24\"}\n{\"message\": \"18:00:02 INFO payments transaction 24 aborted\"}",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      2
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "07",
+    "name": "Transaction deadlock",
+    "variant": "credential noise",
+    "expected": "Insufficient evidence",
+    "input": "INFO password=SYNTHETIC_TEST_VALUE_784\n18:00:00 INFO payments request_id=demo-07 started\n18:00:01 ERROR payments deadlock detected between transactions 17 and 24\n18:00:02 INFO payments transaction 24 aborted",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      3
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": true
+  },
+  {
+    "case": "08",
+    "name": "Database storage full",
+    "variant": "original",
+    "expected": "Storage capacity exhausted",
+    "input": "18:00:00 INFO ledger request_id=demo-08 started\n18:00:01 ERROR ledger sqlite write failed: database or disk is full\n18:00:02 INFO ledger commit failed",
+    "actual": "Storage capacity exhausted",
+    "diagnosis_ok": true,
+    "citations": [
+      2
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": true,
+    "redacted": null
+  },
+  {
+    "case": "08",
+    "name": "Database storage full",
+    "variant": "CRLF and leading blank",
+    "expected": "Storage capacity exhausted",
+    "input": "\r\n18:00:00 INFO ledger request_id=demo-08 started\r\n18:00:01 ERROR ledger sqlite write failed: database or disk is full\r\n18:00:02 INFO ledger commit failed",
+    "actual": "Storage capacity exhausted",
+    "diagnosis_ok": true,
+    "citations": [
+      3
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": true,
+    "redacted": null
+  },
+  {
+    "case": "08",
+    "name": "Database storage full",
+    "variant": "reversed order",
+    "expected": "Storage capacity exhausted",
+    "input": "18:00:02 INFO ledger commit failed\n18:00:01 ERROR ledger sqlite write failed: database or disk is full\n18:00:00 INFO ledger request_id=demo-08 started",
+    "actual": "Storage capacity exhausted",
+    "diagnosis_ok": true,
+    "citations": [
+      2
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": true,
+    "redacted": null
+  },
+  {
+    "case": "08",
+    "name": "Database storage full",
+    "variant": "uppercase",
+    "expected": "Storage capacity exhausted",
+    "input": "18:00:00 INFO LEDGER REQUEST_ID=DEMO-08 STARTED\n18:00:01 ERROR LEDGER SQLITE WRITE FAILED: DATABASE OR DISK IS FULL\n18:00:02 INFO LEDGER COMMIT FAILED",
+    "actual": "Storage capacity exhausted",
+    "diagnosis_ok": true,
+    "citations": [
+      2
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": true,
+    "redacted": null
+  },
+  {
+    "case": "08",
+    "name": "Database storage full",
+    "variant": "JSON lines",
+    "expected": "Storage capacity exhausted",
+    "input": "{\"message\": \"18:00:00 INFO ledger request_id=demo-08 started\"}\n{\"message\": \"18:00:01 ERROR ledger sqlite write failed: database or disk is full\"}\n{\"message\": \"18:00:02 INFO ledger commit failed\"}",
+    "actual": "Storage capacity exhausted",
+    "diagnosis_ok": true,
+    "citations": [
+      2
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": true,
+    "redacted": null
+  },
+  {
+    "case": "08",
+    "name": "Database storage full",
+    "variant": "credential noise",
+    "expected": "Storage capacity exhausted",
+    "input": "INFO password=SYNTHETIC_TEST_VALUE_784\n18:00:00 INFO ledger request_id=demo-08 started\n18:00:01 ERROR ledger sqlite write failed: database or disk is full\n18:00:02 INFO ledger commit failed",
+    "actual": "Storage capacity exhausted",
+    "diagnosis_ok": true,
+    "citations": [
+      3
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": true,
+    "redacted": true
+  },
+  {
+    "case": "09",
+    "name": "DNS lookup failure",
+    "variant": "original",
+    "expected": "DNS lookup failure",
+    "input": "18:00:00 INFO shipping request_id=demo-09 started\n18:00:01 ERROR shipping resolver returned NXDOMAIN for carrier.internal\n18:00:02 INFO shipping label generation deferred",
+    "actual": "DNS lookup failure",
+    "diagnosis_ok": true,
+    "citations": [
+      2
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": true,
+    "redacted": null
+  },
+  {
+    "case": "09",
+    "name": "DNS lookup failure",
+    "variant": "CRLF and leading blank",
+    "expected": "DNS lookup failure",
+    "input": "\r\n18:00:00 INFO shipping request_id=demo-09 started\r\n18:00:01 ERROR shipping resolver returned NXDOMAIN for carrier.internal\r\n18:00:02 INFO shipping label generation deferred",
+    "actual": "DNS lookup failure",
+    "diagnosis_ok": true,
+    "citations": [
+      3
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": true,
+    "redacted": null
+  },
+  {
+    "case": "09",
+    "name": "DNS lookup failure",
+    "variant": "reversed order",
+    "expected": "DNS lookup failure",
+    "input": "18:00:02 INFO shipping label generation deferred\n18:00:01 ERROR shipping resolver returned NXDOMAIN for carrier.internal\n18:00:00 INFO shipping request_id=demo-09 started",
+    "actual": "DNS lookup failure",
+    "diagnosis_ok": true,
+    "citations": [
+      2
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": true,
+    "redacted": null
+  },
+  {
+    "case": "09",
+    "name": "DNS lookup failure",
+    "variant": "uppercase",
+    "expected": "DNS lookup failure",
+    "input": "18:00:00 INFO SHIPPING REQUEST_ID=DEMO-09 STARTED\n18:00:01 ERROR SHIPPING RESOLVER RETURNED NXDOMAIN FOR CARRIER.INTERNAL\n18:00:02 INFO SHIPPING LABEL GENERATION DEFERRED",
+    "actual": "DNS lookup failure",
+    "diagnosis_ok": true,
+    "citations": [
+      2
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": true,
+    "redacted": null
+  },
+  {
+    "case": "09",
+    "name": "DNS lookup failure",
+    "variant": "JSON lines",
+    "expected": "DNS lookup failure",
+    "input": "{\"message\": \"18:00:00 INFO shipping request_id=demo-09 started\"}\n{\"message\": \"18:00:01 ERROR shipping resolver returned NXDOMAIN for carrier.internal\"}\n{\"message\": \"18:00:02 INFO shipping label generation deferred\"}",
+    "actual": "DNS lookup failure",
+    "diagnosis_ok": true,
+    "citations": [
+      2
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": true,
+    "redacted": null
+  },
+  {
+    "case": "09",
+    "name": "DNS lookup failure",
+    "variant": "credential noise",
+    "expected": "DNS lookup failure",
+    "input": "INFO password=SYNTHETIC_TEST_VALUE_784\n18:00:00 INFO shipping request_id=demo-09 started\n18:00:01 ERROR shipping resolver returned NXDOMAIN for carrier.internal\n18:00:02 INFO shipping label generation deferred",
+    "actual": "DNS lookup failure",
+    "diagnosis_ok": true,
+    "citations": [
+      3
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": true,
+    "redacted": true
+  },
+  {
+    "case": "10",
+    "name": "Connection refused",
+    "variant": "original",
+    "expected": "Insufficient evidence",
+    "input": "18:00:00 INFO notify request_id=demo-10 started\n18:00:01 ERROR notify connect 127.0.0.1:9100 refused\n18:00:02 INFO notify notification delivery retried",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      2
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "10",
+    "name": "Connection refused",
+    "variant": "CRLF and leading blank",
+    "expected": "Insufficient evidence",
+    "input": "\r\n18:00:00 INFO notify request_id=demo-10 started\r\n18:00:01 ERROR notify connect 127.0.0.1:9100 refused\r\n18:00:02 INFO notify notification delivery retried",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      3
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "10",
+    "name": "Connection refused",
+    "variant": "reversed order",
+    "expected": "Insufficient evidence",
+    "input": "18:00:02 INFO notify notification delivery retried\n18:00:01 ERROR notify connect 127.0.0.1:9100 refused\n18:00:00 INFO notify request_id=demo-10 started",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      2
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "10",
+    "name": "Connection refused",
+    "variant": "uppercase",
+    "expected": "Insufficient evidence",
+    "input": "18:00:00 INFO NOTIFY REQUEST_ID=DEMO-10 STARTED\n18:00:01 ERROR NOTIFY CONNECT 127.0.0.1:9100 REFUSED\n18:00:02 INFO NOTIFY NOTIFICATION DELIVERY RETRIED",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      2
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "10",
+    "name": "Connection refused",
+    "variant": "JSON lines",
+    "expected": "Insufficient evidence",
+    "input": "{\"message\": \"18:00:00 INFO notify request_id=demo-10 started\"}\n{\"message\": \"18:00:01 ERROR notify connect 127.0.0.1:9100 refused\"}\n{\"message\": \"18:00:02 INFO notify notification delivery retried\"}",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      2
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "10",
+    "name": "Connection refused",
+    "variant": "credential noise",
+    "expected": "Insufficient evidence",
+    "input": "INFO password=SYNTHETIC_TEST_VALUE_784\n18:00:00 INFO notify request_id=demo-10 started\n18:00:01 ERROR notify connect 127.0.0.1:9100 refused\n18:00:02 INFO notify notification delivery retried",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      3
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": true
+  },
+  {
+    "case": "11",
+    "name": "Upstream timeout",
+    "variant": "original",
+    "expected": "Upstream timeout",
+    "input": "18:00:00 INFO gateway request_id=demo-11 started\n18:00:01 ERROR gateway inventory read deadline exceeded after 3000ms\n18:00:02 INFO gateway checkout returned 504",
+    "actual": "Upstream timeout",
+    "diagnosis_ok": true,
+    "citations": [
+      2
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": true,
+    "redacted": null
+  },
+  {
+    "case": "11",
+    "name": "Upstream timeout",
+    "variant": "CRLF and leading blank",
+    "expected": "Upstream timeout",
+    "input": "\r\n18:00:00 INFO gateway request_id=demo-11 started\r\n18:00:01 ERROR gateway inventory read deadline exceeded after 3000ms\r\n18:00:02 INFO gateway checkout returned 504",
+    "actual": "Upstream timeout",
+    "diagnosis_ok": true,
+    "citations": [
+      3
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": true,
+    "redacted": null
+  },
+  {
+    "case": "11",
+    "name": "Upstream timeout",
+    "variant": "reversed order",
+    "expected": "Upstream timeout",
+    "input": "18:00:02 INFO gateway checkout returned 504\n18:00:01 ERROR gateway inventory read deadline exceeded after 3000ms\n18:00:00 INFO gateway request_id=demo-11 started",
+    "actual": "Upstream timeout",
+    "diagnosis_ok": true,
+    "citations": [
+      2
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": true,
+    "redacted": null
+  },
+  {
+    "case": "11",
+    "name": "Upstream timeout",
+    "variant": "uppercase",
+    "expected": "Upstream timeout",
+    "input": "18:00:00 INFO GATEWAY REQUEST_ID=DEMO-11 STARTED\n18:00:01 ERROR GATEWAY INVENTORY READ DEADLINE EXCEEDED AFTER 3000MS\n18:00:02 INFO GATEWAY CHECKOUT RETURNED 504",
+    "actual": "Upstream timeout",
+    "diagnosis_ok": true,
+    "citations": [
+      2
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": true,
+    "redacted": null
+  },
+  {
+    "case": "11",
+    "name": "Upstream timeout",
+    "variant": "JSON lines",
+    "expected": "Upstream timeout",
+    "input": "{\"message\": \"18:00:00 INFO gateway request_id=demo-11 started\"}\n{\"message\": \"18:00:01 ERROR gateway inventory read deadline exceeded after 3000ms\"}\n{\"message\": \"18:00:02 INFO gateway checkout returned 504\"}",
+    "actual": "Upstream timeout",
+    "diagnosis_ok": true,
+    "citations": [
+      2
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": true,
+    "redacted": null
+  },
+  {
+    "case": "11",
+    "name": "Upstream timeout",
+    "variant": "credential noise",
+    "expected": "Upstream timeout",
+    "input": "INFO password=SYNTHETIC_TEST_VALUE_784\n18:00:00 INFO gateway request_id=demo-11 started\n18:00:01 ERROR gateway inventory read deadline exceeded after 3000ms\n18:00:02 INFO gateway checkout returned 504",
+    "actual": "Upstream timeout",
+    "diagnosis_ok": true,
+    "citations": [
+      3
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": true,
+    "redacted": true
+  },
+  {
+    "case": "12",
+    "name": "Expired TLS certificate",
+    "variant": "original",
+    "expected": "Insufficient evidence",
+    "input": "18:00:00 INFO sync request_id=demo-12 started\n18:00:01 ERROR sync peer certificate expired at 00:00Z\n18:00:02 INFO sync sync request aborted",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      2
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "12",
+    "name": "Expired TLS certificate",
+    "variant": "CRLF and leading blank",
+    "expected": "Insufficient evidence",
+    "input": "\r\n18:00:00 INFO sync request_id=demo-12 started\r\n18:00:01 ERROR sync peer certificate expired at 00:00Z\r\n18:00:02 INFO sync sync request aborted",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      3
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "12",
+    "name": "Expired TLS certificate",
+    "variant": "reversed order",
+    "expected": "Insufficient evidence",
+    "input": "18:00:02 INFO sync sync request aborted\n18:00:01 ERROR sync peer certificate expired at 00:00Z\n18:00:00 INFO sync request_id=demo-12 started",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      2
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "12",
+    "name": "Expired TLS certificate",
+    "variant": "uppercase",
+    "expected": "Insufficient evidence",
+    "input": "18:00:00 INFO SYNC REQUEST_ID=DEMO-12 STARTED\n18:00:01 ERROR SYNC PEER CERTIFICATE EXPIRED AT 00:00Z\n18:00:02 INFO SYNC SYNC REQUEST ABORTED",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      2
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "12",
+    "name": "Expired TLS certificate",
+    "variant": "JSON lines",
+    "expected": "Insufficient evidence",
+    "input": "{\"message\": \"18:00:00 INFO sync request_id=demo-12 started\"}\n{\"message\": \"18:00:01 ERROR sync peer certificate expired at 00:00Z\"}\n{\"message\": \"18:00:02 INFO sync sync request aborted\"}",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      2
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "12",
+    "name": "Expired TLS certificate",
+    "variant": "credential noise",
+    "expected": "Insufficient evidence",
+    "input": "INFO password=SYNTHETIC_TEST_VALUE_784\n18:00:00 INFO sync request_id=demo-12 started\n18:00:01 ERROR sync peer certificate expired at 00:00Z\n18:00:02 INFO sync sync request aborted",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      3
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": true
+  },
+  {
+    "case": "13",
+    "name": "Rate limiting",
+    "variant": "original",
+    "expected": "Insufficient evidence",
+    "input": "18:00:00 INFO mailer request_id=demo-13 started\n18:00:01 ERROR mailer provider returned 429 retry-after=30\n18:00:02 INFO mailer delivery queued",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      2
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "13",
+    "name": "Rate limiting",
+    "variant": "CRLF and leading blank",
+    "expected": "Insufficient evidence",
+    "input": "\r\n18:00:00 INFO mailer request_id=demo-13 started\r\n18:00:01 ERROR mailer provider returned 429 retry-after=30\r\n18:00:02 INFO mailer delivery queued",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      3
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "13",
+    "name": "Rate limiting",
+    "variant": "reversed order",
+    "expected": "Insufficient evidence",
+    "input": "18:00:02 INFO mailer delivery queued\n18:00:01 ERROR mailer provider returned 429 retry-after=30\n18:00:00 INFO mailer request_id=demo-13 started",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      2
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "13",
+    "name": "Rate limiting",
+    "variant": "uppercase",
+    "expected": "Insufficient evidence",
+    "input": "18:00:00 INFO MAILER REQUEST_ID=DEMO-13 STARTED\n18:00:01 ERROR MAILER PROVIDER RETURNED 429 RETRY-AFTER=30\n18:00:02 INFO MAILER DELIVERY QUEUED",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      2
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "13",
+    "name": "Rate limiting",
+    "variant": "JSON lines",
+    "expected": "Insufficient evidence",
+    "input": "{\"message\": \"18:00:00 INFO mailer request_id=demo-13 started\"}\n{\"message\": \"18:00:01 ERROR mailer provider returned 429 retry-after=30\"}\n{\"message\": \"18:00:02 INFO mailer delivery queued\"}",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      2
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "13",
+    "name": "Rate limiting",
+    "variant": "credential noise",
+    "expected": "Insufficient evidence",
+    "input": "INFO password=SYNTHETIC_TEST_VALUE_784\n18:00:00 INFO mailer request_id=demo-13 started\n18:00:01 ERROR mailer provider returned 429 retry-after=30\n18:00:02 INFO mailer delivery queued",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      3
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": true
+  },
+  {
+    "case": "14",
+    "name": "Upstream maintenance",
+    "variant": "original",
+    "expected": "Insufficient evidence",
+    "input": "18:00:00 INFO search request_id=demo-14 started\n18:00:01 ERROR search index backend returned 503 maintenance window\n18:00:02 INFO search query unavailable",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      2,
+      3
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "14",
+    "name": "Upstream maintenance",
+    "variant": "CRLF and leading blank",
+    "expected": "Insufficient evidence",
+    "input": "\r\n18:00:00 INFO search request_id=demo-14 started\r\n18:00:01 ERROR search index backend returned 503 maintenance window\r\n18:00:02 INFO search query unavailable",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      3,
+      4
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "14",
+    "name": "Upstream maintenance",
+    "variant": "reversed order",
+    "expected": "Insufficient evidence",
+    "input": "18:00:02 INFO search query unavailable\n18:00:01 ERROR search index backend returned 503 maintenance window\n18:00:00 INFO search request_id=demo-14 started",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      1,
+      2
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "14",
+    "name": "Upstream maintenance",
+    "variant": "uppercase",
+    "expected": "Insufficient evidence",
+    "input": "18:00:00 INFO SEARCH REQUEST_ID=DEMO-14 STARTED\n18:00:01 ERROR SEARCH INDEX BACKEND RETURNED 503 MAINTENANCE WINDOW\n18:00:02 INFO SEARCH QUERY UNAVAILABLE",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      2,
+      3
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "14",
+    "name": "Upstream maintenance",
+    "variant": "JSON lines",
+    "expected": "Insufficient evidence",
+    "input": "{\"message\": \"18:00:00 INFO search request_id=demo-14 started\"}\n{\"message\": \"18:00:01 ERROR search index backend returned 503 maintenance window\"}\n{\"message\": \"18:00:02 INFO search query unavailable\"}",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      2,
+      3
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "14",
+    "name": "Upstream maintenance",
+    "variant": "credential noise",
+    "expected": "Insufficient evidence",
+    "input": "INFO password=SYNTHETIC_TEST_VALUE_784\n18:00:00 INFO search request_id=demo-14 started\n18:00:01 ERROR search index backend returned 503 maintenance window\n18:00:02 INFO search query unavailable",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      3,
+      4
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": true
+  },
+  {
+    "case": "15",
+    "name": "Redirect loop",
+    "variant": "original",
+    "expected": "Insufficient evidence",
+    "input": "18:00:00 INFO web request_id=demo-15 started\n18:00:01 ERROR web redirect limit exceeded between /home and /login\n18:00:02 INFO web request aborted",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      2
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "15",
+    "name": "Redirect loop",
+    "variant": "CRLF and leading blank",
+    "expected": "Insufficient evidence",
+    "input": "\r\n18:00:00 INFO web request_id=demo-15 started\r\n18:00:01 ERROR web redirect limit exceeded between /home and /login\r\n18:00:02 INFO web request aborted",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      3
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "15",
+    "name": "Redirect loop",
+    "variant": "reversed order",
+    "expected": "Insufficient evidence",
+    "input": "18:00:02 INFO web request aborted\n18:00:01 ERROR web redirect limit exceeded between /home and /login\n18:00:00 INFO web request_id=demo-15 started",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      2
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "15",
+    "name": "Redirect loop",
+    "variant": "uppercase",
+    "expected": "Insufficient evidence",
+    "input": "18:00:00 INFO WEB REQUEST_ID=DEMO-15 STARTED\n18:00:01 ERROR WEB REDIRECT LIMIT EXCEEDED BETWEEN /HOME AND /LOGIN\n18:00:02 INFO WEB REQUEST ABORTED",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      2
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "15",
+    "name": "Redirect loop",
+    "variant": "JSON lines",
+    "expected": "Insufficient evidence",
+    "input": "{\"message\": \"18:00:00 INFO web request_id=demo-15 started\"}\n{\"message\": \"18:00:01 ERROR web redirect limit exceeded between /home and /login\"}\n{\"message\": \"18:00:02 INFO web request aborted\"}",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      2
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "15",
+    "name": "Redirect loop",
+    "variant": "credential noise",
+    "expected": "Insufficient evidence",
+    "input": "INFO password=SYNTHETIC_TEST_VALUE_784\n18:00:00 INFO web request_id=demo-15 started\n18:00:01 ERROR web redirect limit exceeded between /home and /login\n18:00:02 INFO web request aborted",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      3
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": true
+  },
+  {
+    "case": "16",
+    "name": "Payload too large",
+    "variant": "original",
+    "expected": "Insufficient evidence",
+    "input": "18:00:00 INFO media request_id=demo-16 started\n18:00:01 ERROR media upload 12 MiB exceeds configured 8 MiB limit\n18:00:02 INFO media upload returned 413",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      2
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "16",
+    "name": "Payload too large",
+    "variant": "CRLF and leading blank",
+    "expected": "Insufficient evidence",
+    "input": "\r\n18:00:00 INFO media request_id=demo-16 started\r\n18:00:01 ERROR media upload 12 MiB exceeds configured 8 MiB limit\r\n18:00:02 INFO media upload returned 413",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      3
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "16",
+    "name": "Payload too large",
+    "variant": "reversed order",
+    "expected": "Insufficient evidence",
+    "input": "18:00:02 INFO media upload returned 413\n18:00:01 ERROR media upload 12 MiB exceeds configured 8 MiB limit\n18:00:00 INFO media request_id=demo-16 started",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      2
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "16",
+    "name": "Payload too large",
+    "variant": "uppercase",
+    "expected": "Insufficient evidence",
+    "input": "18:00:00 INFO MEDIA REQUEST_ID=DEMO-16 STARTED\n18:00:01 ERROR MEDIA UPLOAD 12 MIB EXCEEDS CONFIGURED 8 MIB LIMIT\n18:00:02 INFO MEDIA UPLOAD RETURNED 413",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      2
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "16",
+    "name": "Payload too large",
+    "variant": "JSON lines",
+    "expected": "Insufficient evidence",
+    "input": "{\"message\": \"18:00:00 INFO media request_id=demo-16 started\"}\n{\"message\": \"18:00:01 ERROR media upload 12 MiB exceeds configured 8 MiB limit\"}\n{\"message\": \"18:00:02 INFO media upload returned 413\"}",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      2
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "16",
+    "name": "Payload too large",
+    "variant": "credential noise",
+    "expected": "Insufficient evidence",
+    "input": "INFO password=SYNTHETIC_TEST_VALUE_784\n18:00:00 INFO media request_id=demo-16 started\n18:00:01 ERROR media upload 12 MiB exceeds configured 8 MiB limit\n18:00:02 INFO media upload returned 413",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      3
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": true
+  },
+  {
+    "case": "17",
+    "name": "Expired credential",
+    "variant": "original",
+    "expected": "Insufficient evidence",
+    "input": "18:00:00 INFO worker request_id=demo-17 started\n18:00:01 ERROR worker provider rejected token: expiration time exceeded\n18:00:02 INFO worker job paused",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      2
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "17",
+    "name": "Expired credential",
+    "variant": "CRLF and leading blank",
+    "expected": "Insufficient evidence",
+    "input": "\r\n18:00:00 INFO worker request_id=demo-17 started\r\n18:00:01 ERROR worker provider rejected token: expiration time exceeded\r\n18:00:02 INFO worker job paused",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      3
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "17",
+    "name": "Expired credential",
+    "variant": "reversed order",
+    "expected": "Insufficient evidence",
+    "input": "18:00:02 INFO worker job paused\n18:00:01 ERROR worker provider rejected token: expiration time exceeded\n18:00:00 INFO worker request_id=demo-17 started",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      2
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "17",
+    "name": "Expired credential",
+    "variant": "uppercase",
+    "expected": "Insufficient evidence",
+    "input": "18:00:00 INFO WORKER REQUEST_ID=DEMO-17 STARTED\n18:00:01 ERROR WORKER PROVIDER REJECTED TOKEN: EXPIRATION TIME EXCEEDED\n18:00:02 INFO WORKER JOB PAUSED",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      2
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "17",
+    "name": "Expired credential",
+    "variant": "JSON lines",
+    "expected": "Insufficient evidence",
+    "input": "{\"message\": \"18:00:00 INFO worker request_id=demo-17 started\"}\n{\"message\": \"18:00:01 ERROR worker provider rejected token: expiration time exceeded\"}\n{\"message\": \"18:00:02 INFO worker job paused\"}",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      2
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "17",
+    "name": "Expired credential",
+    "variant": "credential noise",
+    "expected": "Insufficient evidence",
+    "input": "INFO password=SYNTHETIC_TEST_VALUE_784\n18:00:00 INFO worker request_id=demo-17 started\n18:00:01 ERROR worker provider rejected token: expiration time exceeded\n18:00:02 INFO worker job paused",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      3
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": true
+  },
+  {
+    "case": "18",
+    "name": "Missing configuration",
+    "variant": "original",
+    "expected": "Insufficient evidence",
+    "input": "18:00:00 INFO api request_id=demo-18 started\n18:00:01 ERROR api required setting REGION is unset\n18:00:02 INFO api startup terminated",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      2
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "18",
+    "name": "Missing configuration",
+    "variant": "CRLF and leading blank",
+    "expected": "Insufficient evidence",
+    "input": "\r\n18:00:00 INFO api request_id=demo-18 started\r\n18:00:01 ERROR api required setting REGION is unset\r\n18:00:02 INFO api startup terminated",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      3
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "18",
+    "name": "Missing configuration",
+    "variant": "reversed order",
+    "expected": "Insufficient evidence",
+    "input": "18:00:02 INFO api startup terminated\n18:00:01 ERROR api required setting REGION is unset\n18:00:00 INFO api request_id=demo-18 started",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      2
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "18",
+    "name": "Missing configuration",
+    "variant": "uppercase",
+    "expected": "Insufficient evidence",
+    "input": "18:00:00 INFO API REQUEST_ID=DEMO-18 STARTED\n18:00:01 ERROR API REQUIRED SETTING REGION IS UNSET\n18:00:02 INFO API STARTUP TERMINATED",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      2
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "18",
+    "name": "Missing configuration",
+    "variant": "JSON lines",
+    "expected": "Insufficient evidence",
+    "input": "{\"message\": \"18:00:00 INFO api request_id=demo-18 started\"}\n{\"message\": \"18:00:01 ERROR api required setting REGION is unset\"}\n{\"message\": \"18:00:02 INFO api startup terminated\"}",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      2
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "18",
+    "name": "Missing configuration",
+    "variant": "credential noise",
+    "expected": "Insufficient evidence",
+    "input": "INFO password=SYNTHETIC_TEST_VALUE_784\n18:00:00 INFO api request_id=demo-18 started\n18:00:01 ERROR api required setting REGION is unset\n18:00:02 INFO api startup terminated",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      3
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": true
+  },
+  {
+    "case": "19",
+    "name": "Invalid configuration type",
+    "variant": "original",
+    "expected": "Insufficient evidence",
+    "input": "18:00:00 INFO jobs request_id=demo-19 started\n18:00:01 ERROR jobs setting WORKER_COUNT expected integer got 'many'\n18:00:02 INFO jobs configuration rejected",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      2
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "19",
+    "name": "Invalid configuration type",
+    "variant": "CRLF and leading blank",
+    "expected": "Insufficient evidence",
+    "input": "\r\n18:00:00 INFO jobs request_id=demo-19 started\r\n18:00:01 ERROR jobs setting WORKER_COUNT expected integer got 'many'\r\n18:00:02 INFO jobs configuration rejected",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      3
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "19",
+    "name": "Invalid configuration type",
+    "variant": "reversed order",
+    "expected": "Insufficient evidence",
+    "input": "18:00:02 INFO jobs configuration rejected\n18:00:01 ERROR jobs setting WORKER_COUNT expected integer got 'many'\n18:00:00 INFO jobs request_id=demo-19 started",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      2
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "19",
+    "name": "Invalid configuration type",
+    "variant": "uppercase",
+    "expected": "Insufficient evidence",
+    "input": "18:00:00 INFO JOBS REQUEST_ID=DEMO-19 STARTED\n18:00:01 ERROR JOBS SETTING WORKER_COUNT EXPECTED INTEGER GOT 'MANY'\n18:00:02 INFO JOBS CONFIGURATION REJECTED",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      2
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "19",
+    "name": "Invalid configuration type",
+    "variant": "JSON lines",
+    "expected": "Insufficient evidence",
+    "input": "{\"message\": \"18:00:00 INFO jobs request_id=demo-19 started\"}\n{\"message\": \"18:00:01 ERROR jobs setting WORKER_COUNT expected integer got 'many'\"}\n{\"message\": \"18:00:02 INFO jobs configuration rejected\"}",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      2
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "19",
+    "name": "Invalid configuration type",
+    "variant": "credential noise",
+    "expected": "Insufficient evidence",
+    "input": "INFO password=SYNTHETIC_TEST_VALUE_784\n18:00:00 INFO jobs request_id=demo-19 started\n18:00:01 ERROR jobs setting WORKER_COUNT expected integer got 'many'\n18:00:02 INFO jobs configuration rejected",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      3
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": true
+  },
+  {
+    "case": "20",
+    "name": "File permission denied",
+    "variant": "original",
+    "expected": "Insufficient evidence",
+    "input": "18:00:00 INFO export request_id=demo-20 started\n18:00:01 ERROR export open output.csv failed: permission denied\n18:00:02 INFO export export cancelled",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      2
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "20",
+    "name": "File permission denied",
+    "variant": "CRLF and leading blank",
+    "expected": "Insufficient evidence",
+    "input": "\r\n18:00:00 INFO export request_id=demo-20 started\r\n18:00:01 ERROR export open output.csv failed: permission denied\r\n18:00:02 INFO export export cancelled",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      3
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "20",
+    "name": "File permission denied",
+    "variant": "reversed order",
+    "expected": "Insufficient evidence",
+    "input": "18:00:02 INFO export export cancelled\n18:00:01 ERROR export open output.csv failed: permission denied\n18:00:00 INFO export request_id=demo-20 started",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      2
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "20",
+    "name": "File permission denied",
+    "variant": "uppercase",
+    "expected": "Insufficient evidence",
+    "input": "18:00:00 INFO EXPORT REQUEST_ID=DEMO-20 STARTED\n18:00:01 ERROR EXPORT OPEN OUTPUT.CSV FAILED: PERMISSION DENIED\n18:00:02 INFO EXPORT EXPORT CANCELLED",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      2
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "20",
+    "name": "File permission denied",
+    "variant": "JSON lines",
+    "expected": "Insufficient evidence",
+    "input": "{\"message\": \"18:00:00 INFO export request_id=demo-20 started\"}\n{\"message\": \"18:00:01 ERROR export open output.csv failed: permission denied\"}\n{\"message\": \"18:00:02 INFO export export cancelled\"}",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      2
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "20",
+    "name": "File permission denied",
+    "variant": "credential noise",
+    "expected": "Insufficient evidence",
+    "input": "INFO password=SYNTHETIC_TEST_VALUE_784\n18:00:00 INFO export request_id=demo-20 started\n18:00:01 ERROR export open output.csv failed: permission denied\n18:00:02 INFO export export cancelled",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      3
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": true
+  },
+  {
+    "case": "21",
+    "name": "Missing template",
+    "variant": "original",
+    "expected": "Insufficient evidence",
+    "input": "18:00:00 INFO renderer request_id=demo-21 started\n18:00:01 ERROR renderer template receipt.html could not be found\n18:00:02 INFO renderer render returned 500",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      2,
+      3
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "21",
+    "name": "Missing template",
+    "variant": "CRLF and leading blank",
+    "expected": "Insufficient evidence",
+    "input": "\r\n18:00:00 INFO renderer request_id=demo-21 started\r\n18:00:01 ERROR renderer template receipt.html could not be found\r\n18:00:02 INFO renderer render returned 500",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      3,
+      4
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "21",
+    "name": "Missing template",
+    "variant": "reversed order",
+    "expected": "Insufficient evidence",
+    "input": "18:00:02 INFO renderer render returned 500\n18:00:01 ERROR renderer template receipt.html could not be found\n18:00:00 INFO renderer request_id=demo-21 started",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      1,
+      2
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "21",
+    "name": "Missing template",
+    "variant": "uppercase",
+    "expected": "Insufficient evidence",
+    "input": "18:00:00 INFO RENDERER REQUEST_ID=DEMO-21 STARTED\n18:00:01 ERROR RENDERER TEMPLATE RECEIPT.HTML COULD NOT BE FOUND\n18:00:02 INFO RENDERER RENDER RETURNED 500",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      2,
+      3
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "21",
+    "name": "Missing template",
+    "variant": "JSON lines",
+    "expected": "Insufficient evidence",
+    "input": "{\"message\": \"18:00:00 INFO renderer request_id=demo-21 started\"}\n{\"message\": \"18:00:01 ERROR renderer template receipt.html could not be found\"}\n{\"message\": \"18:00:02 INFO renderer render returned 500\"}",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      2,
+      3
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "21",
+    "name": "Missing template",
+    "variant": "credential noise",
+    "expected": "Insufficient evidence",
+    "input": "INFO password=SYNTHETIC_TEST_VALUE_784\n18:00:00 INFO renderer request_id=demo-21 started\n18:00:01 ERROR renderer template receipt.html could not be found\n18:00:02 INFO renderer render returned 500",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      3,
+      4
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": true
+  },
+  {
+    "case": "22",
+    "name": "Invalid JSON",
+    "variant": "original",
+    "expected": "Insufficient evidence",
+    "input": "18:00:00 INFO ingest request_id=demo-22 started\n18:00:01 ERROR ingest JSON parse error unexpected closing brace at offset 82\n18:00:02 INFO ingest record rejected",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      2
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "22",
+    "name": "Invalid JSON",
+    "variant": "CRLF and leading blank",
+    "expected": "Insufficient evidence",
+    "input": "\r\n18:00:00 INFO ingest request_id=demo-22 started\r\n18:00:01 ERROR ingest JSON parse error unexpected closing brace at offset 82\r\n18:00:02 INFO ingest record rejected",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      3
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "22",
+    "name": "Invalid JSON",
+    "variant": "reversed order",
+    "expected": "Insufficient evidence",
+    "input": "18:00:02 INFO ingest record rejected\n18:00:01 ERROR ingest JSON parse error unexpected closing brace at offset 82\n18:00:00 INFO ingest request_id=demo-22 started",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      2
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "22",
+    "name": "Invalid JSON",
+    "variant": "uppercase",
+    "expected": "Insufficient evidence",
+    "input": "18:00:00 INFO INGEST REQUEST_ID=DEMO-22 STARTED\n18:00:01 ERROR INGEST JSON PARSE ERROR UNEXPECTED CLOSING BRACE AT OFFSET 82\n18:00:02 INFO INGEST RECORD REJECTED",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      2
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "22",
+    "name": "Invalid JSON",
+    "variant": "JSON lines",
+    "expected": "Insufficient evidence",
+    "input": "{\"message\": \"18:00:00 INFO ingest request_id=demo-22 started\"}\n{\"message\": \"18:00:01 ERROR ingest JSON parse error unexpected closing brace at offset 82\"}\n{\"message\": \"18:00:02 INFO ingest record rejected\"}",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      2
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "22",
+    "name": "Invalid JSON",
+    "variant": "credential noise",
+    "expected": "Insufficient evidence",
+    "input": "INFO password=SYNTHETIC_TEST_VALUE_784\n18:00:00 INFO ingest request_id=demo-22 started\n18:00:01 ERROR ingest JSON parse error unexpected closing brace at offset 82\n18:00:02 INFO ingest record rejected",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      3
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": true
+  },
+  {
+    "case": "23",
+    "name": "Unsupported encoding",
+    "variant": "original",
+    "expected": "Insufficient evidence",
+    "input": "18:00:00 INFO import request_id=demo-23 started\n18:00:01 ERROR import UTF-8 decoding failed at byte 12\n18:00:02 INFO import row import skipped",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      2
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "23",
+    "name": "Unsupported encoding",
+    "variant": "CRLF and leading blank",
+    "expected": "Insufficient evidence",
+    "input": "\r\n18:00:00 INFO import request_id=demo-23 started\r\n18:00:01 ERROR import UTF-8 decoding failed at byte 12\r\n18:00:02 INFO import row import skipped",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      3
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "23",
+    "name": "Unsupported encoding",
+    "variant": "reversed order",
+    "expected": "Insufficient evidence",
+    "input": "18:00:02 INFO import row import skipped\n18:00:01 ERROR import UTF-8 decoding failed at byte 12\n18:00:00 INFO import request_id=demo-23 started",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      2
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "23",
+    "name": "Unsupported encoding",
+    "variant": "uppercase",
+    "expected": "Insufficient evidence",
+    "input": "18:00:00 INFO IMPORT REQUEST_ID=DEMO-23 STARTED\n18:00:01 ERROR IMPORT UTF-8 DECODING FAILED AT BYTE 12\n18:00:02 INFO IMPORT ROW IMPORT SKIPPED",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      2
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "23",
+    "name": "Unsupported encoding",
+    "variant": "JSON lines",
+    "expected": "Insufficient evidence",
+    "input": "{\"message\": \"18:00:00 INFO import request_id=demo-23 started\"}\n{\"message\": \"18:00:01 ERROR import UTF-8 decoding failed at byte 12\"}\n{\"message\": \"18:00:02 INFO import row import skipped\"}",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      2
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "23",
+    "name": "Unsupported encoding",
+    "variant": "credential noise",
+    "expected": "Insufficient evidence",
+    "input": "INFO password=SYNTHETIC_TEST_VALUE_784\n18:00:00 INFO import request_id=demo-23 started\n18:00:01 ERROR import UTF-8 decoding failed at byte 12\n18:00:02 INFO import row import skipped",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      3
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": true
+  },
+  {
+    "case": "24",
+    "name": "Clock skew",
+    "variant": "original",
+    "expected": "Insufficient evidence",
+    "input": "18:00:00 INFO scheduler request_id=demo-24 started\n18:00:01 ERROR scheduler clock differs from coordinator by 420s; tolerance=30s\n18:00:02 INFO scheduler lease renewal rejected",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      2
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "24",
+    "name": "Clock skew",
+    "variant": "CRLF and leading blank",
+    "expected": "Insufficient evidence",
+    "input": "\r\n18:00:00 INFO scheduler request_id=demo-24 started\r\n18:00:01 ERROR scheduler clock differs from coordinator by 420s; tolerance=30s\r\n18:00:02 INFO scheduler lease renewal rejected",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      3
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "24",
+    "name": "Clock skew",
+    "variant": "reversed order",
+    "expected": "Insufficient evidence",
+    "input": "18:00:02 INFO scheduler lease renewal rejected\n18:00:01 ERROR scheduler clock differs from coordinator by 420s; tolerance=30s\n18:00:00 INFO scheduler request_id=demo-24 started",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      2
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "24",
+    "name": "Clock skew",
+    "variant": "uppercase",
+    "expected": "Insufficient evidence",
+    "input": "18:00:00 INFO SCHEDULER REQUEST_ID=DEMO-24 STARTED\n18:00:01 ERROR SCHEDULER CLOCK DIFFERS FROM COORDINATOR BY 420S; TOLERANCE=30S\n18:00:02 INFO SCHEDULER LEASE RENEWAL REJECTED",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      2
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "24",
+    "name": "Clock skew",
+    "variant": "JSON lines",
+    "expected": "Insufficient evidence",
+    "input": "{\"message\": \"18:00:00 INFO scheduler request_id=demo-24 started\"}\n{\"message\": \"18:00:01 ERROR scheduler clock differs from coordinator by 420s; tolerance=30s\"}\n{\"message\": \"18:00:02 INFO scheduler lease renewal rejected\"}",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      2
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "24",
+    "name": "Clock skew",
+    "variant": "credential noise",
+    "expected": "Insufficient evidence",
+    "input": "INFO password=SYNTHETIC_TEST_VALUE_784\n18:00:00 INFO scheduler request_id=demo-24 started\n18:00:01 ERROR scheduler clock differs from coordinator by 420s; tolerance=30s\n18:00:02 INFO scheduler lease renewal rejected",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      3
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": true
+  },
+  {
+    "case": "25",
+    "name": "Memory limit reached",
+    "variant": "original",
+    "expected": "Insufficient evidence",
+    "input": "18:00:00 INFO reports request_id=demo-25 started\n18:00:01 ERROR reports worker terminated: cgroup out of memory limit=256MiB\n18:00:02 INFO reports batch interrupted",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      2
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "25",
+    "name": "Memory limit reached",
+    "variant": "CRLF and leading blank",
+    "expected": "Insufficient evidence",
+    "input": "\r\n18:00:00 INFO reports request_id=demo-25 started\r\n18:00:01 ERROR reports worker terminated: cgroup out of memory limit=256MiB\r\n18:00:02 INFO reports batch interrupted",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      3
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "25",
+    "name": "Memory limit reached",
+    "variant": "reversed order",
+    "expected": "Insufficient evidence",
+    "input": "18:00:02 INFO reports batch interrupted\n18:00:01 ERROR reports worker terminated: cgroup out of memory limit=256MiB\n18:00:00 INFO reports request_id=demo-25 started",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      2
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "25",
+    "name": "Memory limit reached",
+    "variant": "uppercase",
+    "expected": "Insufficient evidence",
+    "input": "18:00:00 INFO REPORTS REQUEST_ID=DEMO-25 STARTED\n18:00:01 ERROR REPORTS WORKER TERMINATED: CGROUP OUT OF MEMORY LIMIT=256MIB\n18:00:02 INFO REPORTS BATCH INTERRUPTED",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      2
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "25",
+    "name": "Memory limit reached",
+    "variant": "JSON lines",
+    "expected": "Insufficient evidence",
+    "input": "{\"message\": \"18:00:00 INFO reports request_id=demo-25 started\"}\n{\"message\": \"18:00:01 ERROR reports worker terminated: cgroup out of memory limit=256MiB\"}\n{\"message\": \"18:00:02 INFO reports batch interrupted\"}",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      2
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "25",
+    "name": "Memory limit reached",
+    "variant": "credential noise",
+    "expected": "Insufficient evidence",
+    "input": "INFO password=SYNTHETIC_TEST_VALUE_784\n18:00:00 INFO reports request_id=demo-25 started\n18:00:01 ERROR reports worker terminated: cgroup out of memory limit=256MiB\n18:00:02 INFO reports batch interrupted",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      3
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": true
+  },
+  {
+    "case": "26",
+    "name": "File descriptor exhaustion",
+    "variant": "original",
+    "expected": "Insufficient evidence",
+    "input": "18:00:00 INFO proxy request_id=demo-26 started\n18:00:01 ERROR proxy socket creation failed: too many open files\n18:00:02 INFO proxy accept loop stalled",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      2
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "26",
+    "name": "File descriptor exhaustion",
+    "variant": "CRLF and leading blank",
+    "expected": "Insufficient evidence",
+    "input": "\r\n18:00:00 INFO proxy request_id=demo-26 started\r\n18:00:01 ERROR proxy socket creation failed: too many open files\r\n18:00:02 INFO proxy accept loop stalled",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      3
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "26",
+    "name": "File descriptor exhaustion",
+    "variant": "reversed order",
+    "expected": "Insufficient evidence",
+    "input": "18:00:02 INFO proxy accept loop stalled\n18:00:01 ERROR proxy socket creation failed: too many open files\n18:00:00 INFO proxy request_id=demo-26 started",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      2
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "26",
+    "name": "File descriptor exhaustion",
+    "variant": "uppercase",
+    "expected": "Insufficient evidence",
+    "input": "18:00:00 INFO PROXY REQUEST_ID=DEMO-26 STARTED\n18:00:01 ERROR PROXY SOCKET CREATION FAILED: TOO MANY OPEN FILES\n18:00:02 INFO PROXY ACCEPT LOOP STALLED",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      2
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "26",
+    "name": "File descriptor exhaustion",
+    "variant": "JSON lines",
+    "expected": "Insufficient evidence",
+    "input": "{\"message\": \"18:00:00 INFO proxy request_id=demo-26 started\"}\n{\"message\": \"18:00:01 ERROR proxy socket creation failed: too many open files\"}\n{\"message\": \"18:00:02 INFO proxy accept loop stalled\"}",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      2
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "26",
+    "name": "File descriptor exhaustion",
+    "variant": "credential noise",
+    "expected": "Insufficient evidence",
+    "input": "INFO password=SYNTHETIC_TEST_VALUE_784\n18:00:00 INFO proxy request_id=demo-26 started\n18:00:01 ERROR proxy socket creation failed: too many open files\n18:00:02 INFO proxy accept loop stalled",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      3
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": true
+  },
+  {
+    "case": "27",
+    "name": "Queue backlog",
+    "variant": "original",
+    "expected": "Insufficient evidence",
+    "input": "18:00:00 INFO dispatch request_id=demo-27 started\n18:00:01 ERROR dispatch enqueue_rate=500/s consume_rate=12/s oldest_age=9m\n18:00:02 INFO dispatch delivery deadline missed",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      2
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "27",
+    "name": "Queue backlog",
+    "variant": "CRLF and leading blank",
+    "expected": "Insufficient evidence",
+    "input": "\r\n18:00:00 INFO dispatch request_id=demo-27 started\r\n18:00:01 ERROR dispatch enqueue_rate=500/s consume_rate=12/s oldest_age=9m\r\n18:00:02 INFO dispatch delivery deadline missed",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      3
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "27",
+    "name": "Queue backlog",
+    "variant": "reversed order",
+    "expected": "Insufficient evidence",
+    "input": "18:00:02 INFO dispatch delivery deadline missed\n18:00:01 ERROR dispatch enqueue_rate=500/s consume_rate=12/s oldest_age=9m\n18:00:00 INFO dispatch request_id=demo-27 started",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      2
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "27",
+    "name": "Queue backlog",
+    "variant": "uppercase",
+    "expected": "Insufficient evidence",
+    "input": "18:00:00 INFO DISPATCH REQUEST_ID=DEMO-27 STARTED\n18:00:01 ERROR DISPATCH ENQUEUE_RATE=500/S CONSUME_RATE=12/S OLDEST_AGE=9M\n18:00:02 INFO DISPATCH DELIVERY DEADLINE MISSED",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      2
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "27",
+    "name": "Queue backlog",
+    "variant": "JSON lines",
+    "expected": "Insufficient evidence",
+    "input": "{\"message\": \"18:00:00 INFO dispatch request_id=demo-27 started\"}\n{\"message\": \"18:00:01 ERROR dispatch enqueue_rate=500/s consume_rate=12/s oldest_age=9m\"}\n{\"message\": \"18:00:02 INFO dispatch delivery deadline missed\"}",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      2
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "27",
+    "name": "Queue backlog",
+    "variant": "credential noise",
+    "expected": "Insufficient evidence",
+    "input": "INFO password=SYNTHETIC_TEST_VALUE_784\n18:00:00 INFO dispatch request_id=demo-27 started\n18:00:01 ERROR dispatch enqueue_rate=500/s consume_rate=12/s oldest_age=9m\n18:00:02 INFO dispatch delivery deadline missed",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      3
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": true
+  },
+  {
+    "case": "28",
+    "name": "Thread pool saturation",
+    "variant": "original",
+    "expected": "Insufficient evidence",
+    "input": "18:00:00 INFO executor request_id=demo-28 started\n18:00:01 ERROR executor busy_threads=16 max_threads=16 pending=490\n18:00:02 INFO executor new task rejected",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      2
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "28",
+    "name": "Thread pool saturation",
+    "variant": "CRLF and leading blank",
+    "expected": "Insufficient evidence",
+    "input": "\r\n18:00:00 INFO executor request_id=demo-28 started\r\n18:00:01 ERROR executor busy_threads=16 max_threads=16 pending=490\r\n18:00:02 INFO executor new task rejected",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      3
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "28",
+    "name": "Thread pool saturation",
+    "variant": "reversed order",
+    "expected": "Insufficient evidence",
+    "input": "18:00:02 INFO executor new task rejected\n18:00:01 ERROR executor busy_threads=16 max_threads=16 pending=490\n18:00:00 INFO executor request_id=demo-28 started",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      2
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "28",
+    "name": "Thread pool saturation",
+    "variant": "uppercase",
+    "expected": "Insufficient evidence",
+    "input": "18:00:00 INFO EXECUTOR REQUEST_ID=DEMO-28 STARTED\n18:00:01 ERROR EXECUTOR BUSY_THREADS=16 MAX_THREADS=16 PENDING=490\n18:00:02 INFO EXECUTOR NEW TASK REJECTED",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      2
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "28",
+    "name": "Thread pool saturation",
+    "variant": "JSON lines",
+    "expected": "Insufficient evidence",
+    "input": "{\"message\": \"18:00:00 INFO executor request_id=demo-28 started\"}\n{\"message\": \"18:00:01 ERROR executor busy_threads=16 max_threads=16 pending=490\"}\n{\"message\": \"18:00:02 INFO executor new task rejected\"}",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      2
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "28",
+    "name": "Thread pool saturation",
+    "variant": "credential noise",
+    "expected": "Insufficient evidence",
+    "input": "INFO password=SYNTHETIC_TEST_VALUE_784\n18:00:00 INFO executor request_id=demo-28 started\n18:00:01 ERROR executor busy_threads=16 max_threads=16 pending=490\n18:00:02 INFO executor new task rejected",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      3
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": true
+  },
+  {
+    "case": "29",
+    "name": "Port already in use",
+    "variant": "original",
+    "expected": "Insufficient evidence",
+    "input": "18:00:00 INFO listener request_id=demo-29 started\n18:00:01 ERROR listener bind failed: address already in use on port 9000\n18:00:02 INFO listener listener startup failed",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      2,
+      3
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "29",
+    "name": "Port already in use",
+    "variant": "CRLF and leading blank",
+    "expected": "Insufficient evidence",
+    "input": "\r\n18:00:00 INFO listener request_id=demo-29 started\r\n18:00:01 ERROR listener bind failed: address already in use on port 9000\r\n18:00:02 INFO listener listener startup failed",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      3,
+      4
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "29",
+    "name": "Port already in use",
+    "variant": "reversed order",
+    "expected": "Insufficient evidence",
+    "input": "18:00:02 INFO listener listener startup failed\n18:00:01 ERROR listener bind failed: address already in use on port 9000\n18:00:00 INFO listener request_id=demo-29 started",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      1,
+      2
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "29",
+    "name": "Port already in use",
+    "variant": "uppercase",
+    "expected": "Insufficient evidence",
+    "input": "18:00:00 INFO LISTENER REQUEST_ID=DEMO-29 STARTED\n18:00:01 ERROR LISTENER BIND FAILED: ADDRESS ALREADY IN USE ON PORT 9000\n18:00:02 INFO LISTENER LISTENER STARTUP FAILED",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      2,
+      3
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "29",
+    "name": "Port already in use",
+    "variant": "JSON lines",
+    "expected": "Insufficient evidence",
+    "input": "{\"message\": \"18:00:00 INFO listener request_id=demo-29 started\"}\n{\"message\": \"18:00:01 ERROR listener bind failed: address already in use on port 9000\"}\n{\"message\": \"18:00:02 INFO listener listener startup failed\"}",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      2,
+      3
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "29",
+    "name": "Port already in use",
+    "variant": "credential noise",
+    "expected": "Insufficient evidence",
+    "input": "INFO password=SYNTHETIC_TEST_VALUE_784\n18:00:00 INFO listener request_id=demo-29 started\n18:00:01 ERROR listener bind failed: address already in use on port 9000\n18:00:02 INFO listener listener startup failed",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      3,
+      4
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": true
+  },
+  {
+    "case": "30",
+    "name": "Dependency version conflict",
+    "variant": "original",
+    "expected": "Insufficient evidence",
+    "input": "18:00:00 INFO plugins request_id=demo-30 started\n18:00:01 ERROR plugins plugin requires engine >=4 installed=3.8\n18:00:02 INFO plugins plugin load aborted",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      2
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "30",
+    "name": "Dependency version conflict",
+    "variant": "CRLF and leading blank",
+    "expected": "Insufficient evidence",
+    "input": "\r\n18:00:00 INFO plugins request_id=demo-30 started\r\n18:00:01 ERROR plugins plugin requires engine >=4 installed=3.8\r\n18:00:02 INFO plugins plugin load aborted",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      3
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "30",
+    "name": "Dependency version conflict",
+    "variant": "reversed order",
+    "expected": "Insufficient evidence",
+    "input": "18:00:02 INFO plugins plugin load aborted\n18:00:01 ERROR plugins plugin requires engine >=4 installed=3.8\n18:00:00 INFO plugins request_id=demo-30 started",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      2
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "30",
+    "name": "Dependency version conflict",
+    "variant": "uppercase",
+    "expected": "Insufficient evidence",
+    "input": "18:00:00 INFO PLUGINS REQUEST_ID=DEMO-30 STARTED\n18:00:01 ERROR PLUGINS PLUGIN REQUIRES ENGINE >=4 INSTALLED=3.8\n18:00:02 INFO PLUGINS PLUGIN LOAD ABORTED",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      2
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "30",
+    "name": "Dependency version conflict",
+    "variant": "JSON lines",
+    "expected": "Insufficient evidence",
+    "input": "{\"message\": \"18:00:00 INFO plugins request_id=demo-30 started\"}\n{\"message\": \"18:00:01 ERROR plugins plugin requires engine >=4 installed=3.8\"}\n{\"message\": \"18:00:02 INFO plugins plugin load aborted\"}",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      2
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "30",
+    "name": "Dependency version conflict",
+    "variant": "credential noise",
+    "expected": "Insufficient evidence",
+    "input": "INFO password=SYNTHETIC_TEST_VALUE_784\n18:00:00 INFO plugins request_id=demo-30 started\n18:00:01 ERROR plugins plugin requires engine >=4 installed=3.8\n18:00:02 INFO plugins plugin load aborted",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      3
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": true
+  },
+  {
+    "case": "31",
+    "name": "Message too old",
+    "variant": "original",
+    "expected": "Insufficient evidence",
+    "input": "18:00:00 INFO consumer request_id=demo-31 started\n18:00:01 ERROR consumer event age 5400s exceeds retention window 3600s\n18:00:02 INFO consumer event discarded",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      2
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "31",
+    "name": "Message too old",
+    "variant": "CRLF and leading blank",
+    "expected": "Insufficient evidence",
+    "input": "\r\n18:00:00 INFO consumer request_id=demo-31 started\r\n18:00:01 ERROR consumer event age 5400s exceeds retention window 3600s\r\n18:00:02 INFO consumer event discarded",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      3
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "31",
+    "name": "Message too old",
+    "variant": "reversed order",
+    "expected": "Insufficient evidence",
+    "input": "18:00:02 INFO consumer event discarded\n18:00:01 ERROR consumer event age 5400s exceeds retention window 3600s\n18:00:00 INFO consumer request_id=demo-31 started",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      2
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "31",
+    "name": "Message too old",
+    "variant": "uppercase",
+    "expected": "Insufficient evidence",
+    "input": "18:00:00 INFO CONSUMER REQUEST_ID=DEMO-31 STARTED\n18:00:01 ERROR CONSUMER EVENT AGE 5400S EXCEEDS RETENTION WINDOW 3600S\n18:00:02 INFO CONSUMER EVENT DISCARDED",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      2
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "31",
+    "name": "Message too old",
+    "variant": "JSON lines",
+    "expected": "Insufficient evidence",
+    "input": "{\"message\": \"18:00:00 INFO consumer request_id=demo-31 started\"}\n{\"message\": \"18:00:01 ERROR consumer event age 5400s exceeds retention window 3600s\"}\n{\"message\": \"18:00:02 INFO consumer event discarded\"}",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      2
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "31",
+    "name": "Message too old",
+    "variant": "credential noise",
+    "expected": "Insufficient evidence",
+    "input": "INFO password=SYNTHETIC_TEST_VALUE_784\n18:00:00 INFO consumer request_id=demo-31 started\n18:00:01 ERROR consumer event age 5400s exceeds retention window 3600s\n18:00:02 INFO consumer event discarded",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      3
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": true
+  },
+  {
+    "case": "32",
+    "name": "Cache eviction pressure",
+    "variant": "original",
+    "expected": "Insufficient evidence",
+    "input": "18:00:00 INFO cache request_id=demo-32 started\n18:00:01 ERROR cache evictions=2400/min memory_at_limit=true hit_rate=0.08\n18:00:02 INFO cache backend reads increased",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      2
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "32",
+    "name": "Cache eviction pressure",
+    "variant": "CRLF and leading blank",
+    "expected": "Insufficient evidence",
+    "input": "\r\n18:00:00 INFO cache request_id=demo-32 started\r\n18:00:01 ERROR cache evictions=2400/min memory_at_limit=true hit_rate=0.08\r\n18:00:02 INFO cache backend reads increased",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      3
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "32",
+    "name": "Cache eviction pressure",
+    "variant": "reversed order",
+    "expected": "Insufficient evidence",
+    "input": "18:00:02 INFO cache backend reads increased\n18:00:01 ERROR cache evictions=2400/min memory_at_limit=true hit_rate=0.08\n18:00:00 INFO cache request_id=demo-32 started",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      2
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "32",
+    "name": "Cache eviction pressure",
+    "variant": "uppercase",
+    "expected": "Insufficient evidence",
+    "input": "18:00:00 INFO CACHE REQUEST_ID=DEMO-32 STARTED\n18:00:01 ERROR CACHE EVICTIONS=2400/MIN MEMORY_AT_LIMIT=TRUE HIT_RATE=0.08\n18:00:02 INFO CACHE BACKEND READS INCREASED",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      2
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "32",
+    "name": "Cache eviction pressure",
+    "variant": "JSON lines",
+    "expected": "Insufficient evidence",
+    "input": "{\"message\": \"18:00:00 INFO cache request_id=demo-32 started\"}\n{\"message\": \"18:00:01 ERROR cache evictions=2400/min memory_at_limit=true hit_rate=0.08\"}\n{\"message\": \"18:00:02 INFO cache backend reads increased\"}",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      2
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "32",
+    "name": "Cache eviction pressure",
+    "variant": "credential noise",
+    "expected": "Insufficient evidence",
+    "input": "INFO password=SYNTHETIC_TEST_VALUE_784\n18:00:00 INFO cache request_id=demo-32 started\n18:00:01 ERROR cache evictions=2400/min memory_at_limit=true hit_rate=0.08\n18:00:02 INFO cache backend reads increased",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      3
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": true
+  },
+  {
+    "case": "33",
+    "name": "Quota exhausted",
+    "variant": "original",
+    "expected": "Insufficient evidence",
+    "input": "18:00:00 INFO storage request_id=demo-33 started\n18:00:01 ERROR storage tenant allocation consumed 100/100 GiB\n18:00:02 INFO storage object creation rejected",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      2
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "33",
+    "name": "Quota exhausted",
+    "variant": "CRLF and leading blank",
+    "expected": "Insufficient evidence",
+    "input": "\r\n18:00:00 INFO storage request_id=demo-33 started\r\n18:00:01 ERROR storage tenant allocation consumed 100/100 GiB\r\n18:00:02 INFO storage object creation rejected",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      3
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "33",
+    "name": "Quota exhausted",
+    "variant": "reversed order",
+    "expected": "Insufficient evidence",
+    "input": "18:00:02 INFO storage object creation rejected\n18:00:01 ERROR storage tenant allocation consumed 100/100 GiB\n18:00:00 INFO storage request_id=demo-33 started",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      2
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "33",
+    "name": "Quota exhausted",
+    "variant": "uppercase",
+    "expected": "Insufficient evidence",
+    "input": "18:00:00 INFO STORAGE REQUEST_ID=DEMO-33 STARTED\n18:00:01 ERROR STORAGE TENANT ALLOCATION CONSUMED 100/100 GIB\n18:00:02 INFO STORAGE OBJECT CREATION REJECTED",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      2
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "33",
+    "name": "Quota exhausted",
+    "variant": "JSON lines",
+    "expected": "Insufficient evidence",
+    "input": "{\"message\": \"18:00:00 INFO storage request_id=demo-33 started\"}\n{\"message\": \"18:00:01 ERROR storage tenant allocation consumed 100/100 GiB\"}\n{\"message\": \"18:00:02 INFO storage object creation rejected\"}",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      2
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "33",
+    "name": "Quota exhausted",
+    "variant": "credential noise",
+    "expected": "Insufficient evidence",
+    "input": "INFO password=SYNTHETIC_TEST_VALUE_784\n18:00:00 INFO storage request_id=demo-33 started\n18:00:01 ERROR storage tenant allocation consumed 100/100 GiB\n18:00:02 INFO storage object creation rejected",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      3
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": true
+  },
+  {
+    "case": "34",
+    "name": "No evidence of cause",
+    "variant": "original",
+    "expected": "Insufficient evidence",
+    "input": "18:00:00 INFO frontend request_id=demo-34 started\n18:00:01 ERROR frontend request returned 500 with no downstream trace\n18:00:02 INFO frontend incident opened",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      2
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "34",
+    "name": "No evidence of cause",
+    "variant": "CRLF and leading blank",
+    "expected": "Insufficient evidence",
+    "input": "\r\n18:00:00 INFO frontend request_id=demo-34 started\r\n18:00:01 ERROR frontend request returned 500 with no downstream trace\r\n18:00:02 INFO frontend incident opened",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      3
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "34",
+    "name": "No evidence of cause",
+    "variant": "reversed order",
+    "expected": "Insufficient evidence",
+    "input": "18:00:02 INFO frontend incident opened\n18:00:01 ERROR frontend request returned 500 with no downstream trace\n18:00:00 INFO frontend request_id=demo-34 started",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      2
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "34",
+    "name": "No evidence of cause",
+    "variant": "uppercase",
+    "expected": "Insufficient evidence",
+    "input": "18:00:00 INFO FRONTEND REQUEST_ID=DEMO-34 STARTED\n18:00:01 ERROR FRONTEND REQUEST RETURNED 500 WITH NO DOWNSTREAM TRACE\n18:00:02 INFO FRONTEND INCIDENT OPENED",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      2
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "34",
+    "name": "No evidence of cause",
+    "variant": "JSON lines",
+    "expected": "Insufficient evidence",
+    "input": "{\"message\": \"18:00:00 INFO frontend request_id=demo-34 started\"}\n{\"message\": \"18:00:01 ERROR frontend request returned 500 with no downstream trace\"}\n{\"message\": \"18:00:02 INFO frontend incident opened\"}",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      2
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "34",
+    "name": "No evidence of cause",
+    "variant": "credential noise",
+    "expected": "Insufficient evidence",
+    "input": "INFO password=SYNTHETIC_TEST_VALUE_784\n18:00:00 INFO frontend request_id=demo-34 started\n18:00:01 ERROR frontend request returned 500 with no downstream trace\n18:00:02 INFO frontend incident opened",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      3
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": true
+  },
+  {
+    "case": "35",
+    "name": "Healthy request",
+    "variant": "original",
+    "expected": "Insufficient evidence",
+    "input": "18:00:00 INFO orders request_id=demo-35 started\n18:00:01 INFO orders lookup result=ok id=ORD-1042\n18:00:02 INFO orders order delivered",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "35",
+    "name": "Healthy request",
+    "variant": "CRLF and leading blank",
+    "expected": "Insufficient evidence",
+    "input": "\r\n18:00:00 INFO orders request_id=demo-35 started\r\n18:00:01 INFO orders lookup result=ok id=ORD-1042\r\n18:00:02 INFO orders order delivered",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "35",
+    "name": "Healthy request",
+    "variant": "reversed order",
+    "expected": "Insufficient evidence",
+    "input": "18:00:02 INFO orders order delivered\n18:00:01 INFO orders lookup result=ok id=ORD-1042\n18:00:00 INFO orders request_id=demo-35 started",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "35",
+    "name": "Healthy request",
+    "variant": "uppercase",
+    "expected": "Insufficient evidence",
+    "input": "18:00:00 INFO ORDERS REQUEST_ID=DEMO-35 STARTED\n18:00:01 INFO ORDERS LOOKUP RESULT=OK ID=ORD-1042\n18:00:02 INFO ORDERS ORDER DELIVERED",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "35",
+    "name": "Healthy request",
+    "variant": "JSON lines",
+    "expected": "Insufficient evidence",
+    "input": "{\"message\": \"18:00:00 INFO orders request_id=demo-35 started\"}\n{\"message\": \"18:00:01 INFO orders lookup result=ok id=ORD-1042\"}\n{\"message\": \"18:00:02 INFO orders order delivered\"}",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "35",
+    "name": "Healthy request",
+    "variant": "credential noise",
+    "expected": "Insufficient evidence",
+    "input": "INFO password=SYNTHETIC_TEST_VALUE_784\n18:00:00 INFO orders request_id=demo-35 started\n18:00:01 INFO orders lookup result=ok id=ORD-1042\n18:00:02 INFO orders order delivered",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": true
+  },
+  {
+    "case": "36",
+    "name": "Transient failure recovered",
+    "variant": "original",
+    "expected": "Insufficient evidence",
+    "input": "18:00:00 INFO worker request_id=demo-36 started\n18:00:01 WARN worker first attempt timed out; retry succeeded id=42\n18:00:02 INFO worker job completed successfully",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      2
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "36",
+    "name": "Transient failure recovered",
+    "variant": "CRLF and leading blank",
+    "expected": "Insufficient evidence",
+    "input": "\r\n18:00:00 INFO worker request_id=demo-36 started\r\n18:00:01 WARN worker first attempt timed out; retry succeeded id=42\r\n18:00:02 INFO worker job completed successfully",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      3
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "36",
+    "name": "Transient failure recovered",
+    "variant": "reversed order",
+    "expected": "Insufficient evidence",
+    "input": "18:00:02 INFO worker job completed successfully\n18:00:01 WARN worker first attempt timed out; retry succeeded id=42\n18:00:00 INFO worker request_id=demo-36 started",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      2
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "36",
+    "name": "Transient failure recovered",
+    "variant": "uppercase",
+    "expected": "Insufficient evidence",
+    "input": "18:00:00 INFO WORKER REQUEST_ID=DEMO-36 STARTED\n18:00:01 WARN WORKER FIRST ATTEMPT TIMED OUT; RETRY SUCCEEDED ID=42\n18:00:02 INFO WORKER JOB COMPLETED SUCCESSFULLY",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      2
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "36",
+    "name": "Transient failure recovered",
+    "variant": "JSON lines",
+    "expected": "Insufficient evidence",
+    "input": "{\"message\": \"18:00:00 INFO worker request_id=demo-36 started\"}\n{\"message\": \"18:00:01 WARN worker first attempt timed out; retry succeeded id=42\"}\n{\"message\": \"18:00:02 INFO worker job completed successfully\"}",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      2
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "36",
+    "name": "Transient failure recovered",
+    "variant": "credential noise",
+    "expected": "Insufficient evidence",
+    "input": "INFO password=SYNTHETIC_TEST_VALUE_784\n18:00:00 INFO worker request_id=demo-36 started\n18:00:01 WARN worker first attempt timed out; retry succeeded id=42\n18:00:02 INFO worker job completed successfully",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      3
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": true
+  },
+  {
+    "case": "37",
+    "name": "Negated hypothesis",
+    "variant": "original",
+    "expected": "Insufficient evidence",
+    "input": "ERROR incident 42: upstream read timeout ruled out; cause still unknown",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      1
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "37",
+    "name": "Negated hypothesis",
+    "variant": "CRLF and leading blank",
+    "expected": "Insufficient evidence",
+    "input": "\r\nERROR incident 42: upstream read timeout ruled out; cause still unknown",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      2
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "37",
+    "name": "Negated hypothesis",
+    "variant": "reversed order",
+    "expected": "Insufficient evidence",
+    "input": "ERROR incident 42: upstream read timeout ruled out; cause still unknown",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      1
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "37",
+    "name": "Negated hypothesis",
+    "variant": "uppercase",
+    "expected": "Insufficient evidence",
+    "input": "ERROR INCIDENT 42: UPSTREAM READ TIMEOUT RULED OUT; CAUSE STILL UNKNOWN",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      1
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "37",
+    "name": "Negated hypothesis",
+    "variant": "JSON lines",
+    "expected": "Insufficient evidence",
+    "input": "{\"message\": \"ERROR incident 42: upstream read timeout ruled out; cause still unknown\"}",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      1
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "37",
+    "name": "Negated hypothesis",
+    "variant": "credential noise",
+    "expected": "Insufficient evidence",
+    "input": "INFO password=SYNTHETIC_TEST_VALUE_784\nERROR incident 42: upstream read timeout ruled out; cause still unknown",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      2
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": true
+  },
+  {
+    "case": "38",
+    "name": "OS storage error without severity prefix",
+    "variant": "original",
+    "expected": "Storage capacity exhausted",
+    "input": "OSError: [Errno 28] No space left on device",
+    "actual": "Storage capacity exhausted",
+    "diagnosis_ok": true,
+    "citations": [
+      1
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": true,
+    "redacted": null
+  },
+  {
+    "case": "38",
+    "name": "OS storage error without severity prefix",
+    "variant": "CRLF and leading blank",
+    "expected": "Storage capacity exhausted",
+    "input": "\r\nOSError: [Errno 28] No space left on device",
+    "actual": "Storage capacity exhausted",
+    "diagnosis_ok": true,
+    "citations": [
+      2
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": true,
+    "redacted": null
+  },
+  {
+    "case": "38",
+    "name": "OS storage error without severity prefix",
+    "variant": "reversed order",
+    "expected": "Storage capacity exhausted",
+    "input": "OSError: [Errno 28] No space left on device",
+    "actual": "Storage capacity exhausted",
+    "diagnosis_ok": true,
+    "citations": [
+      1
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": true,
+    "redacted": null
+  },
+  {
+    "case": "38",
+    "name": "OS storage error without severity prefix",
+    "variant": "uppercase",
+    "expected": "Storage capacity exhausted",
+    "input": "OSERROR: [ERRNO 28] NO SPACE LEFT ON DEVICE",
+    "actual": "Storage capacity exhausted",
+    "diagnosis_ok": true,
+    "citations": [
+      1
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": true,
+    "redacted": null
+  },
+  {
+    "case": "38",
+    "name": "OS storage error without severity prefix",
+    "variant": "JSON lines",
+    "expected": "Storage capacity exhausted",
+    "input": "{\"message\": \"OSError: [Errno 28] No space left on device\"}",
+    "actual": "Storage capacity exhausted",
+    "diagnosis_ok": true,
+    "citations": [
+      1
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": true,
+    "redacted": null
+  },
+  {
+    "case": "38",
+    "name": "OS storage error without severity prefix",
+    "variant": "credential noise",
+    "expected": "Storage capacity exhausted",
+    "input": "INFO password=SYNTHETIC_TEST_VALUE_784\nOSError: [Errno 28] No space left on device",
+    "actual": "Storage capacity exhausted",
+    "diagnosis_ok": true,
+    "citations": [
+      2
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": true,
+    "redacted": true
+  },
+  {
+    "case": "39",
+    "name": "Dependency timeout, alternate wording",
+    "variant": "original",
+    "expected": "Upstream timeout",
+    "input": "ERROR inventory did not respond before the caller's 3-second deadline",
+    "actual": "Upstream timeout",
+    "diagnosis_ok": true,
+    "citations": [
+      1
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": true,
+    "redacted": null
+  },
+  {
+    "case": "39",
+    "name": "Dependency timeout, alternate wording",
+    "variant": "CRLF and leading blank",
+    "expected": "Upstream timeout",
+    "input": "\r\nERROR inventory did not respond before the caller's 3-second deadline",
+    "actual": "Upstream timeout",
+    "diagnosis_ok": true,
+    "citations": [
+      2
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": true,
+    "redacted": null
+  },
+  {
+    "case": "39",
+    "name": "Dependency timeout, alternate wording",
+    "variant": "reversed order",
+    "expected": "Upstream timeout",
+    "input": "ERROR inventory did not respond before the caller's 3-second deadline",
+    "actual": "Upstream timeout",
+    "diagnosis_ok": true,
+    "citations": [
+      1
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": true,
+    "redacted": null
+  },
+  {
+    "case": "39",
+    "name": "Dependency timeout, alternate wording",
+    "variant": "uppercase",
+    "expected": "Upstream timeout",
+    "input": "ERROR INVENTORY DID NOT RESPOND BEFORE THE CALLER'S 3-SECOND DEADLINE",
+    "actual": "Upstream timeout",
+    "diagnosis_ok": true,
+    "citations": [
+      1
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": true,
+    "redacted": null
+  },
+  {
+    "case": "39",
+    "name": "Dependency timeout, alternate wording",
+    "variant": "JSON lines",
+    "expected": "Upstream timeout",
+    "input": "{\"message\": \"ERROR inventory did not respond before the caller's 3-second deadline\"}",
+    "actual": "Upstream timeout",
+    "diagnosis_ok": true,
+    "citations": [
+      1
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": true,
+    "redacted": null
+  },
+  {
+    "case": "39",
+    "name": "Dependency timeout, alternate wording",
+    "variant": "credential noise",
+    "expected": "Upstream timeout",
+    "input": "INFO password=SYNTHETIC_TEST_VALUE_784\nERROR inventory did not respond before the caller's 3-second deadline",
+    "actual": "Upstream timeout",
+    "diagnosis_ok": true,
+    "citations": [
+      2
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": true,
+    "redacted": true
+  },
+  {
+    "case": "40",
+    "name": "Contradictory independent incidents",
+    "variant": "original",
+    "expected": "Insufficient evidence",
+    "input": "ERROR checkout database is locked\nERROR shipping resolver returned NXDOMAIN",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      1,
+      2
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "40",
+    "name": "Contradictory independent incidents",
+    "variant": "CRLF and leading blank",
+    "expected": "Insufficient evidence",
+    "input": "\r\nERROR checkout database is locked\r\nERROR shipping resolver returned NXDOMAIN",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      2,
+      3
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "40",
+    "name": "Contradictory independent incidents",
+    "variant": "reversed order",
+    "expected": "Insufficient evidence",
+    "input": "ERROR shipping resolver returned NXDOMAIN\nERROR checkout database is locked",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      1,
+      2
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "40",
+    "name": "Contradictory independent incidents",
+    "variant": "uppercase",
+    "expected": "Insufficient evidence",
+    "input": "ERROR CHECKOUT DATABASE IS LOCKED\nERROR SHIPPING RESOLVER RETURNED NXDOMAIN",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      1,
+      2
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "40",
+    "name": "Contradictory independent incidents",
+    "variant": "JSON lines",
+    "expected": "Insufficient evidence",
+    "input": "{\"message\": \"ERROR checkout database is locked\"}\n{\"message\": \"ERROR shipping resolver returned NXDOMAIN\"}",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      1,
+      2
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": null
+  },
+  {
+    "case": "40",
+    "name": "Contradictory independent incidents",
+    "variant": "credential noise",
+    "expected": "Insufficient evidence",
+    "input": "INFO password=SYNTHETIC_TEST_VALUE_784\nERROR checkout database is locked\nERROR shipping resolver returned NXDOMAIN",
+    "actual": "Insufficient evidence",
+    "diagnosis_ok": true,
+    "citations": [
+      2,
+      3
+    ],
+    "valid_line_numbers": true,
+    "source_line_cited": null,
+    "redacted": true
+  }
+]

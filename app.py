@@ -28,6 +28,19 @@ def log(message):
     state.events.append(f"{len(state.events) + 1:03d}  {now}Z  {message}")
 
 
+def request_order():
+    filename = "missing.db" if state.broken else "orders.db"
+    status = fetch_order(Path(state.workspace.name) / filename, log)
+    if status is None and state.failed_at is None:
+        state.failed_at = monotonic()
+        state.recovery_seconds = None
+    elif status is not None and state.failed_at is not None:
+        state.recovery_seconds = monotonic() - state.failed_at
+        state.failed_at = None
+        log(f"INFO orders.recovery verified id={ORDER_ID} elapsed_seconds={state.recovery_seconds:.2f}")
+    state.result = f"{ORDER_ID} · {status}" if status else "Order service unavailable"
+
+
 st.title("FixPilot AI")
 st.subheader("Order service")
 st.caption(f"Demo order · {ORDER_ID}")
@@ -40,16 +53,9 @@ if st.button("Restore database path" if state.broken else "Use missing database 
 
 filename = "missing.db" if state.broken else "orders.db"
 st.text(f"Configured database: {filename}")
-if st.button("Fetch order", type="primary"):
-    status = fetch_order(Path(state.workspace.name) / filename, log)
-    if status is None and state.failed_at is None:
-        state.failed_at = monotonic()
-        state.recovery_seconds = None
-    elif status is not None and state.failed_at is not None:
-        state.recovery_seconds = monotonic() - state.failed_at
-        state.failed_at = None
-        log(f"INFO orders.recovery verified id={ORDER_ID} elapsed_seconds={state.recovery_seconds:.2f}")
-    state.result = f"{ORDER_ID} · {status}" if status else "Order service unavailable"
+st.button("Fetch order", type="primary", on_click=request_order)
+if state.failed_at is not None:
+    st.button("Verify recovery", on_click=request_order)
 if state.result:
     if state.result == "Order service unavailable":
         st.error(state.result)
