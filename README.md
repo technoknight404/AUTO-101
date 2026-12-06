@@ -6,7 +6,7 @@ Homingo Hack Days, Phase 1. Reproduce an order-service outage and capture the SQ
 
 Choose the order-service timeline, a library sample or a UTF-8 log file, then select **Analyze log**. Expand a citation to inspect its redacted source line. For a live outage, restore the database path and select **Verify recovery** to issue a fresh order lookup on the public demo.
 
-The default engine matches individual error lines to five runbooks using weighted word overlap and exact phrases. It requests more evidence when matches are weak or competing. Common credential patterns are masked; use sanitized logs. Uploaded files are sent to the FixPilot analysis endpoint for the request. Optional hosted review sends a limited redacted excerpt to Vercel AI Gateway only when requested and configured with a server-side `AI_GATEWAY_API_KEY`. The app labels the fallback if review is unavailable. A valid line number and matching quote are necessary to display a model-selected runbook; a matching quote alone cannot prove causality.
+The default engine uses 33 runbooks, text signatures and numeric capacity checks. It can also identify a successful lookup or a successful retry. Weak or conflicting evidence triggers a request for more context. Common credential patterns are masked; use sanitized logs. Uploaded files are sent to the FixPilot analysis endpoint for the request. Optional hosted review sends a limited redacted excerpt to Vercel AI Gateway when requested and configured with a server-side `AI_GATEWAY_API_KEY`.
 
 Run `python -m unittest test_demo test_diagnosis` in the Streamlit environment to check the demo journey, planned incidents, input limits, redaction, and ambiguous logs.
 
@@ -14,7 +14,7 @@ Run `python -m unittest test_demo test_diagnosis` in the Streamlit environment t
 
 Run `python stress_phase2.py` for 40 synthetic cases in six formats and orderings. The original run had 18 mismatches. The corrected matcher recognizes storage errors without a severity prefix, detects missed-response deadlines, and separates a ruled-out hypothesis from independent evidence. The before/after observations are in `phase2-stress-results.json` and `phase2-current-results.json`.
 
-The regression suite expects 42 specific diagnoses with the right source line and 198 abstentions. All 240 matched those expectations; all 40 synthetic credential checks passed. These are development fixtures for five runbooks. They measure regression behavior, not accuracy on unseen production incidents.
+The expanded suite expects 222 specific diagnoses or observed outcomes and 18 abstentions. See `phase2-expanded-results.json` for each result. The earlier five-runbook acceptance results remain in the historical reports. These development fixtures measure regression behavior, not accuracy on unseen production incidents.
 
 [Open the live demo](https://fixpilot-auto-101.vercel.app). The hosted version runs the same SQLite lookup in a Vercel Function. Each request gets a fresh fixture, and the browser keeps the incident timeline until reset.
 

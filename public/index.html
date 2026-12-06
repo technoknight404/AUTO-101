@@ -19,7 +19,7 @@
 <select id="source"><option value="live">Order service</option><option value="sample">Selected sample</option><option value="file">Upload a log</option></select>
 <input id="file" type="file" accept=".log,.txt,text/plain" hidden>
 <p><small>Analyzes up to 96 KiB on the FixPilot server. Reports use an offline runbook matcher.</small></p>
-<label><input id="review" type="checkbox"> Request hosted AI review of redacted lines (when configured)</label><br>
+<label id="review-option" hidden><input id="review" type="checkbox"> Request hosted AI review of redacted lines</label>
 <button id="analyze">Analyze log</button>
 <output id="analysis-status" aria-live="polite"></output>
 <article id="report" hidden><h3 id="cause"></h3>

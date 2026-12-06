@@ -34,6 +34,41 @@ RUNBOOKS = {
         "Verify available capacity and retry the failed write."),
 }
 STOP = set("a an the is on for to of or at in and".split())
+# Signatures describe evidence in arbitrary log text; filenames never enter diagnosis.
+SIGNATURES = {
+    "Schema version mismatch": (r"no such column|undefined column|column .{1,80} does not exist", "Compare the deployed schema and the migration expected by this service.", "Repeat the affected query against the intended schema."),
+    "Read-only database": (r"write.*read.?only database|read.only transaction", "Inspect the database mount mode and the writer connection.", "Repeat a test write on the intended writable database."),
+    "Duplicate key": (r"unique constraint failed|duplicate key|unique violation", "Inspect the conflicting key and check for a retried insert.", "Verify that retrying the operation produces one record."),
+    "Transaction deadlock": (r"deadlock detected|deadlock victim", "Inspect the conflicting transactions and their lock order.", "Replay both transactions and confirm they commit."),
+    "Connection refused": (r"connection refused|econnrefused|connect .{1,90} refused", "Check the configured address and whether the target has a listener.", "Retry the connection from the calling service."),
+    "Expired TLS certificate": (r"certificate (?:has )?expired|cert_has_expired", "Check the certificate validity period and the client clock.", "Retry the TLS handshake with certificate validation enabled."),
+    "Rate limiting": (r"\b429\b|too many requests", "Inspect the provider rate limit and honor its retry interval.", "Retry after the stated interval and confirm acceptance."),
+    "Upstream maintenance": (r"503.{0,60}maintenance|maintenance.{0,60}503", "Check the dependency maintenance window.", "Repeat the request when the upstream health check passes."),
+    "Redirect loop": (r"redirect limit exceeded|too many redirects|redirect loop", "Trace the redirect chain and inspect the repeating location.", "Repeat the request and confirm a terminal response."),
+    "Payload too large": (r"payload too large|request entity too large|\b413\b|upload .{1,50}exceeds configured .{1,30}limit", "Compare the payload size to the configured request limit.", "Send an allowed payload and confirm it is accepted."),
+    "Expired credential": (r"token.{0,60}(?:expired|expiration time exceeded)|rejected token.{0,35}time exceeded|expired (?:credential|token)", "Inspect the credential expiry time and refresh path.", "Retry using a valid credential."),
+    "Missing configuration": (r"required (?:setting|variable) .{1,60}(?:unset|missing)|missing required (?:setting|configuration)", "Check configuration injection for the named setting.", "Validate configuration and repeat service startup."),
+    "Invalid configuration type": (r"setting .{1,90}expected (?:integer|boolean|number)|invalid configuration type", "Check the setting against its declared type.", "Run configuration validation and repeat startup."),
+    "File permission denied": (r"permission denied|\beacces\b", "Inspect the service identity and access rights to the named path.", "Retry the operation as the service identity."),
+    "Missing template": (r"template .{1,90}(?:not found|could not be found)|templatenotfound", "Check the deployed template bundle and lookup path.", "Render the same template again."),
+    "Invalid JSON": (r"json parse error|jsondecodeerror|invalid json", "Inspect the input near the parser offset.", "Validate the corrected input and reprocess the record."),
+    "Unsupported encoding": (r"utf-?8 decod(?:e|ing) (?:error|failed)|unicodedecodeerror|invalid utf-?8", "Inspect the input encoding and the importer's decoder.", "Retry the affected row using the correct encoding."),
+    "Clock skew": (r"clock (?:skew|differs from)|time drift exceeded", "Compare the host clock with its coordinator and time source.", "Confirm clock offset is within tolerance and renew the lease."),
+    "Memory limit reached": (r"out of memory|oomkilled|memory limit exceeded", "Inspect peak memory and the worker's memory limit.", "Repeat the workload and confirm the worker stays within its limit."),
+    "File descriptor exhaustion": (r"too many open files|\bemfile\b", "Inspect open descriptors, limits and resource cleanup.", "Repeat the request and confirm descriptor usage stabilizes."),
+    "Port already in use": (r"address already in use|eaddrinuse", "Identify the process already listening on the configured port.", "Verify the intended listener starts and responds."),
+    "Dependency version conflict": (r"requires .{1,60}(?:>=|<=|==).{1,30}installed=|incompatible dependency version", "Compare the installed dependency with the supported version range.", "Load the plugin with a compatible version."),
+    "Message too old": (r"exceeds retention window|message (?:age exceeds|expired)", "Check event timestamps and consumer delay against retention.", "Confirm a fresh event is consumed within retention."),
+    "Cache eviction pressure": (r"evictions=[1-9]\d*/min.{0,60}memory_at_limit=true|cache eviction pressure", "Inspect cache size, eviction rate and the working set.", "Confirm hit rate recovers under equivalent traffic."),
+}
+METRICS = {
+    "Database pool exhaustion": (r"pool\s+in_use=(\d+)\s+max=(\d+)\s+waiting=(\d+)", "Inspect long-held connections and the pool wait queue.", "Retry checkout and verify a connection is acquired."),
+    "Thread pool saturation": (r"busy_threads=(\d+)\s+max_threads=(\d+)\s+pending=(\d+)", "Inspect blocked workers and queued tasks.", "Confirm pending tasks drain and new tasks complete."),
+    "Queue backlog": (r"enqueue_rate=(\d+)/s\s+consume_rate=(\d+)/s\s+oldest_age=(\d+)", "Inspect consumer capacity and the oldest queued job.", "Check that the backlog drains and delivery latency recovers."),
+    "Quota exhausted": (r"allocation consumed (\d+)/(\d+)", "Check the tenant allocation and its current usage.", "Verify an in-quota object can be created."),
+}
+for name, (_, action, check) in {**SIGNATURES, **METRICS}.items():
+    RUNBOOKS[name] = ([], action, check)
 CLAUSE = re.compile(r";|\s+\b(?:but|however|whereas)\b\s*|,\s*(?=(?:confirmed|actual|instead)\b)", re.I)
 UNCERTAIN = re.compile(
     r"\b(?:rul(?:e[ds]?|ing) out|excluded|disproven|unconfirmed|suspected|"
@@ -63,6 +98,21 @@ def redact(line):
 
 
 def match_clause(clause):
+    for label, (pattern, _, _) in SIGNATURES.items():
+        if re.search(pattern, clause, re.I):
+            yield label, 1.0
+    for label, (pattern, _, _) in METRICS.items():
+        match = re.search(pattern, clause, re.I)
+        if match:
+            used, capacity, *queue = map(float, match.groups())
+            if label == "Queue backlog":
+                active = used > capacity and queue[0] > 0
+            elif label == "Quota exhausted":
+                active = capacity > 0 and used >= capacity
+            else:
+                active = capacity > 0 and used >= capacity and queue[0] > 0
+            if active:
+                yield label, 1.0
     if MISSED_DEADLINE.search(clause):
         clause += " upstream read timeout"
     if re.search(r"\b(?:ENOSPC|errno\s+28)\b", clause, re.I):
@@ -87,7 +137,8 @@ def diagnose(text):
     disputed = set()
     symptoms = []
     for number, line in enumerate(lines, 1):
-        if not (SIGNAL.search(line) or MISSED_DEADLINE.search(line)):
+        if not (SIGNAL.search(line) or MISSED_DEADLINE.search(line) or
+                any(re.search(pattern, line, re.I) for pattern, _, _ in SIGNATURES.values())):
             continue
         symptoms.append(number)
         for clause in CLAUSE.split(line):
@@ -96,8 +147,8 @@ def diagnose(text):
                 if uncertain:
                     if score >= 0.79:
                         disputed.add(label)
-                elif score > scores.get(label, (0, 0))[0]:
-                    scores[label] = score, number
+                elif (score, bool(re.search(r"\b(?:error|fatal)\b", line, re.I))) > scores.get(label, (0, False, 0))[:2]:
+                    scores[label] = score, bool(re.search(r"\b(?:error|fatal)\b", line, re.I)), number
     for label in disputed:
         scores.pop(label, None)
     ranking = sorted(scores, key=lambda label: scores[label][0], reverse=True)
@@ -106,12 +157,20 @@ def diagnose(text):
     ambiguous = len(ranking) > 1 and scores[ranking[0]][0] - scores[ranking[1]][0] < 0.12
     if confident and not ambiguous:
         _, action, verify = RUNBOOKS[cause]
-        citations = [scores[cause][1]]
+        citations = [scores[cause][2]]
     else:
         cause = "Insufficient evidence"
         citations = symptoms[:3]
         action = "Collect the dependency trace, configuration change, or preceding exception for this request."
         verify = "Reproduce the original request with tracing enabled before choosing a fix."
+    if not symptoms:
+        successes = [n for n, line in enumerate(lines, 1) if re.search(r"\blookup result=ok\b", line, re.I)]
+        if successes:
+            cause, citations = "Healthy request", successes[-1:]
+            action, verify = "The recorded lookup succeeded.", "Fetch the same order to check its current status."
+    if len(symptoms) == 1 and re.search(r"\bretry succeeded\b", lines[symptoms[0]-1], re.I):
+        cause, citations = "Transient failure recovered", symptoms
+        action, verify = "The log records a successful retry. Check whether failures recur.", "Verify the next request completes on its first attempt."
     return {"method": "Offline runbook matcher", "cause": cause, "action": action, "verify": verify, "lines": lines,
             "citations": citations, "symptom": lines[symptoms[-1]-1] if symptoms else "No explicit failure found."}
 

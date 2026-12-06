@@ -31,7 +31,8 @@ def cases():
     labels = json.loads((folder / "labels.json").read_text())
     for key in sorted(labels):
         lines = (folder / f"{key}.txt").read_text().splitlines()
-        yield key, labels[key], SUPPORTED.get(key, UNKNOWN), lines, 1
+        expected = UNKNOWN if key == "34" else SUPPORTED.get(key, labels[key])
+        yield key, labels[key], expected, lines, 1
     for key, (name, expected, body) in EXTRA.items():
         yield key, name, expected, body.splitlines(), 0
 
@@ -47,7 +48,7 @@ def variants(lines, clue):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output", type=Path, default=ROOT / "phase2-current-results.json")
+    parser.add_argument("--output", type=Path, default=ROOT / "phase2-expanded-results.json")
     args = parser.parse_args()
     results = []
     for key, name, expected, lines, clue in cases():

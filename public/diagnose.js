@@ -1,6 +1,9 @@
 const source = element("source");
 const fileInput = element("file");
 let revision = 0;
+fetch("/api/diagnose").then(response => response.json()).then(settings => {
+  element("review-option").hidden = settings.hostedReview !== true;
+}).catch(() => { /* Offline analysis remains available. */ });
 
 function clearReport() {
   revision += 1;

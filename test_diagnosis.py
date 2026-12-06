@@ -29,6 +29,18 @@ class DiagnosisTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 diagnose(value)
 
+    def test_unseen_uploaded_incidents(self):
+        for text, expected in [
+            ("ConnectionRefusedError: connection refused by warehouse host", "Connection refused"),
+            ("ERROR archive pool in_use=7 max=7 waiting=2", "Database pool exhaustion"),
+            ("ERROR archive pool in_use=3 max=7 waiting=0", "Insufficient evidence"),
+            ("WARN enqueue_rate=2/s consume_rate=9/s oldest_age=2m", "Insufficient evidence"),
+            ("ERROR files allocation consumed 9/20 GiB", "Insufficient evidence"),
+            ("DB ERROR duplicate key value violates unique constraint", "Duplicate key"),
+        ]:
+            with self.subTest(text=text):
+                self.assertEqual(diagnose(text)["cause"], expected)
+
     def test_mixed_evidence(self):
         for boundary in ["; ", " but ", ". However "]:
             report = diagnose("ERROR upstream read timeout ruled out" + boundary + "database is locked")
