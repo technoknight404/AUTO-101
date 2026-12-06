@@ -33,6 +33,10 @@ element("fetch").onclick = async () => {
         element("timer").textContent = "Failed fetch to confirmed recovery: " + duration + " s";
         log("INFO orders.recovery verified id=" + data.order + " elapsed_seconds=" + duration);
         failedAt = null;
+        if (element("source").value === "live") {
+          clearReport();
+          element("analysis-status").textContent = "Recovery verified. Analyze the updated timeline to view the recovery evidence.";
+        }
       }
     } else {
       failedAt ??= performance.now();

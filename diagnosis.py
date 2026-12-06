@@ -77,7 +77,7 @@ UNCERTAIN = re.compile(
 MISSED_DEADLINE = re.compile(
     r"\b(?:did not|didn't|failed to) (?:respond|reply|return)(?:\s+\w+){0,3}\s+"
     r"(?:before|within)\b.{0,65}\b(?:deadline|milliseconds?|ms|seconds?)\b", re.I)
-SIGNAL = re.compile(r"\b(?:error|warn(?:ing)?|fatal|failed|failure|exception|timeout|unavailable|"
+SIGNAL = re.compile(r"\b(?:error|warn(?:ing)?|fatal|critical|panic|traceback|[a-z_]\w*(?:error|exception)(?=\s*:)|failed|failure|exception|timeout|unavailable|"
                     r"oserror|operationalerror|timeouterror|enospc|errno\s+28|500|503|504)\b", re.I)
 
 
@@ -136,13 +136,23 @@ def diagnose(text):
     scores = {}
     disputed = set()
     symptoms = []
+    # Only the demo's explicit verification closes its previous order-service errors.
+    recovery = max((n for n, line in enumerate(lines, 1)
+                    if re.search(r"\bINFO orders\.recovery verified id=ORD-1042\b", line)), default=0)
     for number, line in enumerate(lines, 1):
+        if number < recovery and re.search(r"\b(?:ERROR|WARN) orders\.(?:lookup|database)\b", line):
+            continue
         if not (SIGNAL.search(line) or MISSED_DEADLINE.search(line) or
+                UNCERTAIN.search(line) or
                 any(re.search(pattern, line, re.I) for pattern, _, _ in SIGNATURES.values())):
             continue
         symptoms.append(number)
+        if re.search(r"\bretry succeeded\b", line, re.I):
+            continue
         for clause in CLAUSE.split(line):
             uncertain = UNCERTAIN.search(clause)
+            if uncertain:
+                disputed.update(label for label in RUNBOOKS if label.lower() in clause.lower())
             for label, score in match_clause(clause):
                 if uncertain:
                     if score >= 0.79:
@@ -163,7 +173,11 @@ def diagnose(text):
         citations = symptoms[:3]
         action = "Collect the dependency trace, configuration change, or preceding exception for this request."
         verify = "Reproduce the original request with tracing enabled before choosing a fix."
-    if not symptoms:
+    if recovery and not symptoms:
+        cause, citations = "Recovery verified", [recovery]
+        action = "The order-service timeline records a successful verification for ORD-1042."
+        verify = "Repeat the order lookup to check its current status."
+    elif not symptoms:
         successes = [n for n, line in enumerate(lines, 1) if re.search(r"\blookup result=ok\b", line, re.I)]
         if successes:
             cause, citations = "Healthy request", successes[-1:]
@@ -172,12 +186,16 @@ def diagnose(text):
         cause, citations = "Transient failure recovered", symptoms
         action, verify = "The log records a successful retry. Check whether failures recur.", "Verify the next request completes on its first attempt."
     return {"method": "Offline runbook matcher", "cause": cause, "action": action, "verify": verify, "lines": lines,
-            "citations": citations, "symptom": lines[symptoms[-1]-1] if symptoms else "No explicit failure found."}
+              "citations": citations, "symptom": lines[symptoms[-1]-1] if symptoms else (
+                  lines[citations[-1]-1] if citations else "No explicit failure found.")}
 
 
 def model_review(report):
     """Constrain model output to one known runbook or abstention and a valid source line."""
     import urllib.error
+    if report["cause"] in {"Healthy request", "Recovery verified", "Transient failure recovered"}:
+        report["notice"] = "The log records a successful outcome. No failure review was requested from the model."
+        return
     key = os.environ.get("AI_GATEWAY_API_KEY")
     if not key:
         report["notice"] = "Hosted model is unconfigured. Showing the offline report."

@@ -17,7 +17,7 @@
 | Evidence export | 5 | Downloaded log contained verified recovery. |
 | API regression behaviour | 5 | All 200 local HTTP requests passed. |
 | Responsiveness | 4 | Loopback timings are recorded per request; internet latency varies. |
-| Concurrency evidence | 3 | 50 logical clients, up to eight active at once on loopback. |
+| Concurrency evidence | 3 | 50 logical clients released together on loopback. Public hosting capacity remains unmeasured. |
 | Mobile layout | 4 | Chromium at 390 px showed no horizontal overflow. |
 | Accessibility evidence | 3 | First Tab focused Fetch order; no full assistive-technology audit. |
 | External validity | 3 | All scenarios synthetic; no customer incident cohort. |
@@ -27,7 +27,7 @@
 
 ## Test design
 
-50 simulated clients each submitted four uniquely tagged logs to the local production HTTP handler. Eight workers shared the load. The 80 scenarios comprise 40 existing fixture and edge cases and 40 additional inputs. The suite checks diagnosis, evidence location for specific conclusions, and masking of a synthetic password in every response. See [row-level results](final-200.json). This measures local API behaviour; the public browser journey was tested separately.
+50 simulated clients each submitted four uniquely tagged logs to the local production HTTP handler. All 50 client workers started at the same barrier. The 80 scenarios comprise 40 existing fixture and edge cases and 40 additional inputs. The suite checks diagnosis, evidence location for specific conclusions, and masking of a synthetic password in every response. See [row-level results](final-200.json). This measures local API behaviour; the public browser journey was tested separately.
 
 ## Commit review
 

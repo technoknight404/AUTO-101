@@ -5,6 +5,26 @@ from diagnosis import LIMIT, diagnose
 
 
 class DiagnosisTests(unittest.TestCase):
+    def test_earlier_success_cannot_hide_later_failure(self):
+        for text in [
+            "INFO orders lookup result=ok id=1\nValueError: invalid amount",
+            "WARN upstream read timeout; retry succeeded id=4\nCRITICAL unexpected shutdown",
+            "ERROR database is locked\nINFO database lock contention ruled out",
+        ]:
+            with self.subTest(text=text):
+                self.assertEqual(diagnose(text)["cause"], "Insufficient evidence")
+
+    def test_verified_order_recovery_is_scoped(self):
+        timeline = ("ERROR orders.database file=missing.db error=unable to open database file\n"
+                    "INFO orders.lookup result=ok id=ORD-1042\n"
+                    "INFO orders.recovery verified id=ORD-1042 elapsed_seconds=2.00")
+        self.assertEqual(diagnose(timeline)["citations"], [3])
+        self.assertEqual(diagnose(timeline)["cause"], "Recovery verified")
+        for text in ["ERROR shipping connection refused\n" + timeline,
+                     timeline + "\nERROR shipping connection refused"]:
+            self.assertEqual(diagnose(text)["cause"], "Connection refused")
+        self.assertEqual(diagnose(timeline + "\nERROR orders.database file=missing.db error=unable to open database file")["cause"],
+                         "Database open failure")
     def test_planned_cases(self):
         root = Path(__file__).parent / "public" / "samples"
         for case, label in [("01", "Database open failure"), ("11", "Upstream timeout"),

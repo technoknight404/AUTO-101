@@ -58,15 +58,21 @@ class QuietHandler(handler):
         pass
 
 
+class LoadTestServer(ThreadingHTTPServer):
+    request_queue_size = 100
+
+
 def main():
     catalog = [(expected, "\n".join(lines), clue + 1) for _, _, expected, lines, clue in cases()]
     catalog.extend((expected, text, 1) for text, expected in EXAMPLES)
     assert len(catalog) == 80
-    with ThreadingHTTPServer(("127.0.0.1", 0), QuietHandler) as server:
+    start_wave = threading.Barrier(50, timeout=30)
+    with LoadTestServer(("127.0.0.1", 0), QuietHandler) as server:
         thread = threading.Thread(target=server.serve_forever, daemon=True)
         thread.start()
         def client(user):
             rows = []
+            start_wave.wait()
             for step in range(4):
                 sequence = 4 * user + step
                 case = sequence % len(catalog)
@@ -83,7 +89,7 @@ def main():
                                  passed=ok, ms=round((perf_counter()-start)*1000, 2)))
             return rows
         try:
-            with ThreadPoolExecutor(max_workers=8) as pool:
+            with ThreadPoolExecutor(max_workers=50) as pool:
                 rows = [row for batch in pool.map(client, range(50)) for row in batch]
         finally:
             server.shutdown()
